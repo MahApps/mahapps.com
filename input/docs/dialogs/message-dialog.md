@@ -43,7 +43,7 @@ if (result == MessageDialogResult.Affirmative)
 }
 ```
 
-`MessageDialogResult` also has a `Canceled` member. A message dialog does not produce it — it belongs to the dialogs that can be dismissed without an answer, such as a login dialog.
+`MessageDialogResult` also has a `Canceled` member. In 2.4.11 a message dialog does not produce it. From 3.0 on it is what a cancel returns when `DialogResultOnCancel` is not set, see [Keyboard](#keyboard).
 
 ## Button labels and appearance
 
@@ -78,8 +78,10 @@ var result = await this.ShowMessageAsync(
 <kbd>Esc</kbd> and <kbd>Alt</kbd>+<kbd>F4</kbd> close the dialog. What that returns depends on `DialogResultOnCancel`: set it and you get that value, leave it unset and you get `Affirmative` for a one-button dialog and `Negative` for every other style.
 
 :::{.alert .alert-info}
-Escape always returns *something* — a message dialog has no "no answer" result. If cancelling has to be distinguishable from choosing the negative button, set `DialogResultOnCancel` to one of the auxiliary values and check for it.
+**The 3.0 release candidate and `develop` return `Canceled` when `DialogResultOnCancel` is not set**, and cancelling the `CancellationToken` returns the same as <kbd>Esc</kbd>. The fallback to `Affirmative` or `Negative` is 2.4.11 behaviour. See [#4574](https://github.com/MahApps/MahApps.Metro/issues/4574).
 :::
+
+In 2.4.11 Escape always returns *something*, since a message dialog there has no "no answer" result. If cancelling has to be distinguishable from choosing the negative button, set `DialogResultOnCancel` to one of the auxiliary values and check for it.
 
 ```csharp
 var settings = new MetroDialogSettings
@@ -123,7 +125,7 @@ await this.ShowMessageAsync("Careful", "This cannot be undone.",
 
 `MaximumBodyHeight` gives the message area a fixed height and lets it scroll, which keeps a long message from pushing the dialog past the window. Left at `NaN` the area sizes itself to the text.
 
-`CancellationToken` closes the dialog from your own code — cancel the token and the awaited call returns. Note that it returns `Affirmative` for a one-button dialog and `Negative` for the others, and that it does **not** honour `DialogResultOnCancel`, unlike pressing <kbd>Esc</kbd>. If you need to tell a programmatic cancel apart from a button press, track that yourself.
+`CancellationToken` closes the dialog from your own code — cancel the token and the awaited call returns. In 2.4.11 it returns `Affirmative` for a one-button dialog and `Negative` for the others, and does **not** honour `DialogResultOnCancel`, unlike pressing <kbd>Esc</kbd>; to tell a programmatic cancel apart from a button press there, track that yourself. From 3.0 on it returns what <kbd>Esc</kbd> returns.
 
 `OwnerCanCloseWithDialog` allows the window itself to be closed while the dialog is up. By default it cannot be, and the window's close button is disabled for as long as the dialog is showing.
 
