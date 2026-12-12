@@ -28,6 +28,32 @@ Merge it into a window or a panel rather than into `App.xaml` and it reaches tha
 
 The controls of the set write in Segoe UI Variable at 14, and the set brings a window style that does the same for plain text. A window derived from `MetroWindow` has to name that style itself; [Typography](../styles/typography) has the keys, the type ramp of the look and the window.
 
+## Compact
+
+WinUI has a second density for windows that need to show more, and so does the set. `Styles/WinUI/Compact.xaml` goes after the set and makes the dense controls lower:
+
+```xml
+<ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/WinUI/Controls.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/WinUI/Compact.xaml" />
+</ResourceDictionary.MergedDictionaries>
+```
+
+| Control | Normal | Compact |
+| --- | --- | --- |
+| text box, password box, rich text box, the up-downs, shortcut box | 32 | 24 |
+| combo box, suggestion box, box that holds several picks | 32 | 24 |
+| date picker, time picker, date and time picker | 32 | 24 |
+| row of a `ListView` or a `DataGrid`, item of the hamburger menu | 40 | 32 |
+
+The values are the ones of WinUI's own `Compact.xaml`, and like there, buttons, menus, check boxes and sliders keep their size. WinUI has no grid, so the `DataGrid` follows the list, and its cells are edited in the compact boxes.
+
+Like the set, the dictionary reaches only the part of the tree it is merged into, so a single panel or a single window can be compact while the rest stays as it is. It answers through keys such as `MahApps.Sizes.TextControl.MinHeight.WinUI` and `MahApps.Thickness.TextControl.Padding.WinUI`, which a dictionary of your own can answer differently too.
+
+:::{.alert .alert-info}
+**`Styles/WinUI/Compact.xaml` is on `develop`** and is in neither 2.4.11 nor the 3.0 release candidate.
+:::
+
 ## What the library has of its own
 
 `MahApps.Styles.TextBox.WinUI` is a light translucent fill, a border you have to look for that is a touch stronger along its bottom edge, and with the caret a solid fill, a line of accent underneath and rounded corners. The delete button comes and goes with the caret the way the UWP box does, while a button carrying a command of your own stays where it is.
