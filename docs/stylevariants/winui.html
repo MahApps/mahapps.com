@@ -274,6 +274,48 @@ WinUI
 </code></pre>
 <p>Merge it into a window or a panel rather than into <code>App.xaml</code> and it reaches that part of the tree alone.</p>
 <p>The controls of the set write in Segoe UI Variable at 14, and the set brings a window style that does the same for plain text. A window derived from <code>MetroWindow</code> has to name that style itself; <a href="../styles/typography">Typography</a> has the keys, the type ramp of the look and the window.</p>
+<h2 id="compact">Compact</h2>
+<p>WinUI has a second density for windows that need to show more, and so does the set. <code>Styles/WinUI/Compact.xaml</code> goes after the set and makes the dense controls lower:</p>
+<pre><code class="language-xml">&lt;ResourceDictionary.MergedDictionaries&gt;
+    &lt;ResourceDictionary Source=&quot;pack://application:,,,/MahApps.Metro;component/Styles/WinUI/Controls.xaml&quot; /&gt;
+    &lt;ResourceDictionary Source=&quot;pack://application:,,,/MahApps.Metro;component/Styles/WinUI/Compact.xaml&quot; /&gt;
+&lt;/ResourceDictionary.MergedDictionaries&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Normal</th>
+<th>Compact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>text box, password box, rich text box, the up-downs, shortcut box</td>
+<td>32</td>
+<td>24</td>
+</tr>
+<tr>
+<td>combo box, suggestion box, box that holds several picks</td>
+<td>32</td>
+<td>24</td>
+</tr>
+<tr>
+<td>date picker, time picker, date and time picker</td>
+<td>32</td>
+<td>24</td>
+</tr>
+<tr>
+<td>row of a <code>ListView</code> or a <code>DataGrid</code>, item of the hamburger menu</td>
+<td>40</td>
+<td>32</td>
+</tr>
+</tbody>
+</table>
+<p>The values are the ones of WinUI's own <code>Compact.xaml</code>, and like there, buttons, menus, check boxes and sliders keep their size. WinUI has no grid, so the <code>DataGrid</code> follows the list, and its cells are edited in the compact boxes.</p>
+<p>Like the set, the dictionary reaches only the part of the tree it is merged into, so a single panel or a single window can be compact while the rest stays as it is. It answers through keys such as <code>MahApps.Sizes.TextControl.MinHeight.WinUI</code> and <code>MahApps.Thickness.TextControl.Padding.WinUI</code>, which a dictionary of your own can answer differently too.</p>
+<div class="alert alert-info"><p><strong><code>Styles/WinUI/Compact.xaml</code> is on <code>develop</code></strong> and is in neither 2.4.11 nor the 3.0 release candidate.</p>
+</div>
 <h2 id="what-the-library-has-of-its-own">What the library has of its own</h2>
 <p><code>MahApps.Styles.TextBox.WinUI</code> is a light translucent fill, a border you have to look for that is a touch stronger along its bottom edge, and with the caret a solid fill, a line of accent underneath and rounded corners. The delete button comes and goes with the caret the way the UWP box does, while a button carrying a command of your own stays where it is.</p>
 <p>What it is made of sits in the theme as <code>MahApps.Colors.WinUI.*</code> and <code>MahApps.Brushes.TextControl.WinUI.*</code>, taken from the WinUI values themselves, and the border thicknesses and the padding are resources a style of your own can answer differently without replacing the template. <a href="../styles/textbox">TextBox</a> covers it.</p>
@@ -354,6 +396,7 @@ WinUI
             <div class="sidebar-nav-item sidebar-header">On This Page</div>
             <div class="sidebar-nav-children">
                     <div class="sidebar-nav-item"><a href="#the-set">The set</a></div>
+                    <div class="sidebar-nav-item"><a href="#compact">Compact</a></div>
                     <div class="sidebar-nav-item"><a href="#what-the-library-has-of-its-own">What the library has of its own</a></div>
                     <div class="sidebar-nav-item"><a href="#drop-in-dictionaries-from-this-site">Drop-in dictionaries from this site</a></div>
                     <div class="sidebar-nav-item"><a href="#styles-not-replacement-templates">Styles, not replacement templates</a></div>
