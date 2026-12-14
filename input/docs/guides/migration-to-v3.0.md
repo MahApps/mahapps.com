@@ -110,6 +110,8 @@ The three `.Button` styles and `TextBoxHelper.TextButton` went together. In 2.4.
 
 **Four public types went.** `BindableResourceBehavior`, `BorderlessWindowBehavior`, `WinApiHelper` and `MetroTabItemCloseButtonWidthConverter`. `Flyout.OverrideFlyoutResources` went with them, so a `Flyout` of your own that overrode it no longer compiles.
 
+**`ChildWindow` moved into the library.** In 2.4.11 it is the separate package MahApps.Metro.SimpleChildWindow. Drop the package and swap its XAML namespace for the controls one; the parts of the title bar have names of their own now, and the close command runs for the close button alone rather than on every close. [ChildWindow](../controls/childwindow#coming-from-simplechildwindow) has the table.
+
 **The dialogs lost their external window API.** `BaseMetroDialog.RequestCloseAsync`, `OnRequestClose` and `ParentDialogWindow` are gone, and a login dialog now follows the window it belongs to. [Custom dialogs](../dialogs/custom-dialogs) covers what is left.
 
 ## What changed without telling you
@@ -128,17 +130,25 @@ Everything here compiles, loads and then does something else.
 
 **An underline falls back rather than vanishing.** `TabControlHelper`'s four underline brushes each painted their own state and nothing stood in for one that was empty, so a brush bound to something that could be cleared left the tab with no line. A state nobody handed a brush to now falls back to the nearest one that was.
 
+**Cancelling a message dialog says so.** With no `DialogResultOnCancel` set, <kbd>Esc</kbd> returns `MessageDialogResult.Canceled` now, where 2.4.11 fell back to `Affirmative` for a dialog with one button and `Negative` for the others. Cancelling the `CancellationToken` returns the same as <kbd>Esc</kbd>, which it did not before. Code that treats anything other than `Affirmative` as a no is fine; code that checks for `Negative` misses the cancel. [Message dialog](../dialogs/message-dialog), [#4574](https://github.com/MahApps/MahApps.Metro/issues/4574).
+
+**Every tab style reads the close button properties.** `TabControlHelper.CloseButtonEnabled`, `CloseTabCommand` and `CloseTabCommandParameter` did something only under the Visual Studio tab styles. Now the tab a control wears with nothing merged draws the button too, so one of them left on a plain `TabControl` from an earlier attempt shows a close button on its tabs. [TabControlHelper](../helper/tabcontrolhelper).
+
+**A separator in a status bar is the MahApps one.** `Styles/Controls.xaml` puts `MahApps.Styles.Separator.StatusBar` under `StatusBar.SeparatorStyleKey`, so a plain `<Separator/>` in a bar is no longer the one of the system theme. [StatusBar](../styles/statusbar).
+
+**A theme is two dictionaries.** Each shipped theme merges a base of its base colour, `Styles/ThemeBase/Light.xaml` or `Dark.xaml`, and keeps only the keys that change with the accent. Merging `Light.Blue.xaml` and finding a key work as before, but code that lists the `Keys` of a theme dictionary has to walk its `MergedDictionaries` as well. A theme of your own can merge the same base and define the accent part alone. [Themes](../themes/usage).
+
 **A dialog knows its window earlier.** `OwningWindow` is set when the dialog is shown rather than later, which matters to code that reads it from a handler.
 
 ## What is new and worth picking up
 
-Two whole style sets, [Windows 10](../stylevariants/win10) and [WinUI](../stylevariants/winui), which put the whole library in the look of one of those two. They are opt-in: merge one dictionary and every control follows.
+Two whole style sets, [Windows 10](../stylevariants/win10) and [WinUI](../stylevariants/winui), which put the whole library in the look of one of those two. They are opt-in: merge one dictionary and every control follows, including the styles asked for by key such as `MahApps.Styles.Button.Accent` or a virtualised list, which the set answers with its own. The WinUI set has a [compact density](../stylevariants/winui#compact) as well, and every theme carries [six shades of the accent](../themes/usage) for the sets to paint with.
 
-New controls: [AutoSuggestBox](../controls/autosuggestbox), [AnalogClock](../controls/analogclock), [MultiSelectionComboBox](../controls/multiselectioncombobox), [PathIcon](../controls/fonticon#pathicon), and `DecimalUpDown`, `IntegerUpDown` and `LongUpDown` with a `DataGrid` column each.
+New controls: [AutoSuggestBox](../controls/autosuggestbox), [AnalogClock](../controls/analogclock), [ChildWindow](../controls/childwindow), [ContentDialog](../controls/contentdialog), [HyperlinkButton](../controls/hyperlinkbutton), [InfoBar](../controls/infobar), [MultiSelectionComboBox](../controls/multiselectioncombobox), [PathIcon](../controls/fonticon#pathicon), [PipsPager](../controls/pipspager), [RatingControl](../controls/ratingcontrol), `DecimalUpDown`, `IntegerUpDown` and `LongUpDown` with a `DataGrid` column each, and [`TimeSpanUpDown`](../controls/numericupdown) for a length of time.
 
-New helpers: [GroupItemHelper](../helper/groupitemhelper) for a group header that holds at the top and picks its whole group, [ProgressBarHelper](../helper/progressbarhelper) for the paused and error colours of a bar, and [ContextMenuHelper](../helper/contextmenuhelper) for a menu that names its items the way Windows does.
+New helpers: [GroupItemHelper](../helper/groupitemhelper) for a group header that holds at the top and picks its whole group, [ProgressBarHelper](../helper/progressbarhelper) for the paused and error colours of a bar, [ContextMenuHelper](../helper/contextmenuhelper) for a menu that names its items the way Windows does, and [ToolTipHelper](../helper/tooltiphelper) for a tool tip where Windows puts it. [ComboBoxHelper](../helper/comboboxhelper) gains `OpenDropDownOnEnterAndSpace`, [TextBoxHelper](../helper/textboxhelper) `FadeWatermarkOnFocus` and [ExpanderHelper](../helper/expanderhelper) `ContentSlide`.
 
-Elsewhere: a closing tab can be [held while a handler asks](../controls/metrotabcontrol#taking-your-time-over-the-answer), an input dialog can [check what was typed](../dialogs/input-dialog), a window can keep its placement [in a file rather than in the application settings](../controls/metrowindow#where-the-placement-is-stored), and every custom control has an automation peer, so [what a screen reader hears](accessibility) is a good deal more than it was.
+Elsewhere: a closing tab can be [held while a handler asks](../controls/metrotabcontrol#taking-your-time-over-the-answer), an input dialog can [check what was typed](../dialogs/input-dialog), a window can keep its placement [in a file rather than in the application settings](../controls/metrowindow#where-the-placement-is-stored), a [MetroWindow](../controls/metrowindow) can show an [InfoBar](../controls/infobar) over its content, the [time pickers](../controls/timepicker) hand over `SelectedTime` on its own, a [FlipView](../controls/flipview) can be swiped, and every custom control has an automation peer, so [what a screen reader hears](accessibility) is a good deal more than it was.
 
 ## Related
 
