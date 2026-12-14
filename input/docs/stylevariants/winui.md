@@ -26,6 +26,8 @@ It goes *in place of* `Styles/Controls.xaml`, because it merges `Styles/Win10/Co
 
 Merge it into a window or a panel rather than into `App.xaml` and it reaches that part of the tree alone.
 
+On `develop` the set also answers the keys a style is asked for by rather than applied by type, the same ones the [Win10](win10) set answers: `MahApps.Styles.Button.Accent`, the virtualised lists, `MahApps.Styles.TextBox.Search`, `MahApps.Styles.PasswordBox.Revealed` and the rest. Markup written for the default set comes out in the WinUI look without a `.WinUI` key in it.
+
 The controls of the set write in Segoe UI Variable at 14, and the set brings a window style that does the same for plain text. A window derived from `MetroWindow` has to name that style itself; [Typography](../styles/typography) has the keys, the type ramp of the look and the window.
 
 ## Compact

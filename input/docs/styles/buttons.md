@@ -33,6 +33,7 @@ Along with it the style sets `ControlsHelper.CornerRadius` to `3`, which is your
 | `MahApps.Styles.Button.Square` | a flat-cornered button with a 2 pixel border |
 | `MahApps.Styles.Button.Square.Accent` | the same filled with the accent colour |
 | `MahApps.Styles.Button.Square.Highlight` | the same filled with the highlight colour, a darker accent |
+| `MahApps.Styles.Button.Accent` | the button for the one action that matters most, in the look of the set it stands in: the square accent one here, the accent button of the [Win10](../stylevariants/win10) or the [WinUI](../stylevariants/winui) set inside those (on `develop`) |
 
 :::{.alert .alert-info}
 Look at the captions in the figure above: the default style upper-cases its content, but the square styles set `ContentCharacterCasing` to **`Lower`**, so `Content="Save"` comes out as *save*. It is a deliberate part of the look rather than an accident, but it surprises people who expect the content verbatim. Set the property to `Normal` if you want it as written, or, since both casings come out of resources rather than out of the styles, override `MahApps.CharacterCasing.Button.Square` once and every square button follows. The default style reads `MahApps.CharacterCasing.Button` the same way.
