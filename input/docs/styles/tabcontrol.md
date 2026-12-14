@@ -20,7 +20,7 @@ Two implicit styles cover a plain WPF `TabControl` — the control and its items
 | `MahApps.Styles.TabItem` | the implicit item style |
 | `MahApps.Styles.TabControl.Animated` | the page fades in when the tab changes |
 | `MahApps.Styles.TabControl.AnimatedSingleRow` | the same, with a strip that scrolls instead of wrapping |
-| `MahApps.Styles.TabControl.Win10`, `MahApps.Styles.TabItem.Win10` | the two above under the name of that set (on `develop`) |
+| `MahApps.Styles.TabControl.Win10`, `MahApps.Styles.TabItem.Win10` | the Pivot of UWP (on `develop`) |
 | `MahApps.Styles.TabControl.WinUI`, `MahApps.Styles.TabItem.WinUI` | the TabView of Windows 11 (on `develop`) |
 | `MahApps.Styles.TabControl.WinUI.SelectorBar` and its item | the other WinUI reading of a strip (on `develop`) |
 
@@ -50,6 +50,22 @@ Every figure on this page sets it to 16, or three tabs would not fit in the widt
 
 Both are keyed, so they have to be asked for. They are ordinary `TabControl` styles — for the MahApps controls that do the same thing, see [MetroTabControl](../controls/metrotabcontrol).
 
+## The Windows 10 look
+
+:::{.alert .alert-info}
+**It is on `develop` and ships with the next release.**
+:::
+
+UWP drew a row of tabs with the Pivot, so that is what `MahApps.Styles.TabControl.Win10` reads: the headers as large text in SemiLight, 24 by default, with no frame and no fill. The tab showing is in the full text colour with a bar of two units of the accent under it, the others are dimmed and come up a step under the pointer, and a row is at least 48 high.
+
+```xml
+<TabControl Style="{StaticResource MahApps.Styles.TabControl.Win10}" />
+```
+
+The bar is the underline of this library, set to `SelectedTabItem`, so the brushes of [TabControlHelper](../helper/tabcontrolhelper) recolour it; the Pivot draws nothing under a header the pointer is only over, and neither does this. The size of the headers is the resource `MahApps.Font.Size.TabItem.Win10`, which a dictionary of your own can answer smaller, and `HeaderedControlHelper.HeaderFontSize` still beats it on a single control.
+
+It comes in the animated and the single row variant as well, as `MahApps.Styles.TabControl.Animated.Win10` and `MahApps.Styles.TabControl.AnimatedSingleRow.Win10`. The three MahApps tab controls are the exception: their Win10 styles keep the strip of this page and take only the font of the set, so a [MetroTabControl](../controls/metrotabcontrol) in the set is not a Pivot.
+
 ## The two WinUI looks
 
 :::{.alert .alert-info}
@@ -71,7 +87,7 @@ A card leaves no room for an underline, which is why there is a second reading b
 
 Both come in the animated and the single row variant as well, under the key of the variant with `.WinUI` or `.WinUI.SelectorBar` after it, and the four MahApps tab controls have them too, under their own names. The item style comes with the control style, so a plain `<TabItem>` inside one of them needs nothing said to it.
 
-Windows 10 drew no tab strip of its own, so `MahApps.Styles.TabControl.Win10` and `MahApps.Styles.TabItem.Win10` are the look this page is about, under the name of that set.
+Inside the [Win10](../stylevariants/win10) or the [WinUI](../stylevariants/winui) set, asking for `MahApps.Styles.TabControl.Animated` or `MahApps.Styles.TabControl.AnimatedSingleRow` already gives the variant of that set, since the set hands its own over under the plain key. In the WinUI set that is the card.
 
 ## How wide a tab is
 
