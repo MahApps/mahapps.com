@@ -34,6 +34,7 @@ Two styles are meant to be set on a `TextBox`, the second inheriting from the fi
 | --- | --- |
 | `MahApps.Styles.TextBox` | the base. What the implicit style applies |
 | `MahApps.Styles.TextBox.Search` | the same with a magnifier as the button's icon and the library's search command behind it |
+| `MahApps.Styles.TextBox.Search.Win10`, `MahApps.Styles.TextBox.Search.WinUI` | the search box of the two Windows looks (on `develop`), see below |
 
 :::{.alert .alert-info}
 **In a released version there is a third, `MahApps.Styles.TextBox.Button`.** It added a button bound to `TextBoxHelper.ButtonCommand`, and it is what 2.4.11 has. It is gone on `develop`: the base style carries the button now, so a command of your own needs no style but the base one. Asking for the old name after that ships leaves the box without a template at all.
@@ -74,6 +75,14 @@ On both of them the delete button comes and goes with the caret, the way the UWP
 What each one is made of sits in the theme, `MahApps.Brushes.TextControl.*` for the Win10 style and `MahApps.Brushes.TextControl.WinUI.*` for the other, the WinUI set taken from the WinUI values themselves. Both point `ControlsHelper.DisabledBorderBrush` at what their own set has for a control with nothing left to say.
 
 The stronger line along the bottom edge of a WinUI box is a border of its own in the template rather than a gradient over the frame, and `ControlsHelper.BottomBorderBrush` is the brush for it. It keeps the corners of the frame behind it and stays two units whatever the box is high, which a gradient cannot: WPF works out where the colours of one land once and keeps that for the brush rather than for the control. On these styles `FocusBorderBrush` colours that edge instead of the whole frame.
+
+`MahApps.Styles.TextBox.Search.Win10` and `MahApps.Styles.TextBox.Search.WinUI` are those two boxes with the query button of the UWP AutoSuggestBox: the Find glyph of the symbol font, with the search command of the library behind it, as on the Metro search box. Unlike the delete button it does not wait for the caret, since a search can be started from an empty box. Inside the [Win10](../stylevariants/win10) or the [WinUI](../stylevariants/winui) set, `MahApps.Styles.TextBox.Search` already gives the one of that set, since the set hands its own over under the plain key:
+
+```xml
+<TextBox Style="{DynamicResource MahApps.Styles.TextBox.Search}"
+         mah:TextBoxHelper.ButtonCommand="{Binding SearchCommand}"
+         mah:TextBoxHelper.Watermark="Search" />
+```
 
 The border thicknesses and the padding are resources too, so a style of your own can answer them differently without replacing the template:
 

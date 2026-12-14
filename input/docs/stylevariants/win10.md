@@ -45,6 +45,7 @@ Nothing forces the whole set on you. Every style in it has a key, and always has
 | `MahApps.Styles.CheckBox.DataGrid.Win10` | [DataGrid columns](../styles/datagridcolumns) |
 | `MahApps.Styles.RadioButton.Win10` | [RadioButton](../styles/radiobutton) |
 | `MahApps.Styles.TextBox.Win10` (on `develop`) | [TextBox](../styles/textbox) |
+| `MahApps.Styles.TextBox.Search.Win10` (on `develop`) | [TextBox](../styles/textbox) |
 | `MahApps.Styles.PasswordBox.Win10` (on `develop`) | [PasswordBox](../styles/passwordbox) |
 | `MahApps.Styles.RichTextBox.Win10` (on `develop`) | [TextBox](../styles/textbox) |
 | `MahApps.Styles.ComboBox.Win10`, `…ComboBoxItem.Win10` (on `develop`) | [ComboBox](../styles/combobox) |

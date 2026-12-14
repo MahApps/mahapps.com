@@ -58,7 +58,7 @@ Like the set, the dictionary reaches only the part of the tree it is merged into
 
 `MahApps.Styles.TextBox.WinUI` is a light translucent fill, a border you have to look for that is a touch stronger along its bottom edge, and with the caret a solid fill, a line of accent underneath and rounded corners. The delete button comes and goes with the caret the way the UWP box does, while a button carrying a command of your own stays where it is.
 
-What it is made of sits in the theme as `MahApps.Colors.WinUI.*` and `MahApps.Brushes.TextControl.WinUI.*`, taken from the WinUI values themselves, and the border thicknesses and the padding are resources a style of your own can answer differently without replacing the template. [TextBox](../styles/textbox) covers it.
+What it is made of sits in the theme as `MahApps.Colors.WinUI.*` and `MahApps.Brushes.TextControl.WinUI.*`, taken from the WinUI values themselves, and the border thicknesses and the padding are resources a style of your own can answer differently without replacing the template. `MahApps.Styles.TextBox.Search.WinUI` is the same box with the query button of a UWP search box in it. [TextBox](../styles/textbox) covers both.
 
 How round any of it is comes from two keys rather than from the styles: `MahApps.CornerRadius.WinUI.Control` and `MahApps.CornerRadius.WinUI.Overlay`, four and eight, which are WinUI's own `ControlCornerRadius` and `OverlayCornerRadius`. Every style of the set reads one of the two, so overriding one key rounds the whole set differently. Three keys keep a radius of their own because it is neither of those: the day cell of the calendar is a pill, and the scroll bar is drawn to its own width.
 
