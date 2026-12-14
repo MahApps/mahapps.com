@@ -2,7 +2,7 @@ Title: TreeView
 Description: The TreeView and TreeViewItem styles
 ---
 
-Two implicit styles, one for the tree and one for its nodes, applied by `Styles/Controls.xaml`.
+Two implicit styles, one for the tree and one for its nodes, applied by `Styles/Controls.xaml`, and on `develop` a Windows 10 and a WinUI look beside them.
 
 ![A tree with one branch open and a node selected](images/treeview-default.png)
 
@@ -24,6 +24,8 @@ Two implicit styles, one for the tree and one for its nodes, applied by `Styles/
 | `MahApps.Styles.TreeView` | the implicit one |
 | `MahApps.Styles.TreeViewItem` | the implicit node style |
 | `MahApps.Styles.TreeView.Virtualized` | the same tree with recycling virtualisation |
+| `MahApps.Styles.TreeView.Win10`, `MahApps.Styles.TreeViewItem.Win10` | the TreeView of UWP (on `develop`) |
+| `MahApps.Styles.TreeView.WinUI`, `MahApps.Styles.TreeViewItem.WinUI` | the TreeView of WinUI 3 (on `develop`) |
 
 The node states — the two selection colours, hover, disabled — are the same [ItemHelper](../helper/itemhelper) brushes with the same defaults as a [ListBox](listbox), so that page covers them. What follows is what a tree adds.
 
@@ -95,6 +97,31 @@ The default is `MahApps.Styles.ToggleButton.TreeViewItem.ExpandCollapse`, a fill
 `Background="Transparent"` on the border matters: without it only the glyph itself answers clicks. The default style does the same thing, a 16-unit grid with a transparent background around an arrow of 6, which is what makes the whole button and not just the triangle a target. See [TreeViewItemHelper](../helper/treeviewitemhelper).
 
 A node with no children hides the button rather than drawing a disabled one: the template has a `HasItems="False"` trigger for that, which is why *Music* in the figure has no triangle.
+
+## The Windows 10 and the WinUI look
+
+:::{.alert .alert-info}
+**Both trees are on `develop`.** They are not in 2.4.11.
+:::
+
+`MahApps.Styles.TreeView.Win10` follows the TreeView of UWP and `MahApps.Styles.TreeView.WinUI` the one of WinUI 3. The [Win10](../stylevariants/win10) and the [WinUI](../stylevariants/winui) set apply them by type, and outside a set the style on the tree is enough: each node hands its own style down to the nodes under it, so every level gets the look without an `ItemContainerStyle`.
+
+```xml
+<TreeView Style="{StaticResource MahApps.Styles.TreeView.WinUI}" />
+```
+
+| | Windows 10 | WinUI |
+| --- | --- | --- |
+| Node | 32 high and square, across the whole width | 32 high, a tile with corners of 4 inset four units at either side |
+| Indent | 16 a level | 16 a level |
+| Expander | a chevron of 8 from the symbol font, pointing right and down | the same, with two units more room inside its box |
+| Selected node | a shade of the accent, pale in a light theme and deep in a dark one, a step stronger under the pointer | a subtle tint and the accent pill, 3 by 16, at its left edge |
+
+The tree itself has no fill and no frame in either look. Both share the template `MahApps.Templates.TreeViewItem.Win10`; what differs between them is answered by resources in the node style, `MahApps.Thickness.TreeViewItem.PresenterMargin` for the room around the tile, `MahApps.Size.TreeViewItem.ContentHeight` for the height of its content and `MahApps.Visibility.TreeViewItem.SelectionIndicator` for the pill. The colours are in the theme as `MahApps.Brushes.TreeView.Win10.*` and `MahApps.Brushes.TreeView.WinUI.*`, and the expanders are `MahApps.Styles.ToggleButton.TreeViewItem.ExpandCollapse.Win10` and `.WinUI`, which `TreeViewItemHelper.ToggleButtonStyle` replaces as it does on the Metro tree.
+
+Indentation is the one thing still baked in: the two looks use a converter of their own, `MahApps.Converters.TreeViewItem.Indent.Win10`, with a `Length` of 16.
+
+`MahApps.Styles.TreeView.Virtualized.Win10` and `.WinUI` are the two with recycling. Inside a set, asking for `MahApps.Styles.TreeView.Virtualized` already gives the one of that set, since the set hands its own over under the plain key.
 
 ## Virtualisation
 
