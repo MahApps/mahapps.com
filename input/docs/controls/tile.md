@@ -114,6 +114,26 @@ The last panel of the four-tile figure above shows that border. It is what the d
 
 Pressing a tile scales it to 0.98 about its centre, which is the small "push" the Start screen tiles had. That comes from a trigger on `Button.IsPressed` and needs no setting up.
 
+## The Windows 10 and the WinUI look
+
+:::{.alert .alert-info}
+**Both are on `develop`, and so is the key of the default style.** 2.4.11 has the default style only, with no key, so a style of your own there cannot stand on it.
+:::
+
+The default style is `MahApps.Styles.Tile` on `develop`, which gives a style like the demo's two a base to stand on:
+
+```xml
+<Style x:Key="LargeTileStyle" BasedOn="{StaticResource MahApps.Styles.Tile}" TargetType="mah:Tile" />
+```
+
+Beside it are `MahApps.Styles.Tile.Win10` and `MahApps.Styles.Tile.WinUI`, which the [Win10](../stylevariants/win10) and the [WinUI](../stylevariants/winui) set apply by type.
+
+`MahApps.Styles.Tile.Win10` is the medium tile of the Windows 10 start menu: a square of 150 in the accent with the title at the size of a caption in its lower left corner, eight units in. The pointer draws a line of two units round it, inside the tile rather than over its edge, so it needs no brush of yours; a press lets it sink to 0.97, and switched off it takes the disabled colours of the set rather than fading.
+
+`MahApps.Styles.Tile.WinUI` is the card Windows 11 puts a thing to click on, since Windows 11 has no tiles: the card fill with a line round it, the corners of `MahApps.CornerRadius.WinUI.Overlay`, the text in the colours of the page rather than on the accent, and 12 of padding. The pointer and a press darken the fill the way a settings card does, and there is no line under the pointer.
+
+Both share the template `MahApps.Templates.Tile.Windows`, which insets the title by `Padding` and rounds by `ControlsHelper.CornerRadius`. `Content`, `Count`, `Title` and their alignments work as above.
+
 ## Two properties that do nothing
 
 :::{.alert .alert-warning}
