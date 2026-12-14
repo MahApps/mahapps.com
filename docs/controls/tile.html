@@ -459,6 +459,16 @@ Tile
 <p>The last panel of the four-tile figure above shows that border. It is what the demo's <em>Mail</em> and <em>Desktop</em> tiles set, and why only those two react to the mouse.</p>
 </div>
 <p>Pressing a tile scales it to 0.98 about its centre, which is the small &quot;push&quot; the Start screen tiles had. That comes from a trigger on <code>Button.IsPressed</code> and needs no setting up.</p>
+<h2 id="the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</h2>
+<div class="alert alert-info"><p><strong>Both are on <code>develop</code>, and so is the key of the default style.</strong> 2.4.11 has the default style only, with no key, so a style of your own there cannot stand on it.</p>
+</div>
+<p>The default style is <code>MahApps.Styles.Tile</code> on <code>develop</code>, which gives a style like the demo's two a base to stand on:</p>
+<pre><code class="language-xml">&lt;Style x:Key=&quot;LargeTileStyle&quot; BasedOn=&quot;{StaticResource MahApps.Styles.Tile}&quot; TargetType=&quot;mah:Tile&quot; /&gt;
+</code></pre>
+<p>Beside it are <code>MahApps.Styles.Tile.Win10</code> and <code>MahApps.Styles.Tile.WinUI</code>, which the <a href="../stylevariants/win10">Win10</a> and the <a href="../stylevariants/winui">WinUI</a> set apply by type.</p>
+<p><code>MahApps.Styles.Tile.Win10</code> is the medium tile of the Windows 10 start menu: a square of 150 in the accent with the title at the size of a caption in its lower left corner, eight units in. The pointer draws a line of two units round it, inside the tile rather than over its edge, so it needs no brush of yours; a press lets it sink to 0.97, and switched off it takes the disabled colours of the set rather than fading.</p>
+<p><code>MahApps.Styles.Tile.WinUI</code> is the card Windows 11 puts a thing to click on, since Windows 11 has no tiles: the card fill with a line round it, the corners of <code>MahApps.CornerRadius.WinUI.Overlay</code>, the text in the colours of the page rather than on the accent, and 12 of padding. The pointer and a press darken the fill the way a settings card does, and there is no line under the pointer.</p>
+<p>Both share the template <code>MahApps.Templates.Tile.Windows</code>, which insets the title by <code>Padding</code> and rounds by <code>ControlsHelper.CornerRadius</code>. <code>Content</code>, <code>Count</code>, <code>Title</code> and their alignments work as above.</p>
 <h2 id="two-properties-that-do-nothing">Two properties that do nothing</h2>
 <div class="alert alert-warning"><p><code>Tile</code> declares <strong><code>KeepDragging</code></strong> and <strong><code>TiltFactor</code></strong>, and neither has any effect. Nothing in the library reads either one: <code>TiltFactor</code> appears only at its own declaration in <code>Tile.cs</code>, and the tile template contains no behaviour, no <code>Interaction.Behaviors</code> and no tilt code at all.</p>
 <p>The tilt effect they look like they control lives in <strong><code>TiltBehavior</code></strong>, which has its own <code>KeepDragging</code> and <code>TiltFactor</code> properties and has to be attached explicitly:</p>
@@ -483,6 +493,7 @@ Tile
                     <div class="sidebar-nav-item"><a href="#a-single-tile">A single tile</a></div>
                     <div class="sidebar-nav-item"><a href="#title-content-and-count">Title, content and count</a></div>
                     <div class="sidebar-nav-item"><a href="#hover-and-press">Hover and press</a></div>
+                    <div class="sidebar-nav-item"><a href="#the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</a></div>
                     <div class="sidebar-nav-item"><a href="#two-properties-that-do-nothing">Two properties that do nothing</a></div>
                     <div class="sidebar-nav-item"><a href="#related">Related</a></div>
             </div>

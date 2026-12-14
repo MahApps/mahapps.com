@@ -298,6 +298,14 @@ StatusBar
 <td><code>MahApps.Styles.StatusBar.Clean</code></td>
 <td>the Clean variant, dark text instead of light</td>
 </tr>
+<tr>
+<td><code>MahApps.Styles.StatusBar.Win10</code>, <code>MahApps.Styles.StatusBarItem.Win10</code>, <code>MahApps.Styles.Separator.StatusBar.Win10</code></td>
+<td>the Windows 10 look (on <code>develop</code>)</td>
+</tr>
+<tr>
+<td><code>MahApps.Styles.StatusBar.WinUI</code>, <code>MahApps.Styles.StatusBarItem.WinUI</code>, <code>MahApps.Styles.Separator.StatusBar.WinUI</code></td>
+<td>the WinUI look (on <code>develop</code>)</td>
+</tr>
 </tbody>
 </table>
 <h2 id="it-borrows-the-window-title-colour">It borrows the window title colour</h2>
@@ -330,6 +338,8 @@ StatusBar
 </div>
 <h2 id="the-separator-is-not-applied-for-you">The separator is not applied for you</h2>
 <p><img src="images/statusbar-separator.png" alt="A bare separator and a styled one" /></p>
+<div class="alert alert-info"><p><strong>On <code>develop</code> the separator is applied for you.</strong> <code>Styles/Controls.xaml</code> puts <code>MahApps.Styles.Separator.StatusBar</code> under <code>StatusBar.SeparatorStyleKey</code>, and the Win10 and the WinUI set put their own separators there, so a plain <code>&lt;Separator/&gt;</code> in a bar comes out right. What follows is for 2.4.11.</p>
+</div>
 <p>A <code>&lt;Separator/&gt;</code> inside a <code>StatusBar</code> takes its style from <code>StatusBar.SeparatorStyleKey</code>, and <strong>MahApps does not define that key</strong>. The bar therefore gets the separator the system theme supplies, which is inset from the top and bottom of the strip and drawn for a grey one rather than for an accent-coloured one. The MahApps separator is <code>IdealForeground</code> at 0.75 opacity over the whole height of the bar, which is what belongs there.</p>
 <p><code>MahApps.Styles.Separator.StatusBar</code> exists; it just has to be asked for, on every separator:</p>
 <pre><code class="language-xml">&lt;Separator Style=&quot;{StaticResource MahApps.Styles.Separator.StatusBar}&quot; /&gt;
@@ -368,6 +378,48 @@ StatusBar
 &lt;/StatusBar&gt;
 </code></pre>
 <p>That is WPF's doing rather than the library's: a status bar with no style at all behaves the same way.</p>
+<h2 id="the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</h2>
+<div class="alert alert-info"><p><strong>Both are on <code>develop</code>.</strong> They are not in 2.4.11.</p>
+</div>
+<p>Neither UWP nor WinUI has a status bar, so the two looks are drawn after the strip at the bottom of Notepad and the Explorer: a neutral band with a line along its top, text at the size of a caption, and thin dividers between the items. The <a href="../stylevariants/win10">Win10</a> and the <a href="../stylevariants/winui">WinUI</a> set apply them by type, the separator included.</p>
+<pre><code class="language-xml">&lt;StatusBar Style=&quot;{StaticResource MahApps.Styles.StatusBar.WinUI}&quot;&gt;
+    &lt;StatusBarItem Content=&quot;Ready&quot; Style=&quot;{StaticResource MahApps.Styles.StatusBarItem.WinUI}&quot; /&gt;
+    &lt;Separator Style=&quot;{StaticResource MahApps.Styles.Separator.StatusBar.WinUI}&quot; /&gt;
+    &lt;StatusBarItem Content=&quot;Ln 42, Col 7&quot; Style=&quot;{StaticResource MahApps.Styles.StatusBarItem.WinUI}&quot; /&gt;
+&lt;/StatusBar&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Windows 10</th>
+<th>WinUI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Band</td>
+<td>the chrome colour of the theme, a line of <code>SystemControlForegroundBaseLow</code> along the top</td>
+<td>the fill a layer on Mica takes, a divider line along the top</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>Segoe UI at the caption size, in the full text colour</td>
+<td>the caption cut of Segoe UI Variable, in the secondary text colour</td>
+</tr>
+<tr>
+<td>Item</td>
+<td><code>Padding</code> of 8 by 4</td>
+<td><code>Padding</code> of 12 by 4</td>
+</tr>
+<tr>
+<td>Separator</td>
+<td>one unit, six units in from the top and the bottom</td>
+<td>the same, in the divider colour</td>
+</tr>
+</tbody>
+</table>
+<p>Unlike the Metro bar these do not borrow the title brush of the window, so they look the same in a <code>MetroWindow</code>, in a plain <code>Window</code> and in a dialog, and the strip stays quiet whatever accent the window has. The fonts are the ones of the set rather than the status-bar font of the shell.</p>
 <h2 id="the-clean-variant">The Clean variant</h2>
 <p><code>Styles/Clean/StatusBar.xaml</code> holds <code>MahApps.Styles.StatusBar.Clean</code> and <code>MahApps.Styles.Separator.Clean</code>. Each is the ordinary style with one setter changed — the foreground and the separator colour move from <code>IdealForeground</code> to <code>MahApps.Brushes.ThemeForeground</code>, so the text is dark rather than light.</p>
 <div class="alert alert-warning"><p>The dictionary is not merged by <code>Controls.xaml</code>; add <code>Styles/Clean/StatusBar.xaml</code> first. And note that the variant does <strong>not</strong> change the background — the window-title triggers are inherited along with everything else, so on a dark accent you would be putting dark text on it. It is meant for the Clean style set, where the title brush is light.</p>
@@ -387,6 +439,7 @@ StatusBar
                     <div class="sidebar-nav-item"><a href="#fonts">Fonts</a></div>
                     <div class="sidebar-nav-item"><a href="#items">Items</a></div>
                     <div class="sidebar-nav-item"><a href="#something-at-the-right-end">Something at the right end</a></div>
+                    <div class="sidebar-nav-item"><a href="#the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</a></div>
                     <div class="sidebar-nav-item"><a href="#the-clean-variant">The Clean variant</a></div>
             </div>
         </div>

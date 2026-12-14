@@ -259,7 +259,7 @@ GroupBox
                                             </div>
                                         </div>
                                         <div id="content" class="col-md-9 col-lg-8 p-4 pt-md-0 bg-white">
-<p>A <code>GroupBox</code> gets an accent-filled header band and a bordered body. There are two alternative styles, and the header is reachable through attached properties rather than a template.</p>
+<p>A <code>GroupBox</code> gets an accent-filled header band and a bordered body. There are two alternative styles, a Windows 10 and a WinUI one on <code>develop</code>, and the header is reachable through attached properties rather than a template.</p>
 <p><img src="images/groupbox-styles.png" alt="The three GroupBox styles" /></p>
 <h2 id="the-implicit-style">The implicit style</h2>
 <p><code>Styles/Controls.xaml</code> applies <code>MahApps.Styles.GroupBox</code> to every <code>GroupBox</code>. Merging that dictionary — which the <a href="../guides/quick-start">quick start</a> does — is all it takes:</p>
@@ -290,6 +290,16 @@ GroupBox
 <td><code>Styles/VS/Controls.xaml</code></td>
 <td>the Visual Studio tool-window look</td>
 </tr>
+<tr>
+<td><code>MahApps.Styles.GroupBox.Win10</code></td>
+<td><code>Controls.xaml</code></td>
+<td>the header as plain text above a frame of one unit (on <code>develop</code>)</td>
+</tr>
+<tr>
+<td><code>MahApps.Styles.GroupBox.WinUI</code></td>
+<td><code>Controls.xaml</code></td>
+<td>the header above a card (on <code>develop</code>)</td>
+</tr>
 </tbody>
 </table>
 <div class="alert alert-warning"><p>The last two are <strong>not</strong> merged by <code>Controls.xaml</code>. Add the dictionary they live in before using them, or the <code>Style</code> reference resolves to nothing. The Visual Studio one also needs <code>Styles/VS/Colors.xaml</code>, and it is drawn for the dark Visual Studio theme — on a light background its header all but disappears, which is why the figure above puts it on a dark backdrop.</p>
@@ -314,8 +324,18 @@ GroupBox
 &lt;/GroupBox&gt;
 </code></pre>
 <p>Merging the dictionary once in <code>App.xaml</code> is tidier than per control; it is shown here on the control only to keep the sample self-contained.</p>
+<h2 id="the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</h2>
+<div class="alert alert-info"><p><strong>Both are on <code>develop</code>.</strong> They are not in 2.4.11.</p>
+</div>
+<p>Neither UWP nor WinUI has a group box, so the two are drawn after a section of the Windows settings: the header as text above, with no band behind it, and what belongs to it in a frame of its own below. The <a href="../stylevariants/win10">Win10</a> and the <a href="../stylevariants/winui">WinUI</a> set apply them by type, and both live in <code>Controls.xaml</code>, so they can be named on a single group box without merging anything:</p>
+<pre><code class="language-xml">&lt;GroupBox Header=&quot;Notifications&quot; Style=&quot;{StaticResource MahApps.Styles.GroupBox.WinUI}&quot;&gt;
+    &lt;CheckBox Content=&quot;Show banners&quot; /&gt;
+&lt;/GroupBox&gt;
+</code></pre>
+<p><code>MahApps.Styles.GroupBox.Win10</code> writes the header in SemiBold Segoe UI and puts the content in a square frame of one unit in the quiet line colour of that set, with 12 of padding and no fill. <code>MahApps.Styles.GroupBox.WinUI</code> is the header in the BodyStrong cut of Segoe UI Variable over a card: the card fill, the card line round it, the corners of <code>MahApps.CornerRadius.WinUI.Control</code> and 16 of padding.</p>
+<p>Both share the template <code>MahApps.Templates.GroupBox.Windows</code>. It reads the same <code>HeaderedControlHelper</code> properties as the Metro one and draws the frame from <code>Background</code>, <code>BorderBrush</code>, <code>BorderThickness</code> and <code>ControlsHelper.CornerRadius</code>, so all of it can be set on the control. Both write the header as it was typed rather than in capitals.</p>
 <h2 id="header-casing">Header casing</h2>
-<p>The style sets <code>ControlsHelper.ContentCharacterCasing</code> to <code>Upper</code>, so a header reads as capitals whatever you typed. Set it back to have the text as written:</p>
+<p>The Metro style sets <code>ControlsHelper.ContentCharacterCasing</code> to <code>Upper</code>, so a header reads as capitals whatever you typed. Set it back to have the text as written:</p>
 <p><img src="images/groupbox-casing.png" alt="Upper, Normal and Lower header casing" /></p>
 <pre><code class="language-xml">&lt;GroupBox Header=&quot;Details&quot; mah:ControlsHelper.ContentCharacterCasing=&quot;Normal&quot; /&gt;
 </code></pre>
@@ -341,6 +361,7 @@ GroupBox
             <div class="sidebar-nav-children">
                     <div class="sidebar-nav-item"><a href="#the-implicit-style">The implicit style</a></div>
                     <div class="sidebar-nav-item"><a href="#the-three-styles">The three styles</a></div>
+                    <div class="sidebar-nav-item"><a href="#the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</a></div>
                     <div class="sidebar-nav-item"><a href="#header-casing">Header casing</a></div>
                     <div class="sidebar-nav-item"><a href="#restyling-the-header">Restyling the header</a></div>
                     <div class="sidebar-nav-item"><a href="#related">Related</a></div>

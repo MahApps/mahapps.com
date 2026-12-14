@@ -293,7 +293,7 @@ TabControl
 </tr>
 <tr>
 <td><code>MahApps.Styles.TabControl.Win10</code>, <code>MahApps.Styles.TabItem.Win10</code></td>
-<td>the two above under the name of that set (on <code>develop</code>)</td>
+<td>the Pivot of UWP (on <code>develop</code>)</td>
 </tr>
 <tr>
 <td><code>MahApps.Styles.TabControl.WinUI</code>, <code>MahApps.Styles.TabItem.WinUI</code></td>
@@ -318,6 +318,14 @@ TabControl
 <pre><code class="language-xml">&lt;TabControl Style=&quot;{StaticResource MahApps.Styles.TabControl.AnimatedSingleRow}&quot; /&gt;
 </code></pre>
 <p>Both are keyed, so they have to be asked for. They are ordinary <code>TabControl</code> styles — for the MahApps controls that do the same thing, see <a href="../controls/metrotabcontrol">MetroTabControl</a>.</p>
+<h2 id="the-windows-10-look">The Windows 10 look</h2>
+<div class="alert alert-info"><p><strong>It is on <code>develop</code> and ships with the next release.</strong></p>
+</div>
+<p>UWP drew a row of tabs with the Pivot, so that is what <code>MahApps.Styles.TabControl.Win10</code> reads: the headers as large text in SemiLight, 24 by default, with no frame and no fill. The tab showing is in the full text colour with a bar of two units of the accent under it, the others are dimmed and come up a step under the pointer, and a row is at least 48 high.</p>
+<pre><code class="language-xml">&lt;TabControl Style=&quot;{StaticResource MahApps.Styles.TabControl.Win10}&quot; /&gt;
+</code></pre>
+<p>The bar is the underline of this library, set to <code>SelectedTabItem</code>, so the brushes of <a href="../helper/tabcontrolhelper">TabControlHelper</a> recolour it; the Pivot draws nothing under a header the pointer is only over, and neither does this. The size of the headers is the resource <code>MahApps.Font.Size.TabItem.Win10</code>, which a dictionary of your own can answer smaller, and <code>HeaderedControlHelper.HeaderFontSize</code> still beats it on a single control.</p>
+<p>It comes in the animated and the single row variant as well, as <code>MahApps.Styles.TabControl.Animated.Win10</code> and <code>MahApps.Styles.TabControl.AnimatedSingleRow.Win10</code>. The three MahApps tab controls are the exception: their Win10 styles keep the strip of this page and take only the font of the set, so a <a href="../controls/metrotabcontrol">MetroTabControl</a> in the set is not a Pivot.</p>
 <h2 id="the-two-winui-looks">The two WinUI looks</h2>
 <div class="alert alert-info"><p><strong>Both are on <code>develop</code> and ship with the next release.</strong></p>
 </div>
@@ -329,7 +337,7 @@ TabControl
             mah:TabControlHelper.Underlined=&quot;SelectedTabItem&quot; /&gt;
 </code></pre>
 <p>Both come in the animated and the single row variant as well, under the key of the variant with <code>.WinUI</code> or <code>.WinUI.SelectorBar</code> after it, and the four MahApps tab controls have them too, under their own names. The item style comes with the control style, so a plain <code>&lt;TabItem&gt;</code> inside one of them needs nothing said to it.</p>
-<p>Windows 10 drew no tab strip of its own, so <code>MahApps.Styles.TabControl.Win10</code> and <code>MahApps.Styles.TabItem.Win10</code> are the look this page is about, under the name of that set.</p>
+<p>Inside the <a href="../stylevariants/win10">Win10</a> or the <a href="../stylevariants/winui">WinUI</a> set, asking for <code>MahApps.Styles.TabControl.Animated</code> or <code>MahApps.Styles.TabControl.AnimatedSingleRow</code> already gives the variant of that set, since the set hands its own over under the plain key. In the WinUI set that is the card.</p>
 <h2 id="how-wide-a-tab-is">How wide a tab is</h2>
 <p>A tab control has always been as wide as what is written on its tabs. The TabView shares the room out between them instead, which is what turns a handful of short headers into a row of tabs rather than a line of words, and <code>TabControlHelper.TabWidthMode</code> is the switch:</p>
 <pre><code class="language-xml">&lt;TabControl mah:TabControlHelper.TabWidthMode=&quot;Equal&quot; /&gt;
@@ -366,6 +374,7 @@ TabControl
             <div class="sidebar-nav-item sidebar-header">On This Page</div>
             <div class="sidebar-nav-children">
                     <div class="sidebar-nav-item"><a href="#the-two-animated-variants">The two animated variants</a></div>
+                    <div class="sidebar-nav-item"><a href="#the-windows-10-look">The Windows 10 look</a></div>
                     <div class="sidebar-nav-item"><a href="#the-two-winui-looks">The two WinUI looks</a></div>
                     <div class="sidebar-nav-item"><a href="#how-wide-a-tab-is">How wide a tab is</a></div>
                     <div class="sidebar-nav-item"><a href="#where-the-strip-sits">Where the strip sits</a></div>

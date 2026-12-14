@@ -290,6 +290,10 @@ TextBox
 <td><code>MahApps.Styles.TextBox.Search</code></td>
 <td>the same with a magnifier as the button's icon and the library's search command behind it</td>
 </tr>
+<tr>
+<td><code>MahApps.Styles.TextBox.Search.Win10</code>, <code>MahApps.Styles.TextBox.Search.WinUI</code></td>
+<td>the search box of the two Windows looks (on <code>develop</code>), see below</td>
+</tr>
 </tbody>
 </table>
 <div class="alert alert-info"><p><strong>In a released version there is a third, <code>MahApps.Styles.TextBox.Button</code>.</strong> It added a button bound to <code>TextBoxHelper.ButtonCommand</code>, and it is what 2.4.11 has. It is gone on <code>develop</code>: the base style carries the button now, so a command of your own needs no style but the base one. Asking for the old name after that ships leaves the box without a template at all.</p>
@@ -336,6 +340,11 @@ TextBox
 <p>On both of them the delete button comes and goes with the caret, the way the UWP box does, while a button carrying a <code>ButtonCommand</code> of your own stays where it is. It wears <code>MahApps.Styles.Button.TextControl.Delete</code>, and the chrome behind it is <code>MahApps.Templates.Button.TextControl.Win10</code> or <code>MahApps.Templates.Button.TextControl.WinUI</code>, which the <a href="passwordbox">password box</a> of the same look hands to its own two buttons and the rich text box below to its one.</p>
 <p>What each one is made of sits in the theme, <code>MahApps.Brushes.TextControl.*</code> for the Win10 style and <code>MahApps.Brushes.TextControl.WinUI.*</code> for the other, the WinUI set taken from the WinUI values themselves. Both point <code>ControlsHelper.DisabledBorderBrush</code> at what their own set has for a control with nothing left to say.</p>
 <p>The stronger line along the bottom edge of a WinUI box is a border of its own in the template rather than a gradient over the frame, and <code>ControlsHelper.BottomBorderBrush</code> is the brush for it. It keeps the corners of the frame behind it and stays two units whatever the box is high, which a gradient cannot: WPF works out where the colours of one land once and keeps that for the brush rather than for the control. On these styles <code>FocusBorderBrush</code> colours that edge instead of the whole frame.</p>
+<p><code>MahApps.Styles.TextBox.Search.Win10</code> and <code>MahApps.Styles.TextBox.Search.WinUI</code> are those two boxes with the query button of the UWP AutoSuggestBox: the Find glyph of the symbol font, with the search command of the library behind it, as on the Metro search box. Unlike the delete button it does not wait for the caret, since a search can be started from an empty box. Inside the <a href="../stylevariants/win10">Win10</a> or the <a href="../stylevariants/winui">WinUI</a> set, <code>MahApps.Styles.TextBox.Search</code> already gives the one of that set, since the set hands its own over under the plain key:</p>
+<pre><code class="language-xml">&lt;TextBox Style=&quot;{DynamicResource MahApps.Styles.TextBox.Search}&quot;
+         mah:TextBoxHelper.ButtonCommand=&quot;{Binding SearchCommand}&quot;
+         mah:TextBoxHelper.Watermark=&quot;Search&quot; /&gt;
+</code></pre>
 <p>The border thicknesses and the padding are resources too, so a style of your own can answer them differently without replacing the template:</p>
 <table>
 <thead>
