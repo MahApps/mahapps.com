@@ -27,6 +27,8 @@ Two implicit styles, applied by `Styles/Controls.xaml`. A MahApps status bar is 
 | `MahApps.Styles.StatusBarItem` | the implicit item style |
 | `MahApps.Styles.Separator.StatusBar` | the separator between items — **keyed, see below** |
 | `MahApps.Styles.StatusBar.Clean` | the Clean variant, dark text instead of light |
+| `MahApps.Styles.StatusBar.Win10`, `MahApps.Styles.StatusBarItem.Win10`, `MahApps.Styles.Separator.StatusBar.Win10` | the Windows 10 look (on `develop`) |
+| `MahApps.Styles.StatusBar.WinUI`, `MahApps.Styles.StatusBarItem.WinUI`, `MahApps.Styles.Separator.StatusBar.WinUI` | the WinUI look (on `develop`) |
 
 ## It borrows the window title colour
 
@@ -55,6 +57,10 @@ Both panels are the same markup. If you need a status bar in a plain `Window`, i
 ## The separator is not applied for you
 
 ![A bare separator and a styled one](images/statusbar-separator.png)
+
+:::{.alert .alert-info}
+**On `develop` the separator is applied for you.** `Styles/Controls.xaml` puts `MahApps.Styles.Separator.StatusBar` under `StatusBar.SeparatorStyleKey`, and the Win10 and the WinUI set put their own separators there, so a plain `<Separator/>` in a bar comes out right. What follows is for 2.4.11.
+:::
 
 A `<Separator/>` inside a `StatusBar` takes its style from `StatusBar.SeparatorStyleKey`, and **MahApps does not define that key**. The bar therefore gets the separator the system theme supplies, which is inset from the top and bottom of the strip and drawn for a grey one rather than for an accent-coloured one. The MahApps separator is `IdealForeground` at 0.75 opacity over the whole height of the bar, which is what belongs there.
 
@@ -117,6 +123,31 @@ A status bar arranges its items in a `DockPanel`, so `DockPanel.Dock="Right"` is
 ```
 
 That is WPF's doing rather than the library's: a status bar with no style at all behaves the same way.
+
+## The Windows 10 and the WinUI look
+
+:::{.alert .alert-info}
+**Both are on `develop`.** They are not in 2.4.11.
+:::
+
+Neither UWP nor WinUI has a status bar, so the two looks are drawn after the strip at the bottom of Notepad and the Explorer: a neutral band with a line along its top, text at the size of a caption, and thin dividers between the items. The [Win10](../stylevariants/win10) and the [WinUI](../stylevariants/winui) set apply them by type, the separator included.
+
+```xml
+<StatusBar Style="{StaticResource MahApps.Styles.StatusBar.WinUI}">
+    <StatusBarItem Content="Ready" Style="{StaticResource MahApps.Styles.StatusBarItem.WinUI}" />
+    <Separator Style="{StaticResource MahApps.Styles.Separator.StatusBar.WinUI}" />
+    <StatusBarItem Content="Ln 42, Col 7" Style="{StaticResource MahApps.Styles.StatusBarItem.WinUI}" />
+</StatusBar>
+```
+
+| | Windows 10 | WinUI |
+| --- | --- | --- |
+| Band | the chrome colour of the theme, a line of `SystemControlForegroundBaseLow` along the top | the fill a layer on Mica takes, a divider line along the top |
+| Text | Segoe UI at the caption size, in the full text colour | the caption cut of Segoe UI Variable, in the secondary text colour |
+| Item | `Padding` of 8 by 4 | `Padding` of 12 by 4 |
+| Separator | one unit, six units in from the top and the bottom | the same, in the divider colour |
+
+Unlike the Metro bar these do not borrow the title brush of the window, so they look the same in a `MetroWindow`, in a plain `Window` and in a dialog, and the strip stays quiet whatever accent the window has. The fonts are the ones of the set rather than the status-bar font of the shell.
 
 ## The Clean variant
 
