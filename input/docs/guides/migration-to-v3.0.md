@@ -84,6 +84,8 @@ The three `.Button` styles and `TextBoxHelper.TextButton` went together. In 2.4.
 | `TextBoxHelper.IsClearTextButtonBehaviorEnabled` | nothing; the templates set it, and the clearing is `MahAppsCommands.ClearControlCommand` now |
 | `ControlsHelper.FocusBorderThickness` | marked obsolete rather than removed; `ControlsHelper.FocusBorderBrush` colours the border the control already has, without the jump a thicker one causes |
 
+Two properties of a control went as well, and one is obsolete. `Tile.KeepDragging` and `Tile.TiltFactor` never did anything; XAML that still sets them no longer loads, and a tile that should tilt takes the `TiltBehavior` described on the [Tile](../controls/tile) page. `RangeSlider.MinRangeWidth` is marked obsolete and does nothing, `MinRange` alone keeps the thumbs apart now, so a project that treats warnings as errors has to drop it. [RangeSlider](../controls/rangeslider) has the detail.
+
 ## Types that changed shape
 
 **`PathIcon` is a control.** In 2.4.11 a vector icon was a `ContentControl` wearing a style with the geometry as its content. Now it is a control of its own with a `Data` property, which is what the library's own templates use.
