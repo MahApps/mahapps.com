@@ -200,8 +200,12 @@
             <div class="sidebar-nav-children">
                     <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/BF49D0A3">MoveSelection<wbr>(bool)<wbr></a></div>
                     <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/B4945AA4">OnApplyTemplate<wbr>()<wbr></a></div>
+                    <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/5192CC6B">On<wbr>Create<wbr>Automation<wbr>Peer<wbr>()<wbr></a></div>
+                    <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/B761B735">OnGotKeyboardFocus<wbr>(<wbr>Keyboard<wbr>Focus<wbr>Changed<wbr>Event<wbr>Args)<wbr></a></div>
+                    <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/171B0508">OnKeyDown<wbr>(KeyEventArgs)<wbr></a></div>
                     <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/33782279">OnMaximumChanged<wbr>(double, <wbr>double)<wbr></a></div>
                     <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/991DAA37">OnMinimumChanged<wbr>(double, <wbr>double)<wbr></a></div>
+                    <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/662520FB">On<wbr>Preview<wbr>Mouse<wbr>Left<wbr>Button<wbr>Down<wbr>(<wbr>Mouse<wbr>Button<wbr>Event<wbr>Args)<wbr></a></div>
                     <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/8D292D3E">ResetSelection<wbr>(bool)<wbr></a></div>
             </div>
             <div class="sidebar-nav-item sidebar-header">Property Members</div>
@@ -241,7 +245,10 @@
 
 
         <div class="lead mb-3">
-    Get/sets the minimum range that can be selected.
+    Get/sets the smallest distance there may be between <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/2AB0BABA">LowerValue</a></code> and
+    <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/B19EBD18">UpperValue</a></code>, in the units of <code class="language-csharp">RangeBase.Minimum</code> and
+    <code class="language-csharp">RangeBase.Maximum</code>. Raising it pushes the two values apart.
+    Defaults to 0, which lets them meet.
     </div>
 
     <div class="p-3 bg-light page-box container small">
@@ -268,6 +275,11 @@
 		<pre class="language-csharp"><code class="language-csharp">[Bindable(true)]&#xA;[Category(&quot;Common&quot;)]&#xA;public double MinRange { get; set; }</code></pre>
 
 
+		<h1 id="Remarks">Remarks</h1>
+		<div>
+    This is about the values, and about them alone: where it holds the two apart, the range
+    between them is drawn the width that distance is worth on the track.
+    </div>
 
 		<h1 id="Attributes">Attributes</h1>
 		<div class="table-responsive">
@@ -325,6 +337,7 @@
             <div class="sidebar-nav-item sidebar-header">On This Page</div>
             <div class="sidebar-nav-children">
                     <div class="sidebar-nav-item"><a href="#Syntax">Syntax</a></div>
+                    <div class="sidebar-nav-item"><a href="#Remarks">Remarks</a></div>
                     <div class="sidebar-nav-item"><a href="#Attributes">Attributes</a></div>
                     <div class="sidebar-nav-item"><a href="#Value">Value</a></div>
             </div>

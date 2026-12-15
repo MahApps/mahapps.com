@@ -143,6 +143,7 @@
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/DialogParticipation">DialogParticipation</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/DialogStateChangedEventArgs">Dialog<wbr>State<wbr>Changed<wbr>Event<wbr>Args</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/InputDialog">InputDialog</a></div>
+					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/InputDialogSettings">InputDialogSettings</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog">LoginDialog</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialogData">LoginDialogData</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialogSettings">LoginDialogSettings</a></div>
@@ -173,7 +174,7 @@
 
 
         <div class="lead mb-3">
-    Use the dialog coordinator to help you interfact with dialogs from a view model.
+    Use the dialog coordinator to help you interface with dialogs from a view model.
     </div>
 
     <div class="container-md">
@@ -256,6 +257,33 @@ class Type type-node
 							<td>
 								<div>
     Hides a visible Metro Dialog instance.
+    </div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/IDialogCoordinator/615C263C">ShowChildWindowAsync<wbr>(object, <wbr>ChildWindow, <wbr>ChildWindowManager<wbr>.<wbr>Overlay<wbr>Fill<wbr>Behavior)<wbr></a></td>
+							<td>Task</td>
+							<td>
+								<div>
+    Shows the given child window in the dialog container of the window the context is registered on.
+    </div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/IDialogCoordinator/9848AEA3">ShowChildWindowAsync<wbr>&lt;TResult&gt;<wbr><wbr>(object, <wbr>ChildWindow, <wbr>ChildWindowManager<wbr>.<wbr>Overlay<wbr>Fill<wbr>Behavior)<wbr></a></td>
+							<td>Task<wbr>&lt;TResult&gt;<wbr></td>
+							<td>
+								<div>
+    Shows the given child window in the dialog container of the window the context is registered on, and returns its result once it is closed.
+    </div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/IDialogCoordinator/B65393A8">Show<wbr>Content<wbr>Dialog<wbr>Async<wbr>(object, <wbr>ContentDialog)<wbr></a></td>
+							<td>Task<wbr>&lt;<a href="/mahapps.com/api/MahApps.Metro.Controls/ContentDialogResult">ContentDialogResult</a>&gt;<wbr></td>
+							<td>
+								<div>
+    Shows the given content dialog in the window the context is registered on, and returns what it was closed with.
     </div>
 							</td>
 						</tr>

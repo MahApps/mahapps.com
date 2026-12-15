@@ -200,8 +200,12 @@
             <div class="sidebar-nav-children">
                     <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/BF49D0A3">MoveSelection<wbr>(bool)<wbr></a></div>
                     <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/B4945AA4">OnApplyTemplate<wbr>()<wbr></a></div>
+                    <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/5192CC6B">On<wbr>Create<wbr>Automation<wbr>Peer<wbr>()<wbr></a></div>
+                    <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/B761B735">OnGotKeyboardFocus<wbr>(<wbr>Keyboard<wbr>Focus<wbr>Changed<wbr>Event<wbr>Args)<wbr></a></div>
+                    <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/171B0508">OnKeyDown<wbr>(KeyEventArgs)<wbr></a></div>
                     <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/33782279">OnMaximumChanged<wbr>(double, <wbr>double)<wbr></a></div>
                     <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/991DAA37">OnMinimumChanged<wbr>(double, <wbr>double)<wbr></a></div>
+                    <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/662520FB">On<wbr>Preview<wbr>Mouse<wbr>Left<wbr>Button<wbr>Down<wbr>(<wbr>Mouse<wbr>Button<wbr>Event<wbr>Args)<wbr></a></div>
                     <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/RangeSlider/8D292D3E">ResetSelection<wbr>(bool)<wbr></a></div>
             </div>
             <div class="sidebar-nav-item sidebar-header">Property Members</div>
@@ -241,7 +245,11 @@
 
 
         <div class="lead mb-3">
-    Get/sets the minimal distance between two thumbs.
+    Does nothing. It used to be the smallest width the range between the two thumbs could be
+    drawn with, and it was taken off the track before the values were laid out on it, which
+    moved both thumbs off the tick their value belongs to. A range of nothing is drawn as
+    nothing now, and the two thumbs meet; either of them opens the range again when it is
+    pulled the way it can go. Setting this changes neither the values nor the drawing.
     </div>
 
     <div class="p-3 bg-light page-box container small">
@@ -265,7 +273,7 @@
 
     </div>
 		<h1 id="Syntax">Syntax</h1>
-		<pre class="language-csharp"><code class="language-csharp">[Bindable(true)]&#xA;[Category(&quot;Common&quot;)]&#xA;public double MinRangeWidth { get; set; }</code></pre>
+		<pre class="language-csharp"><code class="language-csharp">[Bindable(true)]&#xA;[Category(&quot;Common&quot;)]&#xA;[Obsolete(MinRangeWidthIsGone)]&#xA;public double MinRangeWidth { get; set; }</code></pre>
 
 
 
@@ -285,6 +293,10 @@
 						</tr>
 						<tr>
 							<td>Category</td>
+							<td></td>
+						</tr>
+						<tr>
+							<td>ObsoleteAttribute</td>
 							<td></td>
 						</tr>
 				</tbody>

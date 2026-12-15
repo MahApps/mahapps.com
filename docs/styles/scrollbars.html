@@ -317,7 +317,7 @@ ScrollBar
 &lt;/ResourceDictionary&gt;
 </code></pre>
 <p>The first two are the thickness of the bar itself; the other two size the arrow buttons. Override only the first pair and the bar gets wider while the arrows stay small in the middle of it.</p>
-<div class="alert alert-info"><p><strong>The default is <code>12</code> in 3.0 and was <code>14</code> in 2.4.11.</strong> The figure above is 2.4.11, so its default bar is the wider one. Nothing else about the four resources changed.</p>
+<div class="alert alert-info"><p><strong>The default was <code>14</code> in 2.4.11.</strong> Nothing else about the four resources changed.</p>
 </div>
 <p>The vertical template also overrides <code>SystemParameters.VerticalScrollBarButtonHeightKey</code> to <code>50</code> inside the track, which is what <code>Track</code> uses as the minimum thumb length — so a vertical thumb never shrinks below 50 units however long the content is. The horizontal template sets no equivalent.</p>
 <h2 id="scrollviewer">ScrollViewer</h2>

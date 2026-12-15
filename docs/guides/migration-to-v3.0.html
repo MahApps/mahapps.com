@@ -316,6 +316,7 @@ Migration to v3.0
 </tr>
 </tbody>
 </table>
+<p><code>FlyoutTheme.Accent</code> is gone. A <code>Theme=&quot;Accent&quot;</code> on a flyout no longer loads; give the flyout a <code>Background</code> of its own instead, or a theme made for it with the <code>ThemeManager</code> (<a href="https://github.com/MahApps/MahApps.Metro/issues/4253">#4253</a>).</p>
 <p>Two properties of a control went as well, and one is obsolete. <code>Tile.KeepDragging</code> and <code>Tile.TiltFactor</code> never did anything; XAML that still sets them no longer loads, and a tile that should tilt takes the <code>TiltBehavior</code> described on the <a href="../controls/tile">Tile</a> page. <code>RangeSlider.MinRangeWidth</code> is marked obsolete and does nothing, <code>MinRange</code> alone keeps the thumbs apart now, so a project that treats warnings as errors has to drop it. <a href="../controls/rangeslider">RangeSlider</a> has the detail.</p>
 <h2 id="types-that-changed-shape">Types that changed shape</h2>
 <p><strong><code>PathIcon</code> is a control.</strong> In 2.4.11 a vector icon was a <code>ContentControl</code> wearing a style with the geometry as its content. Now it is a control of its own with a <code>Data</code> property, which is what the library's own templates use.</p>

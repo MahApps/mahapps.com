@@ -478,7 +478,7 @@ Flyouts
 <p><code>Position</code> is <code>Left</code>, <code>Right</code>, <code>Top</code> or <code>Bottom</code>, and <strong>defaults to <code>Left</code></strong>. Left and right flyouts take their <code>Width</code>, top and bottom ones their <code>Height</code>. The header row and its arrow button flip to match, so the arrow always points the way out.</p>
 <p><code>AnimateOnPositionChange</code> (default <code>True</code>) animates a change of <code>Position</code> while the flyout is open.</p>
 <h2 id="themes">Themes</h2>
-<p><img src="images/flyout-themes.png" alt="Dark, Light, Adapt, Inverse and Accent" /></p>
+<p><img src="images/flyout-themes.png" alt="Dark, Light, Adapt and Inverse" /></p>
 <table>
 <thead>
 <tr>
@@ -503,13 +503,10 @@ Flyouts
 <td><code>Inverse</code></td>
 <td>follows it, inverted</td>
 </tr>
-<tr>
-<td><code>Accent</code></td>
-<td>the accent colour; you have to pick readable foregrounds yourself</td>
-</tr>
 </tbody>
 </table>
 <p>The figure is rendered against a light application theme, which is why <code>Adapt</code> matches <code>Light</code> and <code>Inverse</code> matches <code>Dark</code>.</p>
+<p>2.4.11 has a fifth value, <code>Accent</code>, which fills the flyout with the accent colour and leaves readable foregrounds to you. 3.0 dropped it (<a href="https://github.com/MahApps/MahApps.Metro/issues/4253">#4253</a>). A flyout in the accent colour takes a <code>Background</code> of its own, or a theme made for it with the <code>ThemeManager</code>.</p>
 <div class="alert alert-info"><p><code>BorderThickness</code> on <code>MahApps.Styles.Flyout</code> is <strong><code>0</code></strong>. A <code>Light</code> or <code>Adapt</code> flyout over a light window therefore has no visible edge at all — in the figure above you can only tell where those two are by the text inside them. If that matters, give the flyout a <code>BorderThickness</code> and <code>BorderBrush</code>.</p>
 </div>
 <h2 id="modal">Modal</h2>

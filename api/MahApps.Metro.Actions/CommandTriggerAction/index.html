@@ -182,8 +182,8 @@
     		    <dt>Derived Types</dt>
     		    <dd>
     			    <ul class="list-unstyled">
-    					    <li><a href="/mahapps.com/api/MahApps.Metro.Actions/CloseTabItemAction">CloseTabItemAction</a></li>
     					    <li><a href="/mahapps.com/api/MahApps.Metro.Actions/CloseFlyoutAction">CloseFlyoutAction</a></li>
+    					    <li><a href="/mahapps.com/api/MahApps.Metro.Actions/CloseTabItemAction">CloseTabItemAction</a></li>
     			    </ul>
     		    </dd>
 
@@ -200,10 +200,10 @@
 	Type-->Base0["TriggerAction&lt;FrameworkElement&gt;"]
 	Type["CommandTriggerAction"]
 class Type type-node
-	Derived0["CloseTabItemAction"]-->Type
-	click Derived0 "/mahapps.com/api/MahApps.Metro.Actions/CloseTabItemAction"
-	Derived1["CloseFlyoutAction"]-->Type
-	click Derived1 "/mahapps.com/api/MahApps.Metro.Actions/CloseFlyoutAction"
+	Derived0["CloseFlyoutAction"]-->Type
+	click Derived0 "/mahapps.com/api/MahApps.Metro.Actions/CloseFlyoutAction"
+	Derived1["CloseTabItemAction"]-->Type
+	click Derived1 "/mahapps.com/api/MahApps.Metro.Actions/CloseTabItemAction"
 
 </div>
 			    </div>
@@ -220,6 +220,24 @@ class Type type-node
 
 
 
+            <h1 id="Constructors">Constructors</h1>
+            <div class="table-responsive">
+                <table class="table table-api table-striped table-hover two-cols">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                                <th>Summary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Actions/CommandTriggerAction/116D798E">CommandTriggerAction<wbr>()<wbr></a></td>
+                                    <td></td>
+                            </tr>
+                    </tbody>
+                </table>
+            </div>
+        
 
 
 		<h1 id="fields">Fields</h1>
@@ -273,7 +291,7 @@ class Type type-node
                 <tbody>
                         <tr>
                             <td><a href="/mahapps.com/api/MahApps.Metro.Actions/CommandTriggerAction/D3D43E72">Command</a></td>
-                            <td>ICommand</td>
+                            <td>ICommand?</td>
                             <td>
                                 <div>
     Gets or sets the command that this trigger is bound to.
@@ -286,6 +304,16 @@ class Type type-node
                             <td>
                                 <div>
     Gets or sets an object that will be passed to the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Actions/CommandTriggerAction/D3D43E72">Command</a></code> attached to this trigger.
+    </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Actions/CommandTriggerAction/4ED4BD7A">Pass<wbr>Associated<wbr>Object<wbr>To<wbr>Command</a></td>
+                            <td>bool</td>
+                            <td>
+                                <div>
+    Specifies whether the AssociatedObject should be passed to the bound RelayCommand.
+    This happens only if the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Actions/CommandTriggerAction/6C640DB9">CommandParameter</a></code> is not set.
     </div>
                             </td>
                         </tr>
@@ -347,6 +375,7 @@ class Type type-node
             <div class="sidebar-nav-item sidebar-header">On This Page</div>
             <div class="sidebar-nav-children">
                     <div class="sidebar-nav-item"><a href="#Syntax">Syntax</a></div>
+                    <div class="sidebar-nav-item"><a href="#Constructors">Constructors</a></div>
                     <div class="sidebar-nav-item"><a href="#Fields">Fields</a></div>
                     <div class="sidebar-nav-item"><a href="#Properties">Properties</a></div>
                     <div class="sidebar-nav-item"><a href="#Methods">Methods</a></div>

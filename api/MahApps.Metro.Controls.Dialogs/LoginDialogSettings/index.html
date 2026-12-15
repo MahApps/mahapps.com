@@ -143,6 +143,7 @@
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/DialogParticipation">DialogParticipation</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/DialogStateChangedEventArgs">Dialog<wbr>State<wbr>Changed<wbr>Event<wbr>Args</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/InputDialog">InputDialog</a></div>
+					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/InputDialogSettings">InputDialogSettings</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog">LoginDialog</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialogData">LoginDialogData</a></div>
 					<div class="sidebar-nav-item active"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialogSettings">LoginDialogSettings</a></div>
@@ -239,6 +240,10 @@ class Type type-node
                                 <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialogSettings/16BC04CD">LoginDialogSettings<wbr>()<wbr></a></td>
                                     <td></td>
                             </tr>
+                            <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialogSettings/C3311EBF">LoginDialogSettings<wbr>(<wbr>Metro<wbr>Dialog<wbr>Settings)<wbr></a></td>
+                                    <td></td>
+                            </tr>
                     </tbody>
                 </table>
             </div>
@@ -302,6 +307,13 @@ class Type type-node
                             </td>
                         </tr>
                         <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialogSettings/F1536229">Change<wbr>Focus<wbr>On<wbr>Username<wbr>Field<wbr>With<wbr>Enter</a></td>
+                            <td>bool</td>
+                            <td>
+                                <div></div>
+                            </td>
+                        </tr>
+                        <tr>
                             <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings/B36FB206">ColorScheme</a></td>
                             <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogColorScheme">Metro<wbr>Dialog<wbr>Color<wbr>Scheme</a></td>
                             <td>
@@ -313,7 +325,7 @@ class Type type-node
                         </tr>
                         <tr>
                             <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings/62659DDC">Custom<wbr>Resource<wbr>Dictionary</a></td>
-                            <td>ResourceDictionary</td>
+                            <td>ResourceDictionary?</td>
                             <td>
                                 <div>
     Gets or sets a custom resource dictionary which can contains custom styles, brushes or something else.
@@ -323,7 +335,7 @@ class Type type-node
                         </tr>
                         <tr>
                             <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings/5B817514">DefaultButtonFocus</a></td>
-                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MessageDialogResult">MessageDialogResult</a></td>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MessageDialogResult">MessageDialogResult?</a></td>
                             <td>
                                 <div>
     Gets or sets which button should be focused by default
@@ -336,7 +348,7 @@ class Type type-node
                             <td>string</td>
                             <td>
                                 <div>
-    Gets or sets the default text (just the inputdialog needed)
+    Gets or sets the default text for <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/InputDialog">InputDialog</a></code>.
     </div>
                                         <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings">MetroDialogSettings</a></em></small></div>
                             </td>
@@ -366,7 +378,8 @@ class Type type-node
                             <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MessageDialogResult">MessageDialogResult?</a></td>
                             <td>
                                 <div>
-    Gets or sets the dialog result when the user cancelled the dialog with 'ESC' key
+    Gets or sets the message dialog result when the dialog closes without a button press,
+    which is the 'ESC' key, 'ALT+F4' or the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings/25CA7616">CancellationToken</a></code>.
     </div>
                                         <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings">MetroDialogSettings</a></em></small></div>
                             </td>
@@ -399,6 +412,26 @@ class Type type-node
                             </td>
                         </tr>
                         <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings/C9811B34">Icon</a></td>
+                            <td>object</td>
+                            <td>
+                                <div>
+    Gets or sets the content used for the Icon ContentPresenter.
+    </div>
+                                        <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings">MetroDialogSettings</a></em></small></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings/912C2E18">IconTemplate</a></td>
+                            <td>DataTemplate?</td>
+                            <td>
+                                <div>
+    Gets or sets the DataTemplate used for the Icon ContentPresenter.
+    </div>
+                                        <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings">MetroDialogSettings</a></em></small></div>
+                            </td>
+                        </tr>
+                        <tr>
                             <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialogSettings/9E966BA2">InitialPassword</a></td>
                             <td>string</td>
                             <td>
@@ -418,6 +451,17 @@ class Type type-node
                             <td>
                                 <div>
     Gets or sets the maximum height. (Default is unlimited height, <a href="http://msdn.microsoft.com/de-de/library/system.double.nan">Double.NaN</a>)
+    </div>
+                                        <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings">MetroDialogSettings</a></em></small></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings/F3DC79ED">MessageForeground</a></td>
+                            <td>Brush?</td>
+                            <td>
+                                <div>
+    Gets or sets what the message of the dialog is written in. Left unset, it is written in
+    the same colour as the rest of the dialog, which is what it has always been.
     </div>
                                         <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings">MetroDialogSettings</a></em></small></div>
                             </td>
@@ -444,7 +488,7 @@ class Type type-node
                             <td>bool</td>
                             <td>
                                 <div>
-    Gets or sets wheater the owner of the dialog can be closed.
+    Gets or sets whether the owner of the dialog can be closed.
     </div>
                                         <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogSettings">MetroDialogSettings</a></em></small></div>
                             </td>

@@ -167,7 +167,7 @@
 
 
         <div class="lead mb-3">
-    Gets/sets the command that is executed when the Close Button is clicked.
+    Gets or sets the command that is executed when the Close Button is clicked.
     </div>
 
     <div class="p-3 bg-light page-box container small">
@@ -186,12 +186,12 @@
 
 
 				<dt>Property Type</dt>
-				<dd>ICommand</dd>
+				<dd>ICommand?</dd>
 	    </dl>
 
     </div>
 		<h1 id="Syntax">Syntax</h1>
-		<pre class="language-csharp"><code class="language-csharp">public ICommand CloseTabCommand { get; set; }</code></pre>
+		<pre class="language-csharp"><code class="language-csharp">public ICommand? CloseTabCommand { get; set; }</code></pre>
 
 
 
@@ -208,7 +208,7 @@
 				</thead>
 				<tbody>
 					<tr>
-						<td>ICommand</td>
+						<td>ICommand?</td>
 						<td></td>
 					</tr>
 				</tbody>

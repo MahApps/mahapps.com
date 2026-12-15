@@ -159,6 +159,7 @@
 
 
 
+        <div class="lead mb-3">Helper for getting <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Behaviors/PasswordBoxBindingBehavior/0620C5BE">PasswordProperty</a></code> from <span name="dpo" class="paramref">dpo</span>.</div>
 
     <div class="p-3 bg-light page-box container small">
         		<dl class="dl-horizontal">
@@ -179,7 +180,7 @@
 
     </div>
 		<h1 id="Syntax">Syntax</h1>
-		<pre class="language-csharp"><code class="language-csharp">[Category(AppName.MahApps)]&#xA;public static string GetPassword(DependencyObject dpo)</code></pre>
+		<pre class="language-csharp"><code class="language-csharp">[Category(AppName.MahApps)]&#xA;[AttachedPropertyBrowsableForType(typeof(PasswordBox))]&#xA;public static string GetPassword(DependencyObject dpo)</code></pre>
 
 
 
@@ -195,6 +196,10 @@
 				<tbody>
 						<tr>
 							<td>Category</td>
+							<td></td>
+						</tr>
+						<tr>
+							<td>Attached<wbr>Property<wbr>Browsable<wbr>For<wbr>Type</td>
 							<td></td>
 						</tr>
 				</tbody>
@@ -217,7 +222,7 @@
 						<tr>
 							<td>dpo</td>
 							<td>DependencyObject</td>
-							<td></td>
+							<td><code class="language-csharp">DependencyObject</code> to read <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Behaviors/PasswordBoxBindingBehavior/0620C5BE">PasswordProperty</a></code> from.</td>
 						</tr>
 				</tbody>
 			</table>
@@ -236,7 +241,7 @@
 				<tbody>
 					<tr>
 						<td>string</td>
-						<td></td>
+						<td>Password property value.</td>
 					</tr>
 				</tbody>
 			</table>

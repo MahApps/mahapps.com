@@ -431,7 +431,7 @@ public string Query { get; set; }
 </code></pre>
 <h2 id="richtextbox">RichTextBox</h2>
 <p><code>RichTextBox</code> gets the same treatment, one implicit style matching the <code>TextBox</code> look, <code>MahApps.Styles.RichTextBox</code>.</p>
-<p><img src="images/textbox-richtextbox.png" alt="The two RichTextBox styles" /></p>
+<p><img src="images/textbox-richtextbox.png" alt="A RichTextBox, plain and with the clear button" /></p>
 <p>It has the two Windows looks as well, <code>MahApps.Styles.RichTextBox.Win10</code> and <code>MahApps.Styles.RichTextBox.WinUI</code>. Each one is the text box of its look with a document in it, keeping the scrollbars a document needs and the room for as many lines as the box is given. UWP draws no button at all on its rich box, so the one there is the clear button of the library: it wears the chrome the text box hands its own button and comes and goes with the caret the way that one does.</p>
 <p>The frame of all three rich text boxes holds the inner grid from here on and clips it to the corners the frame leaves over, so a box with a <code>ControlsHelper.CornerRadius</code> no longer lets the fill of its button run over the corner.</p>
 <div class="alert alert-info"><p><strong>The base style behaves the way the text box does</strong>, the clear button included, since the clearing is <code>MahAppsCommands.ClearControlCommand</code> for both. <code>ButtonCommandParameter</code> defaults to the control itself, so a command of your own receives it without anything being passed. 2.4.11 has a second style instead, <code>MahApps.Styles.RichTextBox.Button</code>, whose button is always visible and binds straight to <code>ButtonCommand</code>; it is gone in 3.0.</p>

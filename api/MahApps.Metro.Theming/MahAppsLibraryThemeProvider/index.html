@@ -138,6 +138,10 @@
 			<div class="sidebar-nav-children">
 					<div class="sidebar-nav-item active"><a href="/mahapps.com/api/MahApps.Metro.Theming/MahAppsLibraryThemeProvider">Mah<wbr>Apps<wbr>Library<wbr>Theme<wbr>Provider</a></div>
 			</div>
+			<div class="sidebar-nav-item sidebar-header">Struct Types</div>
+			<div class="sidebar-nav-children">
+					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Theming/AccentPalette">AccentPalette</a></div>
+			</div>
 
 	</div>
                                             </div>
@@ -264,6 +268,18 @@ class Type type-node
 							<td>void</td>
 							<td>
 								<div></div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Theming/MahAppsLibraryThemeProvider/24AE4DF5">GetLibraryTheme<wbr>(DictionaryEntry)<wbr></a></td>
+							<td>LibraryTheme?</td>
+							<td>
+								<div>
+    Takes a dictionary from the assembly for a theme. ControlzEx turns down any dictionary that
+    merges others, so that one which only gathers themes is not taken for a theme itself. Ours
+    merge the base of their base colour, which holds what does not change with the accent, so a
+    theme dictionary that merges nothing but that base is taken as well.
+    </div>
 							</td>
 						</tr>
 				</tbody>

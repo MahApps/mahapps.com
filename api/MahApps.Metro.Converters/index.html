@@ -141,10 +141,20 @@
 			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Behaviors">MahApps<wbr>.Metro<wbr>.Behaviors</a></div>
 			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls">MahApps<wbr>.Metro<wbr>.Controls</a></div>
 			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs">MahApps<wbr>.Metro<wbr>.Controls<wbr>.Dialogs</a></div>
+			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Helper">MahApps<wbr>.Metro<wbr>.Controls<wbr>.Helper</a></div>
 			<div class="sidebar-nav-item active"><a href="/mahapps.com/api/MahApps.Metro.Converters">MahApps<wbr>.Metro<wbr>.Converters</a></div>
+			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Lang">MahApps<wbr>.Metro<wbr>.Lang</a></div>
 			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Markup">MahApps<wbr>.Metro<wbr>.Markup</a></div>
 			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Theming">MahApps<wbr>.Metro<wbr>.Theming</a></div>
 			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.ValueBoxes">MahApps<wbr>.Metro<wbr>.ValueBoxes</a></div>
+			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahAppsMetroApp">MahAppsMetroApp</a></div>
+			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahAppsMetroMvvmApp">MahAppsMetroMvvmApp</a></div>
+			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahAppsMetroMvvmApp.ViewModels">MahAppsMetroMvvmApp<wbr>.ViewModels</a></div>
+			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahAppsMetroNavApp">MahAppsMetroNavApp</a></div>
+			<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahAppsMetroNavApp.Pages">MahAppsMetroNavApp<wbr>.Pages</a></div>
+			<div class="sidebar-nav-item"><a href="/mahapps.com/api/System">System</a></div>
+			<div class="sidebar-nav-item"><a href="/mahapps.com/api/System.Diagnostics">System<wbr>.Diagnostics</a></div>
+			<div class="sidebar-nav-item"><a href="/mahapps.com/api/System.Diagnostics.CodeAnalysis">System<wbr>.Diagnostics<wbr>.CodeAnalysis</a></div>
 </div>
 	</div>
                                             </div>
@@ -174,9 +184,27 @@
                                     <td></td>
                             </tr>
                             <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/ButtonsPlacementToColumnConverter">Buttons<wbr>Placement<wbr>To<wbr>Column<wbr>Converter</a></td>
+                                    <td>
+    Works out which of the two columns beside the text a button strip stands in, out of
+    <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls/TextBoxHelper/8D33AB65">ButtonsAlignmentProperty</a></code> and
+    <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls/TextBoxHelper/8C9DB0C4">ButtonsPlacementProperty</a></code>.
+    </td>
+                            </tr>
+                            <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/ClipGeometryConverter">Clip<wbr>Geometry<wbr>Converter</a></td>
+                                    <td></td>
+                            </tr>
+                            <tr>
                                 <td><a href="/mahapps.com/api/MahApps.Metro.Converters/ClockDegreeConverter">ClockDegreeConverter</a></td>
                                     <td>
     Converts a double representing either hour/minute/second to the corresponding angle.
+    </td>
+                            </tr>
+                            <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/ColorChannel2GradientBrushConverter">Color<wbr>Channel2<wbr>Gradient<wbr>Brush<wbr>Converter</a></td>
+                                    <td>
+    Converts a given Color to a new LinearGradientBrush with the specified Channel.
     </td>
                             </tr>
                             <tr>
@@ -208,8 +236,27 @@
     </td>
                             </tr>
                             <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/ExpanderContentSlideConverter">Expander<wbr>Content<wbr>Slide<wbr>Converter</a></td>
+                                    <td>
+    Turns the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls/ExpanderHelper/8CC86B69">ContentSlideProperty</a></code> of the content site of an expander into
+    the transform that moves the site that part of its own size, towards the header.
+    </td>
+                            </tr>
+                            <tr>
                                 <td><a href="/mahapps.com/api/MahApps.Metro.Converters/FontSizeOffsetConverter">Font<wbr>Size<wbr>Offset<wbr>Converter</a></td>
                                     <td></td>
+                            </tr>
+                            <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/HSVColorChannel2BrushConverter">H<wbr>S<wbr>V<wbr>Color<wbr>Channel2<wbr>Brush<wbr>Converter</a></td>
+                                    <td>
+    Converts a given HSVColor to a new SolidColorBrush with the specified Channel.
+    </td>
+                            </tr>
+                            <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/HSVColorChannel2GradientBrushConverter">H<wbr>S<wbr>V<wbr>Color<wbr>Channel2<wbr>Gradient<wbr>Brush<wbr>Converter</a></td>
+                                    <td>
+    Converts a given HSVColor to a new LinearGradientBrush with the specified Channel.
+    </td>
                             </tr>
                             <tr>
                                 <td><a href="/mahapps.com/api/MahApps.Metro.Converters/HSVColorChannelMinMaxConverter">H<wbr>S<wbr>V<wbr>Color<wbr>Channel<wbr>Min<wbr>Max<wbr>Converter</a></td>
@@ -218,10 +265,21 @@
     </td>
                             </tr>
                             <tr>
-                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/IsNullConverter">IsNullConverter</a></td>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/InnerCornerRadiusConverter">Inner<wbr>Corner<wbr>Radius<wbr>Converter</a></td>
                                     <td>
-    Converts the value from true to false and false to true.
+    The corners of what fills a border, for content that rounds its own corners rather than being
+    clipped to the ones the frame leaves over. It takes the corner radius of the border, and
+    optionally its border thickness and its padding, and takes off what <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Converters/ClipGeometryConverter">ClipGeometryConverter</a></code>
+    takes off, so the two meet the frame in the same place.
     </td>
+                            </tr>
+                            <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/IsNotNullConverter">IsNotNullConverter</a></td>
+                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/IsNullConverter">IsNullConverter</a></td>
+                                    <td></td>
                             </tr>
                             <tr>
                                 <td><a href="/mahapps.com/api/MahApps.Metro.Converters/MarkupConverter">MarkupConverter</a></td>
@@ -270,8 +328,12 @@
     </td>
                             </tr>
                             <tr>
-                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/MetroTabItemCloseButtonWidthConverter">Metro<wbr>Tab<wbr>Item<wbr>Close<wbr>Button<wbr>Width<wbr>Converter</a></td>
-                                    <td></td>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/NonNegativeDoubleConverter">Non<wbr>Negative<wbr>Double<wbr>Converter</a></td>
+                                    <td>
+    Gives a number that cannot be below zero, for a size bound to a value that dips under it, such as the
+    <code class="language-csharp">System.Windows.Controls.DataGrid.CellsPanelHorizontalOffset</code> a grid with frozen columns rounds to
+    a fraction below zero while it scrolls sideways.
+    </td>
                             </tr>
                             <tr>
                                 <td><a href="/mahapps.com/api/MahApps.Metro.Converters/NullToUnsetValueConverter">Null<wbr>To<wbr>Unset<wbr>Value<wbr>Converter</a></td>
@@ -292,16 +354,34 @@
     </td>
                             </tr>
                             <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/StringIsNullOrEmptyConverter">String<wbr>Is<wbr>Null<wbr>Or<wbr>Empty<wbr>Converter</a></td>
+                                    <td></td>
+                            </tr>
+                            <tr>
                                 <td><a href="/mahapps.com/api/MahApps.Metro.Converters/StringToVisibilityConverter">String<wbr>To<wbr>Visibility<wbr>Converter</a></td>
                                     <td>
-        Converts a String into a Visibility enumeration (and back)
-        The FalseEquivalent can be declared with the "FalseEquivalent" property
+    Converts a String into a Visibility enumeration (and back).
+    The FalseEquivalent can be declared with the "FalseEquivalent" property.
     </td>
                             </tr>
                             <tr>
                                 <td><a href="/mahapps.com/api/MahApps.Metro.Converters/ThicknessBindingConverter">Thickness<wbr>Binding<wbr>Converter</a></td>
                                     <td>
     Converts a Thickness to a new Thickness. It's possible to ignore a side with the IgnoreThicknessSide property.
+    </td>
+                            </tr>
+                            <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/ThicknessFilterConverter">Thickness<wbr>Filter<wbr>Converter</a></td>
+                                    <td>
+    Filters a Thickness by the given Filter property. Result is a new Thickness with the filtered side.
+    </td>
+                            </tr>
+                            <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/ThicknessNegateConverter">Thickness<wbr>Negate<wbr>Converter</a></td>
+                                    <td>
+    Turns a <code class="language-csharp">Thickness</code> into the same one pointing the other way, every side negated.
+    A margin of that kind lets an element stand flush with the edge of a container whose padding
+    it is given, the editors of a DataGrid cell for instance.
     </td>
                             </tr>
                             <tr>
@@ -357,6 +437,10 @@
                             </tr>
                             <tr>
                                 <td><a href="/mahapps.com/api/MahApps.Metro.Converters/RadiusType">RadiusType</a></td>
+                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td><a href="/mahapps.com/api/MahApps.Metro.Converters/ResizeModeButtonType">ResizeModeButtonType</a></td>
                                     <td></td>
                             </tr>
                             <tr>

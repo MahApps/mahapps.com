@@ -139,6 +139,7 @@
         </div>
             <div class="sidebar-nav-item sidebar-header">Event Members</div>
             <div class="sidebar-nav-children">
+                    <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/BaseMetroTabControl/D9649F67">TabItemClosing</a></div>
                     <div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls/BaseMetroTabControl/725A3D16">TabItemClosingEvent</a></div>
             </div>
             <div class="sidebar-nav-item sidebar-header">Field Members</div>
@@ -174,7 +175,7 @@
 
 
         <div class="lead mb-3">
-    Get/sets the command that executes when a MetroTabItem's close button is clicked.
+    Get or sets the command that executes when a MetroTabItem's close button is clicked.
     </div>
 
     <div class="p-3 bg-light page-box container small">
@@ -193,12 +194,12 @@
 
 
 				<dt>Property Type</dt>
-				<dd>ICommand</dd>
+				<dd>ICommand?</dd>
 	    </dl>
 
     </div>
 		<h1 id="Syntax">Syntax</h1>
-		<pre class="language-csharp"><code class="language-csharp">public ICommand CloseTabCommand { get; set; }</code></pre>
+		<pre class="language-csharp"><code class="language-csharp">public ICommand? CloseTabCommand { get; set; }</code></pre>
 
 
 
@@ -215,7 +216,7 @@
 				</thead>
 				<tbody>
 					<tr>
-						<td>ICommand</td>
+						<td>ICommand?</td>
 						<td></td>
 					</tr>
 				</tbody>

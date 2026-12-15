@@ -327,7 +327,7 @@ ProgressBar
 </code></pre>
 <div class="alert alert-warning"><p><strong>In 2.4.11 <code>Foreground</code> does nothing on a <code>ProgressBar</code>.</strong> The template fills both the indicator and the stripes from <code>{DynamicResource MahApps.Brushes.Progress}</code> rather than from a template binding, so any value you set is dead. Fixed in 3.0 by <a href="https://github.com/MahApps/MahApps.Metro/issues/4579">#4579</a>; see <a href="../guides/migration-to-v3.0#what-changed-without-telling-you">what changed without telling you</a>.</p>
 </div>
-<p><img src="images/progressbar-brushes.png" alt="Foreground has no effect; replacing the brush resource does" /></p>
+<p><img src="images/progressbar-brushes.png" alt="The default bar, one with Foreground set and one with the brush resource replaced" /></p>
 <p>A <code>MahApps.Brushes.Progress</code> of your own in the resources of a bar recolours it too, and in 2.4.11 that is the only way:</p>
 <pre><code class="language-xml">&lt;ProgressBar Width=&quot;190&quot; Height=&quot;12&quot; Value=&quot;70&quot;&gt;
     &lt;ProgressBar.Resources&gt;

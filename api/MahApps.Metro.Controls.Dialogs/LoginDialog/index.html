@@ -143,6 +143,7 @@
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/DialogParticipation">DialogParticipation</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/DialogStateChangedEventArgs">Dialog<wbr>State<wbr>Changed<wbr>Event<wbr>Args</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/InputDialog">InputDialog</a></div>
+					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/InputDialogSettings">InputDialogSettings</a></div>
 					<div class="sidebar-nav-item active"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog">LoginDialog</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialogData">LoginDialogData</a></div>
 					<div class="sidebar-nav-item"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialogSettings">LoginDialogSettings</a></div>
@@ -216,10 +217,39 @@ class Type type-node
 	    </div>
     </div>
 		<h1 id="Syntax">Syntax</h1>
-		<pre class="language-csharp"><code class="language-csharp">public class LoginDialog : BaseMetroDialog</code></pre>
+		<pre class="language-csharp"><code class="language-csharp">[TemplatePart(Name = nameof(PART_AffirmativeButton), Type = typeof(Button))]&#xA;[TemplatePart(Name = nameof(PART_NegativeButton), Type = typeof(Button))]&#xA;[TemplatePart(Name = nameof(PART_TextBox), Type = typeof(TextBox))]&#xA;[TemplatePart(Name = nameof(PART_PasswordBox), Type = typeof(PasswordBox))]&#xA;public class LoginDialog : BaseMetroDialog</code></pre>
 
 
 
+		<h1 id="Attributes">Attributes</h1>
+		<div class="table-responsive">
+			<table class="table table-api table-striped table-hover two-cols">
+				<thead>
+					<tr>
+						<th>Type</th>
+						<th>Description</th>
+					</tr>
+				</thead>
+				<tbody>
+						<tr>
+							<td>TemplatePart</td>
+							<td></td>
+						</tr>
+						<tr>
+							<td>TemplatePart</td>
+							<td></td>
+						</tr>
+						<tr>
+							<td>TemplatePart</td>
+							<td></td>
+						</tr>
+						<tr>
+							<td>TemplatePart</td>
+							<td></td>
+						</tr>
+				</tbody>
+			</table>
+		</div>
 
 
 
@@ -245,6 +275,34 @@ class Type type-node
 							<td></td>
 							<td>
 								<div>Identifies the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/B9D1D929">AffirmativeButtonText</a></code> dependency property.</div>
+										<div><small><em>static</em></small></div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/E9C94101">Change<wbr>Focus<wbr>On<wbr>Username<wbr>Field<wbr>With<wbr>Enter<wbr>Property</a></td>
+							<td>DependencyProperty</td>
+							<td></td>
+							<td>
+								<div>Identifies the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/E9C94101">ChangeFocusOnUsernameFieldWithEnterProperty</a></code> dependency property.</div>
+										<div><small><em>static</em></small></div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/8EE5ED06">ColorSchemeProperty</a></td>
+							<td>DependencyProperty</td>
+							<td></td>
+							<td>
+								<div>Identifies the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/A0A4AAAC">ColorScheme</a></code> dependency property.</div>
+										<div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
+										<div><small><em>static</em></small></div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/F412E187">Default<wbr>Button<wbr>Focus<wbr>Property</a></td>
+							<td>DependencyProperty</td>
+							<td></td>
+							<td>
+								<div>Identifies the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/62269C63">DefaultButtonFocus</a></code> dependency property.</div>
 										<div><small><em>static</em></small></div>
 							</td>
 						</tr>
@@ -314,6 +372,45 @@ class Type type-node
 							<td></td>
 							<td>
 								<div>Identifies the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/01A300F5">DialogTop</a></code> dependency property.</div>
+										<div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
+										<div><small><em>static</em></small></div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/246F15C9">Enable<wbr>Password<wbr>Preview<wbr>Property</a></td>
+							<td>DependencyProperty</td>
+							<td></td>
+							<td>
+								<div>Identifies the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/C1AD0F77">EnablePasswordPreview</a></code> dependency property.</div>
+										<div><small><em>static</em></small></div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/EE1466E6">IconProperty</a></td>
+							<td>DependencyProperty</td>
+							<td></td>
+							<td>
+								<div>Identifies the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/8DB847D7">Icon</a></code> dependency property.</div>
+										<div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
+										<div><small><em>static</em></small></div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/7F1E0304">IconTemplateProperty</a></td>
+							<td>DependencyProperty</td>
+							<td></td>
+							<td>
+								<div>Identifies the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/84753A9C">IconTemplate</a></code> dependency property.</div>
+										<div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
+										<div><small><em>static</em></small></div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/B05A14FB">Message<wbr>Foreground<wbr>Property</a></td>
+							<td>DependencyProperty</td>
+							<td></td>
+							<td>
+								<div>Identifies the <code class="language-csharp"><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/CAD2BCB7">MessageForeground</a></code> dependency property.</div>
 										<div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
 										<div><small><em>static</em></small></div>
 							</td>
@@ -459,6 +556,31 @@ class Type type-node
                             </td>
                         </tr>
                         <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/050DA3BF">Change<wbr>Focus<wbr>On<wbr>Username<wbr>Field<wbr>With<wbr>Enter</a></td>
+                            <td>bool</td>
+                            <td>
+                                <div></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/A0A4AAAC">ColorScheme</a></td>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MetroDialogColorScheme">Metro<wbr>Dialog<wbr>Color<wbr>Scheme</a></td>
+                            <td>
+                                <div></div>
+                                        <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/62269C63">DefaultButtonFocus</a></td>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/MessageDialogResult">MessageDialogResult</a></td>
+                            <td>
+                                <div>
+    Gets or sets which button is the one a press of return stands for, and which is marked as
+    such. The caret waits in the field either way, since that is what there is to fill in.
+    </div>
+                            </td>
+                        </tr>
+                        <tr>
                             <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/2A80DAA3">DialogBottom</a></td>
                             <td>object</td>
                             <td>
@@ -537,6 +659,29 @@ class Type type-node
                             </td>
                         </tr>
                         <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/C1AD0F77">Enable<wbr>Password<wbr>Preview</a></td>
+                            <td>bool</td>
+                            <td>
+                                <div></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/8DB847D7">Icon</a></td>
+                            <td>object</td>
+                            <td>
+                                <div></div>
+                                        <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/84753A9C">IconTemplate</a></td>
+                            <td>DataTemplate?</td>
+                            <td>
+                                <div></div>
+                                        <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
+                            </td>
+                        </tr>
+                        <tr>
                             <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/74E796BB">LogicalChildren</a></td>
                             <td>IEnumerator</td>
                             <td>
@@ -552,6 +697,17 @@ class Type type-node
                             </td>
                         </tr>
                         <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/CAD2BCB7">MessageForeground</a></td>
+                            <td>Brush?</td>
+                            <td>
+                                <div>
+    Gets or sets what the message of this dialog is written in. Left unset, the message is
+    written in <code class="language-csharp">Control.Foreground</code> along with the rest of the dialog.
+    </div>
+                                        <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
+                            </td>
+                        </tr>
+                        <tr>
                             <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/94583142">Negative<wbr>Button<wbr>Button<wbr>Visibility</a></td>
                             <td>Visibility</td>
                             <td>
@@ -563,6 +719,17 @@ class Type type-node
                             <td>string</td>
                             <td>
                                 <div></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/CC5E455B">OwningWindow</a></td>
+                            <td><a href="/mahapps.com/api/MahApps.Metro.Controls/MetroWindow">MetroWindow</a></td>
+                            <td>
+                                <div>
+    Gets the window this dialog belongs to. While the dialog is shown that is the window showing
+    it, otherwise the one handed to the constructor, if there was one.
+    </div>
+                                        <div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
                             </td>
                         </tr>
                         <tr>
@@ -609,7 +776,7 @@ class Type type-node
                         </tr>
                         <tr>
                             <td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/3B5F8CA9">Title</a></td>
-                            <td>string</td>
+                            <td>object</td>
                             <td>
                                 <div>
     Gets or sets the title of the dialog.
@@ -664,6 +831,21 @@ class Type type-node
 							</td>
 						</tr>
 						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/0847C3A7">OnApplyTemplate<wbr>()<wbr></a></td>
+							<td>void</td>
+							<td>
+								<div></div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/0247765C">OnClose<wbr>()<wbr></a></td>
+							<td>void</td>
+							<td>
+								<div></div>
+										<div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
+							</td>
+						</tr>
+						<tr>
 							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/7B9E682D">On<wbr>Create<wbr>Automation<wbr>Peer<wbr>()<wbr></a></td>
 							<td>AutomationPeer</td>
 							<td>
@@ -672,19 +854,28 @@ class Type type-node
 							</td>
 						</tr>
 						<tr>
-							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/LoginDialog/B8127ACD">OnLoaded<wbr>()<wbr></a></td>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/CD76F8D3">OnKeyDown<wbr>(KeyEventArgs)<wbr></a></td>
 							<td>void</td>
 							<td>
 								<div></div>
+										<div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
 							</td>
 						</tr>
 						<tr>
-							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/0601445E">RequestCloseAsync<wbr>()<wbr></a></td>
-							<td>Task</td>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/6457CF39">OnLoaded<wbr>()<wbr></a></td>
+							<td>void</td>
 							<td>
 								<div>
-    Requests an externally shown Dialog to close. Will throw an exception if the Dialog is inside of a MetroWindow.
+    This is called in the loaded event.
     </div>
+										<div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
+							</td>
+						</tr>
+						<tr>
+							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog/5B5B4A40">OnShown<wbr>()<wbr></a></td>
+							<td>void</td>
+							<td>
+								<div></div>
 										<div><small><em>Inherited from <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/BaseMetroDialog">BaseMetroDialog</a></em></small></div>
 							</td>
 						</tr>
@@ -722,40 +913,6 @@ class Type type-node
 
 
 
-		<h1 id="ExtensionMethods">Extension Methods</h1>
-		<div class="box-body no-padding table-responsive">
-			<table class="table table-api table-striped table-hover three-cols">
-				<thead>
-					<tr>
-						<th>Name</th>
-						<th>Value</th>
-						<th>Summary</th>
-					</tr>
-				</thead>
-				<tbody>
-						<tr>
-							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/DialogManager/6FB01E12">ShowDialogExternally<wbr>&lt;LoginDialog&gt;<wbr><wbr>(Window, <wbr>Action<wbr>&lt;Window&gt;<wbr>)<wbr></a></td>
-							<td>TDialog</td>
-							<td>
-								<div>
-    Create and show an external dialog.
-    </div>
-								<div><small><em>From <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/DialogManager">DialogManager</a></em></small></div>
-							</td>
-						</tr>
-						<tr>
-							<td><a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/DialogManager/4F433373">Show<wbr>Modal<wbr>Dialog<wbr>Externally<wbr>&lt;LoginDialog&gt;<wbr><wbr>(Window, <wbr>Action<wbr>&lt;Window&gt;<wbr>)<wbr></a></td>
-							<td>TDialog</td>
-							<td>
-								<div>
-    Create and show an external modal dialog.
-    </div>
-								<div><small><em>From <a href="/mahapps.com/api/MahApps.Metro.Controls.Dialogs/DialogManager">DialogManager</a></em></small></div>
-							</td>
-						</tr>
-				</tbody>
-			</table>
-		</div>
 
 
 
@@ -772,10 +929,10 @@ class Type type-node
             <div class="sidebar-nav-item sidebar-header">On This Page</div>
             <div class="sidebar-nav-children">
                     <div class="sidebar-nav-item"><a href="#Syntax">Syntax</a></div>
+                    <div class="sidebar-nav-item"><a href="#Attributes">Attributes</a></div>
                     <div class="sidebar-nav-item"><a href="#Fields">Fields</a></div>
                     <div class="sidebar-nav-item"><a href="#Properties">Properties</a></div>
                     <div class="sidebar-nav-item"><a href="#Methods">Methods</a></div>
-                    <div class="sidebar-nav-item"><a href="#ExtensionMethods">Extension Methods</a></div>
             </div>
         </div>
 
