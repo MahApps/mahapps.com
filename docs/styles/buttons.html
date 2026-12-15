@@ -268,7 +268,7 @@ Buttons
 <p>The default button is a rounded, bordered button with bold, upper-cased content. The upper-casing is not a font trick: the style sets <code>ControlsHelper.ContentCharacterCasing</code> to <code>Upper</code>, and setting it back to <code>Normal</code> gives you the content as written.</p>
 <pre><code class="language-xml">&lt;Button mah:ControlsHelper.ContentCharacterCasing=&quot;Normal&quot; Content=&quot;Save&quot; /&gt;
 </code></pre>
-<p>Along with it the style sets <code>ControlsHelper.CornerRadius</code> to <code>3</code>, which is yours to override. A released version also sets <code>FocusBorderThickness</code> to <code>2</code>, which made the border thicker while the button had the focus and moved its content along with it. That is gone on <code>develop</code>: focus colours the border through <code>FocusBorderBrush</code> and leaves its thickness alone. See <a href="../helper/controlshelper">ControlsHelper</a>.</p>
+<p>Along with it the style sets <code>ControlsHelper.CornerRadius</code> to <code>3</code>, which is yours to override. Focus colours the border through <code>FocusBorderBrush</code> and leaves its thickness alone; 2.4.11 set <code>FocusBorderThickness</code> to <code>2</code> instead, which made the border thicker while the button had the focus and moved its content along with it. See <a href="../helper/controlshelper">ControlsHelper</a>.</p>
 <h2 id="the-square-styles">The square styles</h2>
 <pre><code class="language-xml">&lt;Button Style=&quot;{StaticResource MahApps.Styles.Button.Square}&quot; Content=&quot;Save&quot; /&gt;
 </code></pre>
@@ -294,13 +294,13 @@ Buttons
 </tr>
 <tr>
 <td><code>MahApps.Styles.Button.Accent</code></td>
-<td>the button for the one action that matters most, in the look of the set it stands in: the square accent one here, the accent button of the <a href="../stylevariants/win10">Win10</a> or the <a href="../stylevariants/winui">WinUI</a> set inside those (on <code>develop</code>)</td>
+<td>the button for the one action that matters most, in the look of the set it stands in: the square accent one here, the accent button of the <a href="../stylevariants/win10">Win10</a> or the <a href="../stylevariants/winui">WinUI</a> set inside those</td>
 </tr>
 </tbody>
 </table>
 <div class="alert alert-info"><p>Look at the captions in the figure above: the default style upper-cases its content, but the square styles set <code>ContentCharacterCasing</code> to <strong><code>Lower</code></strong>, so <code>Content=&quot;Save&quot;</code> comes out as <em>save</em>. It is a deliberate part of the look rather than an accident, but it surprises people who expect the content verbatim. Set the property to <code>Normal</code> if you want it as written, or, since both casings come out of resources rather than out of the styles, override <code>MahApps.CharacterCasing.Button.Square</code> once and every square button follows. The default style reads <code>MahApps.CharacterCasing.Button</code> the same way.</p>
 </div>
-<p><code>MahApps.Styles.Button.MetroSquare</code> is a third square variant, and it leaves the casing alone:</p>
+<p>2.4.11 has a third square variant, <code>MahApps.Styles.Button.MetroSquare</code>, which leaves the casing alone:</p>
 <p><img src="images/buttons-metrosquare.png" alt="MetroSquare and its accented variant" /></p>
 <table>
 <thead>
@@ -320,7 +320,7 @@ Buttons
 </tr>
 </tbody>
 </table>
-<p><strong>Both of those keys are on their way out.</strong> They were dropped from the library in July 2022 as unused, and no release carries that removal yet, so 2.4.11 still has them and the next version will not. The nearest thing left afterwards is <code>MahApps.Styles.Button.Square</code> with <code>ControlsHelper.ContentCharacterCasing</code> back at <code>Normal</code>.</p>
+<p><strong>Both of those keys are gone in 3.0.</strong> The nearest thing left is <code>MahApps.Styles.Button.Square</code> with <code>ControlsHelper.ContentCharacterCasing</code> back at <code>Normal</code>. See <a href="../guides/migration-to-v3.0#style-keys-that-are-gone">style keys that are gone</a>.</p>
 <h2 id="circle-flat-and-chromeless">Circle, flat and chromeless</h2>
 <p><img src="images/buttons-circle-flat.png" alt="A circle button, a flat button and a chromeless one" /></p>
 <table>
@@ -354,7 +354,7 @@ Buttons
 <div class="alert alert-info"><p>The flat button needs no extra import. Older documentation says to merge <code>Styles/Controls.FlatButton.xaml</code> — that dictionary still exists, but all it does is make the flat style <strong>implicit for every <code>Button</code> in scope</strong>. <code>MahApps.Styles.Button.Flat</code> itself lives in <code>Controls.Buttons.xaml</code>, which <code>Controls.xaml</code> already merges, so referencing it by key works out of the box.</p>
 </div>
 <h2 id="the-windows-10-set">The Windows 10 set</h2>
-<p><strong>Three more keys are on <code>develop</code> and in no release yet.</strong> Not one of them is in 2.4.11:</p>
+<p><strong>Three more keys, new in 3.0.</strong> Not one of them is in 2.4.11:</p>
 <table>
 <thead>
 <tr>
@@ -379,7 +379,7 @@ Buttons
 </table>
 <p>The last name promises more accent than it shows. <code>Flat.Accent</code> is the plain button at rest with a one pixel border, hovering moves that border to the accent colour, and the accent fills the button only while it is really held down.</p>
 <h2 id="the-winui-set">The WinUI set</h2>
-<p><strong>Two more keys, also on <code>develop</code> and in no release yet:</strong></p>
+<p><strong>Two more keys, also new in 3.0:</strong></p>
 <table>
 <thead>
 <tr>

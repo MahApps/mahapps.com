@@ -1150,7 +1150,7 @@ private void ColorPicker_SelectedColorChanged(object sender, RoutedPropertyChang
 <p><img src="images/ColorPicker_ThemeExample.png" alt="The whole window in the colour that was picked" /></p>
 <h2 id="colour-names-and-the-colorhelper">Colour names and the ColorHelper</h2>
 <p>A colour has a name, and the name can be translated. <code>ColorHelper</code> turns one into the other, in both directions, against a <code>Dictionary&lt;Color, string&gt;</code>.</p>
-<div class="alert alert-warning"><p><strong><code>ColorHelper</code> is an instance class on <code>develop</code> and was a static one in 2.4.11.</strong> Calls go through <code>ColorHelper.DefaultInstance</code> rather than through the type, <code>ColorNamesDictionary</code> is read-only, the dictionary key is <code>Color</code> rather than <code>Color?</code>, and <code>GetColorName</code> takes a third argument saying whether the alpha channel counts.</p>
+<div class="alert alert-warning"><p><strong><code>ColorHelper</code> is an instance class and was a static one in 2.4.11.</strong> Calls go through <code>ColorHelper.DefaultInstance</code> rather than through the type, <code>ColorNamesDictionary</code> is read-only, the dictionary key is <code>Color</code> rather than <code>Color?</code>, and <code>GetColorName</code> takes a third argument saying whether the alpha channel counts. The <a href="../guides/migration-to-v3.0#types-that-changed-shape">migration guide</a> lists it with the other breaking changes.</p>
 </div>
 <pre><code class="language-csharp">// the name of a colour, from the default dictionary, alpha ignored
 string? name = ColorHelper.DefaultInstance.GetColorName(myColor, null, false);
@@ -1202,7 +1202,7 @@ public class MyColorHelper : ColorHelper
 &lt;mah:ColorPicker ColorHelper=&quot;{Binding Source={x:Static my:MyColorHelper.DefaultInstance}}&quot; /&gt;
 </code></pre>
 <h2 id="the-windows-looks">The Windows looks</h2>
-<div class="alert alert-info"><p>New on <code>develop</code>.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> It is not in 2.4.11.</p>
 </div>
 <p><code>MahApps.Styles.ColorPicker.Win10</code> and <code>MahApps.Styles.ColorPicker.WinUI</code> put the control in the look of the <a href="../stylevariants/win10">Windows 10</a> and the <a href="../stylevariants/winui">WinUI</a> set. Either one is the combo box of that set with a swatch and the name of a colour where the one pick would stand: the same fill, the same frame, the same padding and the same chevron, so a picker and a combo box standing next to each other in a form are the same height and the same colour. The WinUI one rounds its corners and says the focus with the stronger line along its bottom edge.</p>
 <p>What comes down behind the field follows the set as well. The groups of swatches are headed by plain text rather than by a filled bar, because neither Windows 10 nor WinUI heads a group with one, and the boxes on the canvas are the text box and the up-down of the set. WinUI rounds the swatches, the square hue and value are picked in, the preview and the bars by the same number it rounds a control by.</p>

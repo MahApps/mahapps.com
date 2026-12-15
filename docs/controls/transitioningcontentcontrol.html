@@ -450,11 +450,11 @@ TransitioningContentControl
     &lt;mah:TransitioningContentControl Content=&quot;{Binding Second}&quot; /&gt;
 &lt;/StackPanel&gt;
 </code></pre>
-<p>In a released version this does not work, in two ways. The property is registered with <code>DependencyProperty.Register</code> rather than <code>RegisterAttached</code>, so the markup above does not compile: <code>MC3015: The attached property 'TransitioningContentControl.Transition' is not defined on 'StackPanel' or one of its base classes</code>. And the default style carries <code>&lt;Setter Property=&quot;Transition&quot; Value=&quot;Default&quot; /&gt;</code>, which beats an inherited value in the <a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/properties/dependency-property-value-precedence">precedence order</a>, so even <code>SetValue</code> on a parent leaves every control at <code>Default</code>. Both changed on <code>develop</code> and ship with the next release.</p>
+<p>This is new in 3.0. In 2.4.11 <code>Transition</code> is an ordinary dependency property, so the markup above fails with <code>MC3015</code>, and the default style sets <code>Transition</code> to <code>Default</code>, which would beat an inherited value anyway.</p>
 </div>
 <h2 id="what-a-change-of-content-costs">What a change of content costs</h2>
 <p>Changing the content builds the view that arrives. The one leaving is already standing and stays where it is until it has faded.</p>
-<div class="alert alert-info"><p>New on <code>develop</code>. In a released version both were built, so in a view model first application the constructor of a view runs as it leaves the screen, with whatever work hangs off it. That is <a href="https://github.com/MahApps/MahApps.Metro/issues/4108">#4108</a>.</p>
+<div class="alert alert-info"><p>New in 3.0, which is <a href="https://github.com/MahApps/MahApps.Metro/issues/4108">#4108</a>. In 2.4.11 both are built, so in a view model first application the constructor of a view runs as it leaves the screen, with whatever work hangs off it.</p>
 <p>Content sharing a template with what is showing still builds one view. A fade shows both at once, so both have to be there, which is the one thing a plain <code>ContentControl</code> gets away with that this cannot.</p>
 </div>
 <h2 id="when-the-content-changes-again-mid-transition">When the content changes again mid-transition</h2>
@@ -557,7 +557,7 @@ return source.GetStoryboard(currentTransition) is not null
 </code></pre>
 <p>Nothing is thrown and nothing is written back to the property, so a binding on <code>Transition</code> survives a value it cannot use and still delivers the next one from its source. The animation that does not play is the only symptom, which makes a mistyped <code>CustomVisualStatesName</code> the first thing to check.</p>
 <p><code>OnApplyTemplate</code> runs the same coercion, so a transition set before the template was applied is checked as soon as the states are known. A template that has none of the states, <code>DefaultTransition</code> included, leaves the control at <code>Default</code> and without an animation rather than failing.</p>
-<p>In a released version this path throws instead. The property changed callback writes the previous transition back over whatever was on the property, a binding included, and throws an <code>ArgumentException</code> whose message is the leftover placeholder <code>Temporary removed exception message</code>. Two transitions that both fail revert each other until the stack overflows. The behaviour above is on <code>develop</code> and ships with the next release.</p>
+<p>In 2.4.11 this path throws instead: an <code>ArgumentException</code> with the placeholder message <code>Temporary removed exception message</code>, after the previous transition has been written back over the property, a binding included.</p>
 </div>
 <h2 id="related">Related</h2>
 <p><a href="metrocontentcontrol">MetroContentControl</a> for a control that animates its own entrance rather than the change between contents. <a href="flipview">FlipView</a> uses a <code>TransitioningContentControl</code> internally, which is where its <code>LeftTransition</code> and friends come from.</p>

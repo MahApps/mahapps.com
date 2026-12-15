@@ -300,11 +300,11 @@ StatusBar
 </tr>
 <tr>
 <td><code>MahApps.Styles.StatusBar.Win10</code>, <code>MahApps.Styles.StatusBarItem.Win10</code>, <code>MahApps.Styles.Separator.StatusBar.Win10</code></td>
-<td>the Windows 10 look (on <code>develop</code>)</td>
+<td>the Windows 10 look (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>MahApps.Styles.StatusBar.WinUI</code>, <code>MahApps.Styles.StatusBarItem.WinUI</code>, <code>MahApps.Styles.Separator.StatusBar.WinUI</code></td>
-<td>the WinUI look (on <code>develop</code>)</td>
+<td>the WinUI look (new in 3.0)</td>
 </tr>
 </tbody>
 </table>
@@ -336,22 +336,21 @@ StatusBar
            Foreground=&quot;{DynamicResource MahApps.Brushes.IdealForeground}&quot; /&gt;
 </code></pre>
 </div>
-<h2 id="the-separator-is-not-applied-for-you">The separator is not applied for you</h2>
+<h2 id="the-separator">The separator</h2>
 <p><img src="images/statusbar-separator.png" alt="A bare separator and a styled one" /></p>
-<div class="alert alert-info"><p><strong>On <code>develop</code> the separator is applied for you.</strong> <code>Styles/Controls.xaml</code> puts <code>MahApps.Styles.Separator.StatusBar</code> under <code>StatusBar.SeparatorStyleKey</code>, and the Win10 and the WinUI set put their own separators there, so a plain <code>&lt;Separator/&gt;</code> in a bar comes out right. What follows is for 2.4.11.</p>
-</div>
-<p>A <code>&lt;Separator/&gt;</code> inside a <code>StatusBar</code> takes its style from <code>StatusBar.SeparatorStyleKey</code>, and <strong>MahApps does not define that key</strong>. The bar therefore gets the separator the system theme supplies, which is inset from the top and bottom of the strip and drawn for a grey one rather than for an accent-coloured one. The MahApps separator is <code>IdealForeground</code> at 0.75 opacity over the whole height of the bar, which is what belongs there.</p>
-<p><code>MahApps.Styles.Separator.StatusBar</code> exists; it just has to be asked for, on every separator:</p>
-<pre><code class="language-xml">&lt;Separator Style=&quot;{StaticResource MahApps.Styles.Separator.StatusBar}&quot; /&gt;
-</code></pre>
-<div class="alert alert-warning"><p><strong>An implicit style will not do it for all of them.</strong> While it prepares the containers, a <code>StatusBar</code> hands every separator a resource reference to <code>SeparatorStyleKey</code>, and that beats an implicit <code>TargetType=&quot;{x:Type Separator}&quot;</code> style, so one put in the bar's resources without a key changes nothing. Under the key it does, and then the one line really is all of them:</p>
+<p>A <code>&lt;Separator/&gt;</code> inside a <code>StatusBar</code> takes its style from <code>StatusBar.SeparatorStyleKey</code>. <code>Styles/Controls.xaml</code> puts <code>MahApps.Styles.Separator.StatusBar</code> under that key, and the Win10 and the WinUI set put their own separators there, so a plain <code>&lt;Separator/&gt;</code> in a bar comes out right: <code>IdealForeground</code> at 0.75 opacity over the whole height of the bar. The system theme's separator, on the left of the figure, is inset from the top and bottom of the strip and drawn for a grey bar rather than an accent-coloured one.</p>
+<div class="alert alert-warning"><p><strong>An implicit style will not change it.</strong> While it prepares the containers, a <code>StatusBar</code> hands every separator a resource reference to <code>SeparatorStyleKey</code>, and that beats an implicit <code>TargetType=&quot;{x:Type Separator}&quot;</code> style, so one put in the bar's resources without a key changes nothing. Under the key it does, and then the one line really is all of them:</p>
 <pre><code class="language-xml">&lt;StatusBar.Resources&gt;
     &lt;Style x:Key=&quot;{x:Static StatusBar.SeparatorStyleKey}&quot;
            BasedOn=&quot;{StaticResource MahApps.Styles.Separator.StatusBar}&quot;
            TargetType=&quot;{x:Type Separator}&quot; /&gt;
 &lt;/StatusBar.Resources&gt;
 </code></pre>
-<p>The same style under the same key in <code>App.xaml</code> covers every status bar in the application. Naming the style on the separator itself keeps working either way, since a style set there is a local value and the bar leaves that alone.</p>
+<p>The same style under the same key in <code>App.xaml</code> covers every status bar in the application. Naming a style on the separator itself works either way, since a style set there is a local value and the bar leaves that alone.</p>
+</div>
+<div class="alert alert-info"><p><strong>In 2.4.11 MahApps does not define that key</strong>, so the bar gets the separator of the system theme. Put the style under the key yourself as above, or name it on every separator:</p>
+<pre><code class="language-xml">&lt;Separator Style=&quot;{StaticResource MahApps.Styles.Separator.StatusBar}&quot; /&gt;
+</code></pre>
 </div>
 <h2 id="fonts">Fonts</h2>
 <p>Like <a href="menus">menus</a>, the status bar takes its font family, style and weight from the Windows shell settings rather than from <code>Fonts.xaml</code>:</p>
@@ -379,7 +378,7 @@ StatusBar
 </code></pre>
 <p>That is WPF's doing rather than the library's: a status bar with no style at all behaves the same way.</p>
 <h2 id="the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</h2>
-<div class="alert alert-info"><p><strong>Both are on <code>develop</code>.</strong> They are not in 2.4.11.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> Neither is in 2.4.11.</p>
 </div>
 <p>Neither UWP nor WinUI has a status bar, so the two looks are drawn after the strip at the bottom of Notepad and the Explorer: a neutral band with a line along its top, text at the size of a caption, and thin dividers between the items. The <a href="../stylevariants/win10">Win10</a> and the <a href="../stylevariants/winui">WinUI</a> set apply them by type, the separator included.</p>
 <pre><code class="language-xml">&lt;StatusBar Style=&quot;{StaticResource MahApps.Styles.StatusBar.WinUI}&quot;&gt;
@@ -435,7 +434,7 @@ StatusBar
             <div class="sidebar-nav-item sidebar-header">On This Page</div>
             <div class="sidebar-nav-children">
                     <div class="sidebar-nav-item"><a href="#it-borrows-the-window-title-colour">It borrows the window title colour</a></div>
-                    <div class="sidebar-nav-item"><a href="#the-separator-is-not-applied-for-you">The separator is not applied for you</a></div>
+                    <div class="sidebar-nav-item"><a href="#the-separator">The separator</a></div>
                     <div class="sidebar-nav-item"><a href="#fonts">Fonts</a></div>
                     <div class="sidebar-nav-item"><a href="#items">Items</a></div>
                     <div class="sidebar-nav-item"><a href="#something-at-the-right-end">Something at the right end</a></div>

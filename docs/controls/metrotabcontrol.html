@@ -378,7 +378,7 @@ MetroTabControl
     &lt;/mah:MetroTabItem&gt;
 &lt;/mah:MetroTabControl&gt;
 </code></pre>
-<p>Its style is based on <code>MahApps.Styles.TabControl</code>, so everything on the <a href="../styles/tabcontrol">TabControl styles</a> page applies: the placement triggers, the underline through <a href="../helper/tabcontrolhelper">TabControlHelper</a>, the large header font. On <code>develop</code> it has the two WinUI looks as well, under <code>MahApps.Styles.MetroTabControl.WinUI</code> and <code>MahApps.Styles.MetroTabControl.WinUI.SelectorBar</code>, each keeping the template this control brings.</p>
+<p>Its style is based on <code>MahApps.Styles.TabControl</code>, so everything on the <a href="../styles/tabcontrol">TabControl styles</a> page applies: the placement triggers, the underline through <a href="../helper/tabcontrolhelper">TabControlHelper</a>, the large header font. It has the two WinUI looks as well (new in 3.0), under <code>MahApps.Styles.MetroTabControl.WinUI</code> and <code>MahApps.Styles.MetroTabControl.WinUI.SelectorBar</code>, each keeping the template this control brings.</p>
 <p>Bind <code>ItemsSource</code> and you do not have to make the items yourself — <code>GetContainerForItemOverride</code> hands back a <a href="metrotabitem">MetroTabItem</a>, not a plain <code>TabItem</code>, so the close button is available either way.</p>
 <h2 id="keeping-the-visual-tree">Keeping the visual tree</h2>
 <table>
@@ -434,7 +434,7 @@ MetroTabControl
 <li>the control's <code>CloseTabCommand</code>, if it has one, is asked and run. The removal is then whoever handles it to do.</li>
 <li>with no command on the control, the item is taken out: of <code>Items</code> when there is no <code>ItemsSource</code>, of the bound collection otherwise, matching either the container or its <code>DataContext</code>.</li>
 </ol>
-<div class="alert alert-info"><p><strong>Steps 1 and 2 are new on <code>develop</code>.</strong> In 2.4.11 a command that answered <code>No</code> still lost its tab, and a <code>CloseTabCommand</code> on the control meant the closing event was never raised at all. Both are fixed, which also means a handler that cancels now stops a <code>CloseTabCommand</code> on the control as well.</p>
+<div class="alert alert-info"><p><strong>Steps 1 and 2 are new in 3.0.</strong> In 2.4.11 a command that answered <code>No</code> still lost its tab, and a <code>CloseTabCommand</code> on the control meant the closing event was never raised at all.</p>
 </div>
 <h3 id="saying-no">Saying no</h3>
 <table>
@@ -483,7 +483,7 @@ MetroTabControl
 <div class="alert alert-warning"><p>A deferral that is never completed leaves the tab where it is for good. Take one inside a <code>using</code>, or complete it in a <code>finally</code>.</p>
 </div>
 <p>Nothing changes for a handler that does not ask for one. With no deferral taken the whole thing stays synchronous, exactly as it was.</p>
-<div class="alert alert-info"><p><code>TabItemClosing</code>, the deferral and the veto are on <code>develop</code> and ship with the next release. In 2.4.11 there is <code>TabItemClosingEvent</code> alone, and it has to answer on the spot.</p>
+<div class="alert alert-info"><p><strong><code>TabItemClosing</code>, the deferral and the veto are new in 3.0.</strong> In 2.4.11 there is <code>TabItemClosingEvent</code> alone, and it has to answer on the spot.</p>
 </div>
 <h3 id="the-command-on-the-control">The command on the control</h3>
 <table>
@@ -505,7 +505,7 @@ MetroTabControl
 <pre><code class="language-xml">&lt;mah:MetroTabControl CloseTabCommand=&quot;{Binding CloseDocumentCommand}&quot; /&gt;
 </code></pre>
 <p>The parameter is the item's <code>CloseTabCommandParameter</code> if it has one, otherwise the <code>MetroTabItem</code> itself.</p>
-<div class="alert alert-warning"><p>When this command is set the control does <strong>not</strong> remove the tab. It runs the command and stops, so taking the item out is yours to do. What changed on <code>develop</code> is that the closing event is raised before the command, and a handler that cancels keeps the command from running at all.</p>
+<div class="alert alert-warning"><p>When this command is set the control does <strong>not</strong> remove the tab. It runs the command and stops, so taking the item out is yours to do. The closing event is raised before the command, and a handler that cancels keeps the command from running at all; in 2.4.11 the event is not raised in this case.</p>
 </div>
 <h2 id="tabstripmargin">TabStripMargin</h2>
 <table>

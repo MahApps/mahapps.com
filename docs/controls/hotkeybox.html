@@ -434,7 +434,7 @@ HotKeyBox
     this.saveShortcut = e.NewValue;
 }
 </code></pre>
-<div class="alert alert-warning"><p><strong>When it fires depends on the version.</strong> On <code>develop</code> the event is raised only when the recorded combination differs from the one before, so pressing <kbd>Ctrl</kbd>+<kbd>S</kbd> twice raises it once. A released version raises it for every recorded keystroke, because it compares the old and the new instance by reference and the control builds a new one each time.</p>
+<div class="alert alert-warning"><p><strong>When it fires depends on the version.</strong> In 3.0 the event is raised only when the recorded combination differs from the one before, so pressing <kbd>Ctrl</kbd>+<kbd>S</kbd> twice raises it once. 2.4.11 raises it for every recorded keystroke, because it compares the old and the new instance by reference and the control builds a new one each time.</p>
 </div>
 <h2 id="what-it-displays">What it displays</h2>
 <p><code>Text</code> is read-only and is simply <code>HotKey.ToString()</code>, or empty when <code>HotKey</code> is <code>null</code> <strong>or</strong> its <code>Key</code> is <code>Key.None</code>.</p>
@@ -453,22 +453,21 @@ HotKeyBox
 }
 </code></pre>
 <p>It is immutable, and both properties are get-only — to change a shortcut you assign a new instance, which is exactly what the control does on every keystroke.</p>
-<div class="alert alert-warning"><p><strong><code>==</code> compares the key and the modifier keys, but only on <code>develop</code>.</strong> <code>HotKey</code> overrides <code>Equals</code> and <code>GetHashCode</code> and, on <code>develop</code>, also overloads <code>operator ==</code> and <code>operator !=</code>, so two instances that carry the same key and the same modifiers are equal:</p>
+<div class="alert alert-warning"><p><strong><code>==</code> compares the key and the modifier keys, but only from 3.0 on.</strong> <code>HotKey</code> overrides <code>Equals</code> and <code>GetHashCode</code> and also overloads <code>operator ==</code> and <code>operator !=</code>, so two instances that carry the same key and the same modifiers are equal:</p>
 <pre><code class="language-csharp">var a = new HotKey(Key.S, ModifierKeys.Control);
 var b = new HotKey(Key.S, ModifierKeys.Control);
 
-a == b        // true on develop, false in a released version
+a == b        // true in 3.0, false in 2.4.11
 a.Equals(b)   // true
 </code></pre>
 <p>Both operators take <code>null</code> on either side, and <code>Equals(null)</code> returns <code>false</code>.</p>
-<p>A released version has no operators, so there <code>==</code> is reference equality. The control hands you a fresh instance every time the user presses something, which makes an <code>==</code> check against a stored value always <code>false</code>, so compare with <code>Equals</code> until the next release.</p>
-<p>In a released version, <code>Equals(HotKey other)</code> also throws a <code>NullReferenceException</code> when passed <code>null</code>, because it dereferences <code>other</code> without a check. <code>Equals(object)</code> is safe, as its <code>is HotKey</code> test rejects <code>null</code>. A null guard was added on <code>develop</code> and ships with the next release.</p>
+<p>2.4.11 has no operators, so there <code>==</code> is reference equality, and since the control hands you a fresh instance on every keystroke, an <code>==</code> check against a stored value is always <code>false</code>. Compare with <code>Equals</code> there, and use <code>Equals(object)</code>, because <code>Equals(HotKey other)</code> throws a <code>NullReferenceException</code> when passed <code>null</code>.</p>
 </div>
 <p>Because <code>GetHashCode</code> and <code>Equals</code> are implemented, <code>HotKey</code> works correctly as a dictionary key — which is the usual way to keep a table of shortcuts.</p>
 <h2 id="styling">Styling</h2>
-<p>The template is a single <code>TextBox</code>, and the usual <a href="../helper/textboxhelper">TextBoxHelper</a> properties are passed through to it: <code>Watermark</code>, <code>UseFloatingWatermark</code>, <code>WatermarkAlignment</code> and <code>WatermarkTrimming</code>. <code>ControlsHelper.FocusBorderBrush</code> and <code>MouseOverBorderBrush</code> are set by the style and handed to that box, and on <code>develop</code> so are <code>BottomBorderBrush</code>, <code>DisabledBorderBrush</code> and <code>DisabledVisualElementVisibility</code>, so everything the frame does is said on the control rather than on the box inside it. <code>Validation.ErrorTemplate</code> is set by the style too, so a failed binding gets the usual <a href="../styles/validation">validation</a> treatment.</p>
+<p>The template is a single <code>TextBox</code>, and the usual <a href="../helper/textboxhelper">TextBoxHelper</a> properties are passed through to it: <code>Watermark</code>, <code>UseFloatingWatermark</code>, <code>WatermarkAlignment</code> and <code>WatermarkTrimming</code>. <code>ControlsHelper.FocusBorderBrush</code> and <code>MouseOverBorderBrush</code> are set by the style and handed to that box, and so are <code>BottomBorderBrush</code>, <code>DisabledBorderBrush</code> and <code>DisabledVisualElementVisibility</code>, so everything the frame does is said on the control rather than on the box inside it. <code>Validation.ErrorTemplate</code> is set by the style too, so a failed binding gets the usual <a href="../styles/validation">validation</a> treatment.</p>
 <h2 id="the-windows-looks">The Windows looks</h2>
-<div class="alert alert-info"><p>New on <code>develop</code>.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> It is not in 2.4.11.</p>
 </div>
 <p><code>MahApps.Styles.HotKeyBox.Win10</code> and <code>MahApps.Styles.HotKeyBox.WinUI</code> put the box in the look of the <a href="../stylevariants/win10">Windows 10</a> and the <a href="../stylevariants/winui">WinUI</a> set. Since the template is one text box filling the control, either style is the text box of that set: the same fill, the same frame, the same padding, the same delete button, and the same colours under the pointer and with the caret in it, so a shortcut box and a text box standing next to each other in a form are the same height and the same colour. The WinUI one rounds its corners and says the focus with the stronger line along its bottom edge instead of a frame round the whole box.</p>
 <pre><code class="language-xml">&lt;mah:HotKeyBox Width=&quot;175&quot;
@@ -479,7 +478,7 @@ a.Equals(b)   // true
 <p>Merging one of the two sets gives every shortcut box that look without naming the style.</p>
 <h2 id="what-a-client-is-told">What a client is told</h2>
 <p>The box hands over the combination it holds as its value, so a test or a screen reader gets <code>Ctrl + F5</code> rather than having to read the text field inside it.</p>
-<div class="alert alert-info"><p>New on <code>develop</code>. In a released version the box itself is not in the automation tree, only the text field of its template, which does carry the same text. This is <a href="https://github.com/MahApps/MahApps.Metro/issues/4454">#4454</a>.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> In 2.4.11 the box itself is not in the automation tree, only the text field of its template, which does carry the same text. This is <a href="https://github.com/MahApps/MahApps.Metro/issues/4454">#4454</a>.</p>
 </div>
 <h2 id="related">Related</h2>
 <p><a href="../helper/textboxhelper">TextBoxHelper</a> for the watermark, <a href="../helper/controlshelper">ControlsHelper</a> for the casing and border brushes, <a href="../styles/textbox">TextBox</a> for the box the control is made of.</p>

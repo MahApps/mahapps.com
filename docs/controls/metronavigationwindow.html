@@ -424,11 +424,8 @@ MetroNavigationWindow
 </table>
 <p>All seven of the <code>Frame</code>'s navigation events are re-raised on the window, so you can subscribe there instead: <code>Navigating</code>, <code>Navigated</code>, <code>NavigationProgress</code>, <code>NavigationFailed</code>, <code>NavigationStopped</code>, <code>FragmentNavigation</code> and <code>LoadCompleted</code>.</p>
 <p><code>PageContent</code> is a read-only property holding whatever the frame currently shows, updated after every navigation.</p>
-<div class="alert alert-warning"><p><strong>Navigate to a <code>Page</code>, not to anything else.</strong> <code>Navigate</code> accepts <code>object</code>, but the window's <code>Navigated</code> handler casts the result without checking:</p>
-<pre><code class="language-csharp">PART_Title.Content = ((Page)PART_Frame.Content).Title;
-</code></pre>
-<p>Navigating to a <code>UserControl</code>, or to a URI whose root is not a <code>Page</code>, therefore throws an <code>InvalidCastException</code> from inside the handler rather than failing gracefully.</p>
-<p>This is <strong>fixed on <code>develop</code></strong> — the line is now <code>(e.Content as Page)?.Title</code> — so it ships repaired with the next release. Until then, wrap non-<code>Page</code> content in a <code>Page</code>.</p>
+<p>The title comes from <code>(e.Content as Page)?.Title</code>, so content that is not a <code>Page</code>, such as a <code>UserControl</code>, navigates fine and leaves the title empty.</p>
+<div class="alert alert-warning"><p><strong>In 2.4.11, navigate to a <code>Page</code> and nothing else.</strong> The <code>Navigated</code> handler there casts the content to <code>Page</code> without checking, so a <code>UserControl</code>, or a URI whose root is not a <code>Page</code>, throws an <code>InvalidCastException</code> from inside the handler. Wrap such content in a <code>Page</code>.</p>
 </div>
 <h2 id="the-content-property-is-the-overlay-not-the-page">The content property is the overlay, not the page</h2>
 <pre><code class="language-csharp">[ContentProperty(nameof(OverlayContent))]
@@ -445,8 +442,8 @@ public partial class MetroNavigationWindow : MetroWindow, IUriContext
 <p>That is useful for a busy indicator or a dimming layer that has to survive navigation, and useless as a way to set the first page. Pages come from <code>Navigate</code>.</p>
 <div class="alert alert-info"><p>The content is hosted in a <code>Frame</code>, and a <code>Frame</code> is a boundary for <strong>both</strong> property value inheritance and resource lookup. A <code>Page</code> inside it will not see resources you merged into the window's own <code>Resources</code>, nor inherit values like <code>Foreground</code> from the window. Put shared resources in <code>App.xaml</code> instead.</p>
 </div>
-<h2 id="coming-in-the-next-release">Coming in the next release</h2>
-<p><code>develop</code> reworks the navigation bar, and none of this is in 2.4.11:</p>
+<h2 id="the-navigation-bar">The navigation bar</h2>
+<p>Three members control the bar itself:</p>
 <table>
 <thead>
 <tr>
@@ -470,6 +467,8 @@ public partial class MetroNavigationWindow : MetroWindow, IUriContext
 </tbody>
 </table>
 <p><code>GoHome()</code> removes back entries until one remains and then goes back to it, with the <code>Navigated</code> handler detached while it unwinds so the intermediate steps do not fire events.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> None of the three is in 2.4.11.</p>
+</div>
 <h2 id="related">Related</h2>
 <p><a href="metrowindow">MetroWindow</a> for everything the window part can do — this control inherits all of it. <a href="flyouts">Flyout</a> works here as well, since the flyouts live on the <code>MetroWindow</code>.</p>
 
@@ -482,7 +481,7 @@ public partial class MetroNavigationWindow : MetroWindow, IUriContext
             <div class="sidebar-nav-children">
                     <div class="sidebar-nav-item"><a href="#navigating">Navigating</a></div>
                     <div class="sidebar-nav-item"><a href="#the-content-property-is-the-overlay-not-the-page">The content property is the overlay, not the page</a></div>
-                    <div class="sidebar-nav-item"><a href="#coming-in-the-next-release">Coming in the next release</a></div>
+                    <div class="sidebar-nav-item"><a href="#the-navigation-bar">The navigation bar</a></div>
                     <div class="sidebar-nav-item"><a href="#related">Related</a></div>
             </div>
         </div>

@@ -368,7 +368,7 @@ InfoBar
                                         </div>
                                         <div id="content" class="col-md-9 col-lg-8 p-4 pt-md-0 bg-white">
 <p><code>InfoBar</code> is the InfoBar of WinUI for WPF. It is a bar in the layout with a severity, a title, a message, an optional action and a close button, for news the user should see but does not have to answer, such as an update that is ready or a connection that is gone. Unlike a <a href="contentdialog">dialog</a> it blocks nothing, and unlike a <a href="flyouts">flyout</a> it does not slide in from an edge.</p>
-<div class="alert alert-info"><p><strong><code>InfoBar</code> is new on <code>develop</code>.</strong> It is not in 2.4.11.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> It is not in 2.4.11.</p>
 </div>
 <pre><code class="language-xml">&lt;mah:InfoBar Title=&quot;Offline&quot;
              IsOpen=&quot;True&quot;
@@ -445,7 +445,7 @@ InfoBar
 </tr>
 </tbody>
 </table>
-<p>The colours come from the theme and are the ones of WinUI, in a light and a dark version: <code>MahApps.Brushes.InfoBar.Informational.Background</code>, <code>.Success.Background</code>, <code>.Warning.Background</code> and <code>.Error.Background</code>, with an <code>.IconBackground</code> and an <code>.IconForeground</code> for each severity, plus <code>MahApps.Brushes.InfoBar.Border</code> and <code>.Foreground</code>. The informational icon takes the accent of the theme, and on <code>develop</code> the lighter shade WinUI gives it in the dark theme. The close buttons are <code>MahApps.Styles.Button.InfoBar.Close</code>, <code>.Close.Win10</code> and <code>.Close.WinUI</code>, and <code>CloseButtonStyle</code> sets one per bar.</p>
+<p>The colours come from the theme and are the ones of WinUI, in a light and a dark version: <code>MahApps.Brushes.InfoBar.Informational.Background</code>, <code>.Success.Background</code>, <code>.Warning.Background</code> and <code>.Error.Background</code>, with an <code>.IconBackground</code> and an <code>.IconForeground</code> for each severity, plus <code>MahApps.Brushes.InfoBar.Border</code> and <code>.Foreground</code>. The informational icon takes the accent of the theme, in the dark theme the lighter shade WinUI gives it there. The close buttons are <code>MahApps.Styles.Button.InfoBar.Close</code>, <code>.Close.Win10</code> and <code>.Close.WinUI</code>, and <code>CloseButtonStyle</code> sets one per bar.</p>
 <h2 id="differences-to-winui">Differences to WinUI</h2>
 <p>There is no <code>IconSource</code>; <code>Icon</code> takes any element and <code>IconTemplate</code> covers the rest. The events are routed events and bubble. <code>InfoBarsControl</code> and <code>MetroWindow.InfoBars</code> have no counterpart in WinUI, where a bar always stands in the layout.</p>
 <h2 id="related">Related</h2>

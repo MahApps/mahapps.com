@@ -263,7 +263,7 @@ ToolTip
 <p><img src="images/tooltip-default.png" alt="The default tooltip" /></p>
 <pre><code class="language-xml">&lt;Button Content=&quot;Save&quot; ToolTip=&quot;Save the current document&quot; /&gt;
 </code></pre>
-<p><code>Styles/Controls.xaml</code> applies <code>MahApps.Styles.ToolTip</code> to every <code>ToolTip</code>, so the <a href="../guides/quick-start">quick start</a> is all the setup there is. In 2.4.11 there is no second style. On <code>develop</code> the two Windows sets bring one each, see <a href="#the-windows-looks">The Windows looks</a>.</p>
+<p><code>Styles/Controls.xaml</code> applies <code>MahApps.Styles.ToolTip</code> to every <code>ToolTip</code>, so the <a href="../guides/quick-start">quick start</a> is all the setup there is. The two Windows sets bring one each, see <a href="#the-windows-looks">The Windows looks</a>.</p>
 <h2 id="what-the-style-sets">What the style sets</h2>
 <table>
 <thead>
@@ -302,8 +302,8 @@ ToolTip
 <td><code>True</code></td>
 </tr>
 <tr>
-<td><code>ToolTipHelper.CloseOnScroll</code></td>
-<td><code>True</code> (on <code>develop</code>), so the tip closes when the page under it scrolls; see <a href="../helper/tooltiphelper">ToolTipHelper</a></td>
+<td><code>ToolTipHelper.CloseOnScroll</code> (new in 3.0)</td>
+<td><code>True</code>, so the tip closes when the page under it scrolls; see <a href="../helper/tooltiphelper">ToolTipHelper</a></td>
 </tr>
 </tbody>
 </table>
@@ -318,8 +318,8 @@ ToolTip
     &lt;/Button.ToolTip&gt;
 &lt;/Button&gt;
 </code></pre>
-<p>Note what is missing: the template's border has no <code>CornerRadius</code> binding, so a tooltip is always square-cornered — <code>ControlsHelper.CornerRadius</code> does nothing here, unlike on a <a href="text">Label</a> or a <a href="buttons">Button</a>. There is no drop shadow either.</p>
-<div class="alert alert-info"><p>Both are already fixed in <code>develop</code> and will arrive with the next release: the border gets <code>CornerRadius=&quot;{TemplateBinding mah:ControlsHelper.CornerRadius}&quot;</code>, and a <code>HasDropShadow</code> setter — <code>True</code> by default — applies a new <code>MahApps.DropShadowEffect.ToolTip</code>. Until then, rounding a tooltip means replacing the template, and if you do, mind the visual states below.</p>
+<p>The border binds <code>CornerRadius</code> to <code>ControlsHelper.CornerRadius</code>, so a tooltip rounds the way a <a href="text">Label</a> or a <a href="buttons">Button</a> does, and a <code>HasDropShadow</code> setter, <code>True</code> by default, applies <code>MahApps.DropShadowEffect.ToolTip</code>.</p>
+<div class="alert alert-info"><p><strong>In 2.4.11 a tooltip is always square-cornered and has no shadow.</strong> The template's border has no <code>CornerRadius</code> binding there, so rounding one means replacing the template.</p>
 </div>
 <h2 id="the-fade">The fade</h2>
 <div class="alert alert-warning"><p>The template's root border is written as <code>Opacity=&quot;0&quot;</code>, and an <code>OpenStates</code> visual state group fades it to 1 over 0.3 seconds when the tooltip opens, then back to 0 over 0.4 on close.</p>
@@ -347,7 +347,7 @@ ToolTip
 </code></pre>
 <p>A tooltip does not size itself, so give a wrapping block a <code>MaxWidth</code> or a long sentence turns into one very long line.</p>
 <h2 id="the-windows-looks">The Windows looks</h2>
-<div class="alert alert-info"><p>Both styles are on <code>develop</code> and ship with the next release.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> Neither style is in 2.4.11.</p>
 </div>
 <p><code>MahApps.Styles.ToolTip.Win10</code> and <code>MahApps.Styles.ToolTip.WinUI</code> are the tool tips Windows draws, read off the ToolTip style of the UWP <code>generic.xaml</code> and off <code>ToolTip_themeresources.xaml</code> of WinUI 3. The <a href="../stylevariants/win10">Win10</a> and the <a href="../stylevariants/winui">WinUI</a> set apply them by type, so merging a set is all it takes.</p>
 <table>

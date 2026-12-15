@@ -376,7 +376,7 @@ NumericUpDown
                    Value=&quot;{Binding Amount}&quot; /&gt;
 </code></pre>
 <h2 id="five-controls-one-template">Five controls, one template</h2>
-<p><strong>On <code>develop</code> there are five of these, one per type.</strong> They share a base class, a template and every property on this page; all that differs is what <code>Value</code>, <code>Minimum</code>, <code>Maximum</code> and <code>Interval</code> are. A released version has only <code>NumericUpDown</code>.</p>
+<p><strong>There are five of these, one per type.</strong> They share a base class, a template and every property on this page; all that differs is what <code>Value</code>, <code>Minimum</code>, <code>Maximum</code> and <code>Interval</code> are. 2.4.11 has only <code>NumericUpDown</code>, and the shared base changes how a style of your own is written, see the end of this page and the <a href="../guides/migration-to-v3.0#types-that-changed-shape">migration guide</a>.</p>
 <table>
 <thead>
 <tr>
@@ -422,7 +422,7 @@ NumericUpDown
                     Interval=&quot;00:00:30&quot;
                     Value=&quot;{Binding Timeout}&quot; /&gt;
 </code></pre>
-<div class="alert alert-info"><p><strong><code>TimeSpanUpDown</code> is new on <code>develop</code></strong>, which is <a href="https://github.com/MahApps/MahApps.Metro/issues/3718">#3718</a>. What is typed is read the way the framework reads a <code>TimeSpan</code>, so a bare number is a count of days and five minutes are written <code>0:05</code>. Both ends stop at <code>TimeSpan.MinValue</code> and <code>TimeSpan.MaxValue</code> rather than throwing. The properties that only a number has, <code>NumericInputMode</code>, <code>ParsingNumberStyle</code> and <code>DecimalPointCorrection</code>, come along from the shared base and have nothing to say there.</p>
+<div class="alert alert-info"><p><strong><code>TimeSpanUpDown</code> is new in 3.0</strong>, which is <a href="https://github.com/MahApps/MahApps.Metro/issues/3718">#3718</a>. What is typed is read the way the framework reads a <code>TimeSpan</code>, so a bare number is a count of days and five minutes are written <code>0:05</code>. Both ends stop at <code>TimeSpan.MinValue</code> and <code>TimeSpan.MaxValue</code> rather than throwing. The properties that only a number has, <code>NumericInputMode</code>, <code>ParsingNumberStyle</code> and <code>DecimalPointCorrection</code>, come along from the shared base and have nothing to say there.</p>
 </div>
 <h2 id="the-value-and-its-range">The value and its range</h2>
 <table>
@@ -456,7 +456,7 @@ NumericUpDown
 </tr>
 </tbody>
 </table>
-<p><code>T</code> is <code>double</code> for <code>NumericUpDown</code> and the matching type for each of the other four. In a released version everything here is a <code>double</code>. The <code>Interval</code> of a <code>TimeSpanUpDown</code> starts at one minute rather than at one of whatever a <code>1</code> would mean there.</p>
+<p><code>T</code> is <code>double</code> for <code>NumericUpDown</code> and the matching type for each of the other four. The <code>Interval</code> of a <code>TimeSpanUpDown</code> starts at one minute rather than at one of whatever a <code>1</code> would mean there.</p>
 <p><code>Value</code> is <strong>nullable</strong>, so an empty field is a real state rather than zero. Bind to a nullable if the user is allowed to clear it.</p>
 <p><code>SnapToMultipleOfInterval</code> (default <code>False</code>) rounds every new value to the nearest multiple of <code>Interval</code>:</p>
 <pre><code class="language-csharp">value = Math.Round(newValue / this.Interval) * this.Interval;
@@ -598,15 +598,15 @@ NumericUpDown
 <p>The Win10 and WinUI styles already set it to <code>Left</code>.</p>
 <h3 id="a-hexadecimal-stringformat">A hexadecimal StringFormat</h3>
 <p>A format such as <code>X</code>, <code>X8</code> or <code>{}0x{0:X}</code> writes letters, and only a hexadecimal parse reads them back. The control therefore follows the format: it sets <code>ParsingNumberStyle</code> to <code>NumberStyles.HexNumber</code> and adds <code>NumericInput.Decimal</code> to the <code>NumericInputMode</code> for as long as the format stays hexadecimal.</p>
-<p><strong>This changed on <code>develop</code></strong> with <a href="https://github.com/MahApps/MahApps.Metro/issues/4499">#4499</a>. In a released version there was no way out again: once a hexadecimal format had been set the parsing stayed hexadecimal even after the format changed back, and a typed <code>10</code> came out as <code>16</code>. On <code>develop</code> the control gives back what the format took over. A parsing style or input mode you changed in the meantime is yours and is left alone.</p>
+<p>When the format stops being hexadecimal, the control gives back what the format took over. A parsing style or input mode you changed in the meantime is yours and is left alone. In 2.4.11 the parsing stays hexadecimal once such a format has been set, so after switching back a typed <code>10</code> comes out as <code>16</code> (<a href="https://github.com/MahApps/MahApps.Metro/issues/4499">#4499</a>).</p>
 <h3 id="without-a-stringformat">Without a StringFormat</h3>
-<p><strong>This changed on <code>develop</code></strong> with <a href="https://github.com/MahApps/MahApps.Metro/issues/3673">#3673</a>. A value with no format of its own used to go straight to <code>double.ToString()</code>, which reaches for an exponent on a small number and, since .NET Core 3.0, writes out every digit a calculation left behind:</p>
+<p>A value with no format of its own is written in plain decimal notation, which changed in 3.0 with <a href="https://github.com/MahApps/MahApps.Metro/issues/3673">#3673</a>. In 2.4.11 it goes straight to <code>double.ToString()</code>, which reaches for an exponent on a small number and, since .NET Core 3.0, writes out every digit a calculation left behind:</p>
 <table>
 <thead>
 <tr>
 <th>Value</th>
-<th>A released version</th>
-<th><code>develop</code></th>
+<th>2.4.11</th>
+<th>3.0</th>
 </tr>
 </thead>
 <tbody>

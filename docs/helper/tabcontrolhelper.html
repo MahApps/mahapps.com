@@ -420,7 +420,7 @@ TabControlHelper
 <td><code>UnderlineMargin</code></td>
 <td><code>Thickness</code></td>
 <td><code>0</code></td>
-<td>room around the line, so it need not run the whole width of the tab (on <code>develop</code>)</td>
+<td>room around the line, so it need not run the whole width of the tab (new in 3.0)</td>
 </tr>
 </tbody>
 </table>
@@ -432,7 +432,7 @@ TabControlHelper
 <p><img src="images/tabcontrolhelper-underline.png" alt="A green underline, and the underline moved to the top" /></p>
 <p>Set <code>Underlined</code> on the <code>TabControl</code> and it reaches the items; setting it on a single <code>TabItem</code> underlines just that one.</p>
 <p>The underline and the caption are painted separately, so a strip that answers the mouse in one colour wants the matching brush from <a href="headeredcontrolhelper">HeaderedControlHelper</a> as well.</p>
-<div class="alert alert-info"><p><strong>A brush cleared to <code>null</code> takes the line away in a released version.</strong> Each state is painted from its own brush and nothing stood in for one that was empty, so binding <code>UnderlineSelectedBrush</code> to something that can be cleared left the selected tab with no line at all. On <code>develop</code> a state nobody handed a brush to falls back to the nearest one that was: the selected tab and a tab under the mouse to <code>UnderlineBrush</code>, the selected tab under the mouse to <code>UnderlineSelectedBrush</code>. The styles set all four, so a strip nobody says anything to looks the way it always did.</p>
+<div class="alert alert-info"><p><strong>A state nobody handed a brush to falls back to the nearest one that was:</strong> the selected tab and a tab under the mouse to <code>UnderlineBrush</code>, the selected tab under the mouse to <code>UnderlineSelectedBrush</code>. The styles set all four, so a strip nobody says anything to looks the way it always did. In 2.4.11 nothing stands in for an empty brush, so a brush cleared to <code>null</code> takes the line away, see the <a href="../guides/migration-to-v3.0#what-changed-without-telling-you">migration guide</a>.</p>
 <p><code>MetroTabItem</code> had a second helping of this. The trigger painting the line of the selected tab watched the header rather than the tab, so running the pointer onto the line itself left that state and the line went out from under it. Both templates watch the tab now.</p>
 </div>
 <h2 id="transitions">Transitions</h2>
@@ -472,7 +472,7 @@ TabControlHelper
 <td><code>TabWidthMode</code></td>
 <td><code>TabWidthMode</code></td>
 <td><code>SizeToContent</code></td>
-<td>whether the room is shared out between the tabs (on <code>develop</code>)</td>
+<td>whether the room is shared out between the tabs (new in 3.0)</td>
 </tr>
 </tbody>
 </table>
@@ -512,8 +512,8 @@ TabControlHelper
 </tr>
 </tbody>
 </table>
-<div class="alert alert-warning"><p><strong>In a released version these three are only read by the Visual Studio tab styles</strong> — <code>MahApps.Styles.TabControl.VisualStudio</code> and <code>MahApps.Styles.TabItem.VisualStudio</code> in <code>Styles/VS/TabControl.xaml</code>, which <code>Controls.xaml</code> does <strong>not</strong> merge. On a tab control with the ordinary styles they have no effect at all.</p>
-<p>On <code>develop</code> every tab style reads them, the one a control wears with nothing merged included. The button is the one <code>MetroTabItem</code> draws and it follows the same rules: out of the way until it is asked for, then showing itself on the tab that is showing and on the one under the pointer. The two WinUI styles put it on every tab instead, which is what the TabView does.</p>
+<p>Every tab style reads them, the one a control wears with nothing merged included. The button is the one <code>MetroTabItem</code> draws and it follows the same rules: out of the way until it is asked for, then showing itself on the tab that is showing and on the one under the pointer. The two WinUI styles put it on every tab instead, which is what the TabView does.</p>
+<div class="alert alert-warning"><p><strong>In 2.4.11 these three are only read by the Visual Studio tab styles</strong> in <code>Styles/VS/TabControl.xaml</code>, which <code>Controls.xaml</code> does not merge. One of them left on a plain <code>TabControl</code> from an earlier attempt shows a close button in 3.0, see the <a href="../guides/migration-to-v3.0#what-changed-without-telling-you">migration guide</a>.</p>
 </div>
 <p><code>CloseButtonEnabled</code> is inherited, so one answer on the <code>TabControl</code> reaches every tab under it. A tab with something of its own to say beats it: <code>MetroTabItem</code> carries the answer on itself, and the Visual Studio item style sets it.</p>
 <p>Merge the dictionary and apply the styles to use them:</p>
@@ -524,7 +524,7 @@ TabControlHelper
             mah:TabControlHelper.CloseTabCommand=&quot;{Binding CloseTabCommand}&quot; /&gt;
 </code></pre>
 <p>The VS tab item style sets <code>CloseButtonEnabled</code> to <code>True</code> itself, so the button is there as soon as the style is.</p>
-<p>For a closable tab without the Visual Studio look, use <code>MetroTabItem</code>, which has its own <code>CloseButtonEnabled</code>. On <code>develop</code> it hands that answer and the two about the command to the matching properties here, so a style written for a plain tab draws its button too.</p>
+<p>For a closable tab without the Visual Studio look, use <code>MetroTabItem</code>, which has its own <code>CloseButtonEnabled</code>. It hands that answer and the two about the command to the matching properties here, so a style written for a plain tab draws its button too.</p>
 <h2 id="related">Related</h2>
 <p><code>HeaderedControlHelper</code> styles the tab strip's header. See <a href="headeredcontrolhelper">HeaderedControlHelper</a>.</p>
 

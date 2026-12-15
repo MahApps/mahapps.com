@@ -418,29 +418,23 @@ RangeSlider
 <tr>
 <td><code>MinRangeWidth</code></td>
 <td>in pixels</td>
-<td>the minimum width of the middle thumb. Default <code>30</code>. Obsolete and without effect on <code>develop</code></td>
+<td>obsolete and without effect. In 2.4.11 the minimum width of the middle thumb, default <code>30</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>MinRangeWidth</code> is the one that surprises people, because it is a floor on the <em>drawn</em> band, not on the values:</p>
+<p>An empty range is drawn as nothing: the two thumbs meet, and either of them opens the range again when it is pulled the way it can go. A thumb hangs over the end of the track by half its width, so its middle is the point its value stands for and a click with <code>IsMoveToPointEnabled</code> lands on the value under the mouse. A range of <code>MinRange</code> is the same width wherever it stands on the track.</p>
+<div class="alert alert-warning"><p><strong><code>MinRangeWidth</code> does nothing in 3.0.</strong> It is marked obsolete, so a build that sets it still runs and warns rather than failing, and it will be removed. Drop the attribute; nothing takes its place. What it bought — thirty pixels of band to grab where the two values sit on the same spot — was paid for with every thumb on the control standing off its tick.</p>
+</div>
+<p>In 2.4.11 <code>MinRangeWidth</code> is a floor on the <em>drawn</em> band, not on the values:</p>
 <p><img src="images/rangeslider-minrangewidth.png" alt="The two thumbs at the same value, with and without MinRangeWidth" /></p>
 <p>Both panels have <code>LowerValue</code> and <code>UpperValue</code> at 50. On the left, the default <code>MinRangeWidth</code> of 30 keeps thirty pixels of filled track between the thumbs anyway; only <code>MinRangeWidth=&quot;0&quot;</code> lets them meet.</p>
 <pre><code class="language-xml">&lt;mah:RangeSlider Minimum=&quot;0&quot; Maximum=&quot;100&quot;
                  LowerValue=&quot;50&quot; UpperValue=&quot;50&quot;
                  MinRangeWidth=&quot;0&quot; /&gt;
 </code></pre>
-<p>It is also coerced: it can never exceed half the track length. And it is taken off the track before the values are laid out on it, so every pixel of it is a pixel both thumbs are moved away from the tick their value belongs to, and the gap grows along the track. That gap is what <a href="https://github.com/MahApps/MahApps.Metro/issues/4392">#4392</a> and <a href="https://github.com/MahApps/MahApps.Metro/issues/4113">#4113</a> are about.</p>
-<div class="alert alert-warning"><p><strong>Breaking change on <code>develop</code>:</strong> <code>MinRangeWidth</code> does nothing any more. It is marked obsolete, so a build that sets it still runs and warns rather than failing, but neither the values nor the drawing take any notice of it, and it will be removed. What it bought — thirty pixels of band to look at and to grab where the two values sit on the same spot — was paid for with every thumb on the control standing off its tick, and a band of thirty pixels where the range is nothing says the range is something. An empty range is drawn as nothing now, the two thumbs meet, and either of them opens the range again when it is pulled the way it can go. Drop the attribute; nothing takes its place.</p>
-</div>
-<div class="alert alert-info"><p>On <code>develop</code> a thumb also hangs over the end of the track by half its width, so its middle is the point its value stands for and a click with <code>IsMoveToPointEnabled</code> lands on the value under the mouse.</p>
-</div>
-<p><code>MinRange</code> in a released version does more than hold the values apart: it is taken off the scale the thumbs are laid out on as well, which gives the lower thumb a scale of its own that ends at <code>Maximum</code> minus <code>MinRange</code>. With <code>MinRange=&quot;20&quot;</code> on a slider from 0 to 100, a lower value of 80 therefore stands at the very end of the track and the range 80 to 100 is drawn as a sliver, the same range that fills a fifth of the track at 40 to 60. On <code>develop</code> a range of <code>MinRange</code> is the same width wherever it stands.</p>
-<div class="alert alert-warning"><p>In a released version, write <code>MinRange</code> <strong>after</strong> <code>Minimum</code>, <code>Maximum</code> and the two values, and after a <code>Style</code> that carries them. XAML sets a property as it reads it, so <code>MinRange</code> written first is measured against the 0 and 1 a <code>RangeSlider</code> starts out with, and it pins <code>UpperValue</code> down to fit — as a local value, which then beats everything a style has to say. A slider written this way</p>
-<pre><code class="language-xml">&lt;mah:RangeSlider MinRange=&quot;20&quot; Style=&quot;{StaticResource TheRange}&quot; /&gt;
-</code></pre>
-<p>comes up at 0 to 20 rather than at the range the style asks for. Watch out for formatters: XamlStyler sorts attributes by name and puts <code>MinRange</code> in front of <code>Style</code> by itself. Fixed on <code>develop</code>, where <code>MinRange</code> coerces the values instead of assigning them, and where a later <code>Minimum</code> or <code>Maximum</code> asks all three of them again.</p>
-</div>
-<div class="alert alert-info"><p>In a released version the XML documentation on <code>MinRangeWidth</code> reads <em>&quot;Get/sets the minimal distance between two thumbs&quot;</em>, which describes <code>MinRange</code> instead, and the API reference repeats it. The comment on <code>MinRange</code> was rewritten on <code>develop</code> by <a href="https://github.com/MahApps/MahApps.Metro/issues/4580">#4580</a>, and the one on <code>MinRangeWidth</code> now says that the property does nothing; until that ships, go by the table above.</p>
+<p>It is also coerced to at most half the track length, and it is taken off the track before the values are laid out on it, so both thumbs stand off the tick their value belongs to (<a href="https://github.com/MahApps/MahApps.Metro/issues/4392">#4392</a>, <a href="https://github.com/MahApps/MahApps.Metro/issues/4113">#4113</a>).</p>
+<p><code>MinRange</code> coerces the values rather than assigning them, and a later <code>Minimum</code> or <code>Maximum</code> asks all three of them again, so the order the attributes are written in does not matter.</p>
+<div class="alert alert-warning"><p>In 2.4.11, write <code>MinRange</code> <strong>after</strong> <code>Minimum</code>, <code>Maximum</code> and the two values, and after a <code>Style</code> that carries them. Written first, it is measured against the 0 and 1 a <code>RangeSlider</code> starts out with and pins <code>UpperValue</code> down to fit as a local value, so <code>&lt;mah:RangeSlider MinRange=&quot;20&quot; Style=&quot;{StaticResource TheRange}&quot; /&gt;</code> comes up at 0 to 20. XamlStyler sorts <code>MinRange</code> in front of <code>Style</code> by itself.</p>
 </div>
 <h2 id="colours">Colours</h2>
 <p>Both styles take their brushes from <a href="../helper/sliderhelper">SliderHelper</a>, the same twelve as the plain slider — thumb, track and filled track, each with a hover, pressed and disabled variant. The middle thumb is painted from the <code>TrackValue</code> set.</p>
@@ -502,9 +496,8 @@ RangeSlider
 </tr>
 </tbody>
 </table>
-<div class="alert alert-info"><p>On <code>develop</code> a thumb being dragged stops at the other value instead of pushing it along, so the value nobody is holding stays where it was put. A released version hands the drag over to the other thumb once the two meet, and carries on with that one.</p>
-</div>
-<div class="alert alert-info"><p>On <code>develop</code> a click with <code>IsSnapToTickEnabled</code> takes the tick nearest to where it landed. A released version takes the next tick past the click in the direction of travel, so a click a hair short of a tick answers with the tick before it, a whole interval away from what was pointed at. Half way between two ticks is where the answer changes now.</p>
+<p>A thumb being dragged stops at the other value instead of pushing it along, so the value nobody is holding stays where it was put. A click with <code>IsSnapToTickEnabled</code> takes the tick nearest to where it landed, so half way between two ticks is where the answer changes.</p>
+<div class="alert alert-info"><p><strong>Both changed in 3.0.</strong> In 2.4.11 a drag is handed over to the other thumb once the two meet, and a click takes the next tick past it in the direction of travel, a whole interval away from what was pointed at when it lands a hair short of a tick.</p>
 </div>
 <p>Without <code>ExtendedMode</code>, clicking inside the range only drags the band. With it on, <strong>Ctrl + left click</strong> inside the range moves the lower thumb and <strong>Ctrl + right click</strong> moves the upper one, so both ends stay reachable without leaving the band.</p>
 <p>The middle mouse button toggles <code>MoveWholeRange</code> — undocumented in the library, but it is there.</p>
@@ -569,7 +562,7 @@ RangeSlider
 </tbody>
 </table>
 <p><code>MinRange</code> holds against the keyboard as well, and a thumb pressed against the other one stops there instead of pushing it along. A ring around the thumb says which one has the keyboard. Tabbing onto the control hands the keys to the lower thumb.</p>
-<div class="alert alert-info"><p>New on <code>develop</code>. In a released version a <code>RangeSlider</code> does nothing at all when a key is pressed.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> In 2.4.11 a <code>RangeSlider</code> does nothing at all when a key is pressed.</p>
 </div>
 <h2 id="driving-one-from-a-test">Driving one from a test</h2>
 <p>A range slider holds two values, and no automation pattern holds two. What a client is handed is the control for the range and one of the outer thumbs for each end of it:</p>
@@ -600,7 +593,7 @@ RangeSlider
 </tbody>
 </table>
 <p>Setting one end through a client goes through the same rules as dragging it: <code>MinRange</code> holds, and neither end passes the other.</p>
-<div class="alert alert-warning"><p><strong>In a released version the control is not in the automation tree at all.</strong> Only the three thumbs of its template are, hanging off the window with nothing to say what they belong to, so a tool can drag a handle but cannot read a value or set one. New on <code>develop</code>, which is <a href="https://github.com/MahApps/MahApps.Metro/issues/4454">#4454</a>.</p>
+<div class="alert alert-info"><p><strong>New in 3.0</strong>, which is <a href="https://github.com/MahApps/MahApps.Metro/issues/4454">#4454</a>. In 2.4.11 the control is not in the automation tree at all, only the three thumbs of its template are, so a tool can drag a handle but cannot read a value or set one.</p>
 </div>
 <h2 id="origin">Origin</h2>
 <p>The control came from the Avalon Controls Library (MS-PL) by way of <a href="https://github.com/jogibear9988/avaloncontrolslib">this fork</a>; the original CodePlex site is gone. It has been rewritten considerably since.</p>

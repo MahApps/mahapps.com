@@ -445,7 +445,7 @@ MetroWindow
 <pre><code class="language-xml">&lt;mah:MetroWindow GlowColor=&quot;{DynamicResource MahApps.Colors.Accent}&quot; /&gt;
 </code></pre>
 <p><img src="images/metrowindow_glow.png" alt="A window with a glow" /></p>
-<div class="alert alert-warning"><p><strong>The glow is a colour now, not a brush.</strong> <code>GlowBrush</code> and <code>NonActiveGlowBrush</code> were in 2.4.11; on <code>develop</code> they are <code>GlowColor</code> and <code>NonActiveGlowColor</code>, which came along when the window moved onto ControlzEx's <code>WindowChromeWindow</code>. Reach for a <code>MahApps.Colors.…</code> key rather than a <code>MahApps.Brushes.…</code> one, and set the colour to <code>{x:Null}</code> to take the glow away.</p>
+<div class="alert alert-warning"><p><strong>The glow is a colour, not a brush.</strong> 2.4.11 has <code>GlowBrush</code> and <code>NonActiveGlowBrush</code>; 3.0 has <code>GlowColor</code> and <code>NonActiveGlowColor</code>, which came along when the window moved onto ControlzEx's <code>WindowChromeWindow</code>. Reach for a <code>MahApps.Colors.…</code> key rather than a <code>MahApps.Brushes.…</code> one, and set the colour to <code>{x:Null}</code> to take the glow away. The <a href="../guides/migration-to-v3.0#the-window">migration guide</a> lists this with the other window changes.</p>
 </div>
 <div class="alert alert-info"><p>The glow is painted by <strong>separate windows around the frame</strong>, not by the window's own visual tree. A <code>BorderThickness=&quot;0&quot;</code> window with no glow colour therefore has no edge at all — the middle panel of the first figure.</p>
 </div>
@@ -633,7 +633,7 @@ MetroWindow
 &lt;/mah:MetroWindow.IconTemplate&gt;
 </code></pre>
 <p>Where the template has none, the right click falls back to the system menu, which is what Windows does on an icon, and <code>ShowSystemMenuOnRightClick</code> turns that off.</p>
-<div class="alert alert-warning"><p><strong>In a released version the system menu takes the right click either way</strong>, so a menu in the template never gets its turn. Fixed on <code>develop</code> by <a href="https://github.com/MahApps/MahApps.Metro/issues/4488">#4488</a>.</p>
+<div class="alert alert-warning"><p><strong>In 2.4.11 the system menu takes the right click either way</strong>, so a menu in the template never gets its turn. That changed in 3.0 with <a href="https://github.com/MahApps/MahApps.Metro/issues/4488">#4488</a>.</p>
 </div>
 <h2 id="flyouts-and-dialogs">Flyouts and dialogs</h2>
 <p><code>Flyouts</code> takes the <code>FlyoutsControl</code> holding the window's <a href="flyouts">flyouts</a>, and <code>FlyoutOverlayBrush</code> paints the dimming behind a modal one.</p>
@@ -692,9 +692,9 @@ MetroWindow
 </tbody>
 </table>
 <p>The four overlay-behaviour properties — <code>LeftWindowCommandsOverlayBehavior</code>, <code>RightWindowCommandsOverlayBehavior</code>, <code>WindowButtonCommandsOverlayBehavior</code> and <code>IconOverlayBehavior</code> — decide what stays visible above an open flyout. They are documented with their defaults on the <a href="flyouts">Flyouts</a> page.</p>
-<p><code>InfoBars</code> takes an <code>InfoBarsControl</code> whose <a href="infobar">info bars</a> lie over the top of the content, under the title bar and under the flyouts, the overlay and the dialogs. It is new on <code>develop</code> and not in 2.4.11.</p>
+<p><code>InfoBars</code> takes an <code>InfoBarsControl</code> whose <a href="infobar">info bars</a> lie over the top of the content, under the title bar and under the flyouts, the overlay and the dialogs. It is new in 3.0 and not in 2.4.11.</p>
 <h2 id="a-windowsformshost-over-a-dialog">A WindowsFormsHost over a dialog</h2>
-<p><strong>New on <code>develop</code></strong> with <a href="https://github.com/MahApps/MahApps.Metro/issues/3849">#3849</a>.</p>
+<p><strong>New in 3.0</strong> with <a href="https://github.com/MahApps/MahApps.Metro/issues/3849">#3849</a>.</p>
 <p>A <code>WindowsFormsHost</code>, a <code>WebBrowser</code>, anything built on <code>HwndHost</code> is a window of its own sitting on top of yours. It paints over the WPF content around it whatever the z order says, so a dialog or a flyout drawn over it is cut in half. There is nothing to arrange your way out of, and it is a WPF thing rather than a MahApps one.</p>
 <p>The only way to show the dialog whole is for the hosted handle to be gone while it is up, which is what <code>CollapseHwndHosts</code> does:</p>
 <pre><code class="language-xml">&lt;mah:MetroWindow x:Class=&quot;Sample.MainWindow&quot;
@@ -766,7 +766,7 @@ MetroWindow
 }
 </code></pre>
 <p>It has no dependency on the configuration system, and it behaves the same on every target framework. Writing your own implementation is a small interface away if you would rather keep the placement in a database or next to the rest of your own settings.</p>
-<div class="alert alert-info"><p><code>WindowPlacementFileSettings</code> is on <code>develop</code> and ships with the next release. In a released version, write the interface yourself, it is <code>Placement</code>, <code>Reload</code>, <code>Save</code>, <code>Upgrade</code>, <code>UpgradeSettings</code> and <code>Reset</code>.</p>
+<div class="alert alert-info"><p><strong><code>WindowPlacementFileSettings</code> is new in 3.0.</strong> In 2.4.11, write the interface yourself, it is <code>Placement</code>, <code>Reload</code>, <code>Save</code>, <code>Upgrade</code>, <code>UpgradeSettings</code> and <code>Reset</code>.</p>
 </div>
 <p><code>IsWindowDraggable</code> is what <a href="metrothumbcontentcontrol">MetroThumbContentControl</a> checks — the title bar is one of those, and dragging it is what moves the window.</p>
 <h2 id="related">Related</h2>

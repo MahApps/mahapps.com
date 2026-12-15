@@ -397,7 +397,7 @@ var result = await this.ShowMessageAsync(&quot;Delete the file?&quot;, &quot;Thi
 <pre><code class="language-csharp">this.MetroDialogOptions.ColorScheme = MetroDialogColorScheme.Accented;
 </code></pre>
 <p>Settings are read when the dialog is created, so changing the object after a dialog is up has no effect on it.</p>
-<div class="alert alert-warning"><p><strong>In a released version, login dialogs do not use <code>MetroDialogOptions</code>.</strong> <code>ShowLoginAsync</code> takes a <code>LoginDialogSettings</code> and falls back to <code>new LoginDialogSettings()</code> when you pass none, so the window's defaults never reach it, while every other type does fall back to the window. That is fixed on <code>develop</code> by <a href="https://github.com/MahApps/MahApps.Metro/issues/4577">#4577</a>, where both login entry points build their settings from <code>MetroDialogOptions</code>. Until it ships, hand the window's options in yourself:</p>
+<div class="alert alert-warning"><p><strong>In 2.4.11, login dialogs do not use <code>MetroDialogOptions</code>.</strong> <code>ShowLoginAsync</code> falls back to <code>new LoginDialogSettings()</code> there, so the window's defaults never reach it; 3.0 builds the settings from <code>MetroDialogOptions</code> like every other type, <a href="https://github.com/MahApps/MahApps.Metro/issues/4577">#4577</a>. On 2.4.11, hand the window's options in yourself:</p>
 <pre><code class="language-csharp">await this.ShowLoginAsync(&quot;Sign in&quot;, &quot;Message&quot;, new LoginDialogSettings(this.MetroDialogOptions));
 </code></pre>
 </div>
@@ -446,7 +446,7 @@ var result = await this.ShowMessageAsync(&quot;Delete the file?&quot;, &quot;Thi
 <td><code>MessageForeground</code></td>
 <td><code>Brush</code></td>
 <td><code>null</code></td>
-<td>message, input, login, progress (<code>develop</code> only)</td>
+<td>message, input, login, progress (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>DialogTitleFontSize</code></td>
@@ -531,7 +531,7 @@ var result = await this.ShowMessageAsync(&quot;Delete the file?&quot;, &quot;Thi
                           new MetroDialogSettings { DefaultButtonFocus = MessageDialogResult.Negative });
 </code></pre>
 <p>The caret waits in the field of an input or a login dialog whichever button is marked, since filling that in is what somebody has come to do.</p>
-<div class="alert alert-info"><p><strong>In a released version only the message dialog reads this</strong>, and the setting starts out at <code>Negative</code> rather than holding nothing. An input dialog marks its OK button come what may, which is <a href="https://github.com/MahApps/MahApps.Metro/issues/4358">#4358</a>. Both are fixed on <code>develop</code>. Code that reads the setting into a plain <code>MessageDialogResult</code> needs a line changed there, since it is now a <code>MessageDialogResult?</code>; assigning to it and comparing against it are unchanged.</p>
+<div class="alert alert-info"><p><strong>In 2.4.11 only the message dialog reads this</strong>, the setting starts out at <code>Negative</code> rather than holding nothing, and an input dialog marks its OK button come what may, <a href="https://github.com/MahApps/MahApps.Metro/issues/4358">#4358</a>. Code that reads the setting into a plain <code>MessageDialogResult</code> needs a line changed for 3.0, since it is a <code>MessageDialogResult?</code> now; assigning to it and comparing against it are unchanged.</p>
 </div>
 <p>The four button labels cover the most a dialog can show. A message dialog uses as many as its <code>MessageDialogStyle</code> asks for, an input and a login dialog use the first two, and a progress dialog uses only <code>NegativeButtonText</code> for its cancel button.</p>
 <p>Nothing here controls <em>whether</em> a button appears. That is the <code>MessageDialogStyle</code> argument for a message dialog, <code>NegativeButtonVisibility</code> in <code>LoginDialogSettings</code>, and the <code>isCancelable</code> argument of <code>ShowProgressAsync</code>.</p>
@@ -540,7 +540,8 @@ var result = await this.ShowMessageAsync(&quot;Delete the file?&quot;, &quot;Thi
 <p><img src="images/dialogsettings-colorscheme.png" alt="The three colour schemes" /></p>
 <p><code>Inverted</code> throws if the current theme has no inverse to switch to, which is the case for a custom theme that was never registered as part of a light/dark pair.</p>
 <h2 id="the-colour-of-the-message">The colour of the message</h2>
-<p><strong><code>MessageForeground</code> is on <code>develop</code> and ships with the next release.</strong> It is not in 2.4.11.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> It is not in 2.4.11.</p>
+</div>
 <p>The message and the title of a dialog both take its <code>Foreground</code>, so setting that colours the whole
 dialog. <code>MessageForeground</code> colours the message alone, which is what a warning usually wants:</p>
 <pre><code class="language-csharp">await this.ShowMessageAsync(&quot;Careful&quot;, &quot;This cannot be undone.&quot;,
@@ -590,7 +591,7 @@ dialog, the way it always has.</p>
 </code></pre>
 <p>The <a href="message-dialog">message dialog</a> page shows what this looks like in practice.</p>
 <h2 id="the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</h2>
-<div class="alert alert-info"><p><strong>The two looks are new on <code>develop</code>.</strong> They are not in 2.4.11.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> Neither look is in 2.4.11.</p>
 </div>
 <p>Next to the Metro band there is a look after the content dialog of Windows 10 and one after WinUI: a card in the middle of the window, with the buttons sharing one row. An application that merges <code>Styles/Win10/Controls.xaml</code> or <code>Styles/WinUI/Controls.xaml</code> gets that look for every dialog. A single call gets it by handing the matching dictionary over as its custom resources:</p>
 <pre><code class="language-csharp">var settings = new MetroDialogSettings
@@ -611,7 +612,7 @@ await this.ShowMessageAsync(&quot;Deep Thought&quot;, &quot;Come back in seven a
 <li>The overlay behind the dialog is still the one of the window, set through <code>OverlayBrush</code> on the <code>MetroWindow</code>.</li>
 </ul>
 <h2 id="login-dialogs">Login dialogs</h2>
-<p><code>LoginDialogSettings</code> derives from <code>MetroDialogSettings</code> and adds the username, password and remember-checkbox settings. Everything on this page applies to it as well, with the fallback caveat noted above. One thing stays true either way: the constructor sets <code>AffirmativeButtonText</code> to <code>Login</code> after copying, so that label comes from the login settings and not from the window. See <a href="login-dialogs">Login Dialog</a>.</p>
+<p><code>LoginDialogSettings</code> derives from <code>MetroDialogSettings</code> and adds the username, password and remember-checkbox settings. Everything on this page applies to it as well, with the 2.4.11 fallback caveat noted above. One thing stays true either way: the constructor sets <code>AffirmativeButtonText</code> to <code>Login</code> after copying, so that label comes from the login settings and not from the window. See <a href="login-dialogs">Login Dialog</a>.</p>
 
 
                                         </div>

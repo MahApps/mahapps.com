@@ -330,14 +330,14 @@ DataGrid Columns
 </tr>
 </tbody>
 </table>
-<div class="alert alert-info"><p><strong>The last three rows are new on <code>develop</code>, and the numeric one changed at rest.</strong> In 2.4.11 a numeric cell that is not being edited is a stripped-down <code>NumericUpDown</code> under <code>MahApps.Styles.NumericUpDown.DataGrid</code>; on <code>develop</code> it is a plain <code>TextBlock</code>, which is one control fewer per cell in a grid that can have a great many of them. The spin buttons were never shown at rest either way.</p>
+<div class="alert alert-info"><p><strong>The last three rows are new in 3.0, and the numeric one changed at rest.</strong> A numeric cell that is not being edited is a plain <code>TextBlock</code>, which is one control fewer per cell in a grid that can have a great many of them. In 2.4.11 it is a stripped-down <code>NumericUpDown</code> under <code>MahApps.Styles.NumericUpDown.DataGrid</code>, so a style of your own under that key no longer reaches the cell; see <a href="../guides/migration-to-v3.0#what-changed-without-telling-you">what changed without telling you</a>.</p>
 </div>
 <p>The check box column uses the same style in both, because a check box is already editable where it stands. There is also <code>MahApps.Styles.CheckBox.DataGrid.Win10</code> if you want the square Windows 10 box in a grid.</p>
 <p>The editing styles trim the control down so it fits inside a cell without the grid jumping — no outer border, tighter padding:</p>
 <p><img src="images/datagrid-editing.png" alt="The three editing styles" /></p>
 <h2 id="the-numeric-column">The numeric column</h2>
 <p><code>DataGridNumericUpDownColumn</code> is a MahApps control, not a WPF one: a column whose editing element is a <a href="../controls/numericupdown">NumericUpDown</a>, with the spin buttons and the numeric input rules that come with it.</p>
-<div class="alert alert-info"><p><strong>Three more of them are new on <code>develop</code></strong>, one per typed up-down: <code>DataGridDecimalUpDownColumn</code>, <code>DataGridIntegerUpDownColumn</code> and <code>DataGridLongUpDownColumn</code>. They take the same properties as the one below and differ only in what they parse and hand back, so a column over a <code>decimal</code> no longer goes through <code>double</code> on the way. <a href="../controls/numericupdown">NumericUpDown</a> has the four controls behind them.</p>
+<div class="alert alert-info"><p><strong>Three more of them are new in 3.0</strong>, one per typed up-down: <code>DataGridDecimalUpDownColumn</code>, <code>DataGridIntegerUpDownColumn</code> and <code>DataGridLongUpDownColumn</code>. They take the same properties as the one below and differ only in what they parse and hand back, so a column over a <code>decimal</code> no longer goes through <code>double</code> on the way. <a href="../controls/numericupdown">NumericUpDown</a> has the four controls behind them.</p>
 </div>
 <pre><code class="language-xml">&lt;mah:DataGridNumericUpDownColumn Header=&quot;Price&quot;
                                  Binding=&quot;{Binding Price}&quot;

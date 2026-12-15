@@ -259,7 +259,7 @@ TreeView
                                             </div>
                                         </div>
                                         <div id="content" class="col-md-9 col-lg-8 p-4 pt-md-0 bg-white">
-<p>Two implicit styles, one for the tree and one for its nodes, applied by <code>Styles/Controls.xaml</code>, and on <code>develop</code> a Windows 10 and a WinUI look beside them.</p>
+<p>Two implicit styles, one for the tree and one for its nodes, applied by <code>Styles/Controls.xaml</code>, and a Windows 10 and a WinUI look beside them.</p>
 <p><img src="images/treeview-default.png" alt="A tree with one branch open and a node selected" /></p>
 <pre><code class="language-xml">&lt;TreeView&gt;
     &lt;TreeViewItem Header=&quot;Documents&quot; IsExpanded=&quot;True&quot;&gt;
@@ -294,11 +294,11 @@ TreeView
 </tr>
 <tr>
 <td><code>MahApps.Styles.TreeView.Win10</code>, <code>MahApps.Styles.TreeViewItem.Win10</code></td>
-<td>the TreeView of UWP (on <code>develop</code>)</td>
+<td>the TreeView of UWP (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>MahApps.Styles.TreeView.WinUI</code>, <code>MahApps.Styles.TreeViewItem.WinUI</code></td>
-<td>the TreeView of WinUI 3 (on <code>develop</code>)</td>
+<td>the TreeView of WinUI 3 (new in 3.0)</td>
 </tr>
 </tbody>
 </table>
@@ -353,7 +353,7 @@ TreeView
 <p><code>Background=&quot;Transparent&quot;</code> on the border matters: without it only the glyph itself answers clicks. The default style does the same thing, a 16-unit grid with a transparent background around an arrow of 6, which is what makes the whole button and not just the triangle a target. See <a href="../helper/treeviewitemhelper">TreeViewItemHelper</a>.</p>
 <p>A node with no children hides the button rather than drawing a disabled one: the template has a <code>HasItems=&quot;False&quot;</code> trigger for that, which is why <em>Music</em> in the figure has no triangle.</p>
 <h2 id="the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</h2>
-<div class="alert alert-info"><p><strong>Both trees are on <code>develop</code>.</strong> They are not in 2.4.11.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> Neither tree is in 2.4.11.</p>
 </div>
 <p><code>MahApps.Styles.TreeView.Win10</code> follows the TreeView of UWP and <code>MahApps.Styles.TreeView.WinUI</code> the one of WinUI 3. The <a href="../stylevariants/win10">Win10</a> and the <a href="../stylevariants/winui">WinUI</a> set apply them by type, and outside a set the style on the tree is enough: each node hands its own style down to the nodes under it, so every level gets the look without an <code>ItemContainerStyle</code>.</p>
 <pre><code class="language-xml">&lt;TreeView Style=&quot;{StaticResource MahApps.Styles.TreeView.WinUI}&quot; /&gt;

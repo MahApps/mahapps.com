@@ -473,7 +473,7 @@ FlipView
 </tbody>
 </table>
 <p><code>IsNavigationEnabled=&quot;False&quot;</code> hides the buttons but leaves swiping on. Set <code>IsSwipeEnabled=&quot;False&quot;</code> as well where only code should flip.</p>
-<div class="alert alert-info"><p>New on <code>develop</code>, it is not in 2.4.11. A released <code>FlipView</code> has no swipe gesture, only the buttons and the arrow keys. This is <a href="https://github.com/MahApps/MahApps.Metro/issues/2508">#2508</a>.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> A <code>FlipView</code> in 2.4.11 has no swipe gesture, only the buttons and the arrow keys. This is <a href="https://github.com/MahApps/MahApps.Metro/issues/2508">#2508</a>.</p>
 </div>
 <h2 id="transitions">Transitions</h2>
 <p>The animation between items is a <code>TransitioningContentControl</code>, and there is one <code>TransitionType</code> per direction:</p>
@@ -554,7 +554,7 @@ FlipView
 <pre><code class="language-xml">&lt;mah:FlipView ItemsSource=&quot;{Binding Slides}&quot;
               BannerText=&quot;{Binding SelectedItem.Caption, RelativeSource={RelativeSource Self}}&quot; /&gt;
 </code></pre>
-<div class="alert alert-info"><p>On <code>develop</code> an item can also name its own banner, by way of a <code>FlipViewItem</code> in the item template:</p>
+<div class="alert alert-info"><p>An item can also name its own banner, by way of a <code>FlipViewItem</code> in the item template:</p>
 <pre><code class="language-xml">&lt;mah:FlipView ItemsSource=&quot;{Binding Slides}&quot;&gt;
     &lt;mah:FlipView.ItemTemplate&gt;
         &lt;DataTemplate&gt;
@@ -565,7 +565,7 @@ FlipView
     &lt;/mah:FlipView.ItemTemplate&gt;
 &lt;/mah:FlipView&gt;
 </code></pre>
-<p>That is the only place for it. A <code>FlipView</code> shows its selected item in a presenter and wraps nothing in a container of its own, so there are no <code>FlipViewItem</code> containers for an <code>ItemContainerStyle</code> to reach. In a released version the item never found the control it belongs to and the banner kept the text a <code>FlipViewItem</code> starts out with, which is <a href="https://github.com/MahApps/MahApps.Metro/issues/4447">#4447</a>.</p>
+<p>That is the only place for it. A <code>FlipView</code> shows its selected item in a presenter and wraps nothing in a container of its own, so there are no <code>FlipViewItem</code> containers for an <code>ItemContainerStyle</code> to reach. In 2.4.11 the item never finds the control it belongs to and the banner keeps the text a <code>FlipViewItem</code> starts out with, which is <a href="https://github.com/MahApps/MahApps.Metro/issues/4447">#4447</a>.</p>
 <p>An item that names no banner leaves the one on the control alone, so the two ways can be mixed.</p>
 </div>
 <div class="alert alert-info"><p><strong>The banner's text colour is <code>BannerForeground</code>, not <code>Foreground</code>.</strong> Setting <code>Foreground</code> on the <code>FlipView</code> does nothing to the banner — the template binds the banner label to <code>BannerForeground</code>, which wins:</p>
@@ -617,7 +617,7 @@ FlipView
 </table>
 <p><code>NavigationIndexPlacement</code> has eight values: <code>Left</code>, <code>Right</code>, <code>Top</code>, <code>Bottom</code>, and a <code>…OverItem</code> variant of each. The plain values give the index a strip of its own and shrink the item; the <code>OverItem</code> ones lay it over the item, as in the middle panel above.</p>
 <p>The index is a <code>ListBox</code> in the template and it is clickable, so it navigates as well as reports. It shows every page, so with more pages than fit the dots share the row.</p>
-<div class="alert alert-info"><p>On <code>develop</code> a dot of the Metro index stays whole when the row is too short for all of them and reaches into the space beside it. In a released version the padding of the theme cut it to a sliver. The WinUI look shows a <a href="pipspager">PipsPager</a> as its index instead, with at most five dots that slide along with the selection, and there <code>IndexItemContainerStyle</code> has no effect.</p>
+<div class="alert alert-info"><p>A dot of the Metro index stays whole when the row is too short for all of them and reaches into the space beside it. In 2.4.11 the padding of the theme cuts it to a sliver. The WinUI look shows a <a href="pipspager">PipsPager</a> as its index instead, with at most five dots that slide along with the selection, and there <code>IndexItemContainerStyle</code> has no effect.</p>
 </div>
 <h2 id="the-hover-border">The hover border</h2>
 <p>A border drawn over the item while the mouse is inside, to show the control has focus for the arrow keys.</p>
@@ -648,10 +648,11 @@ FlipView
 </tbody>
 </table>
 <h2 id="an-automatic-slideshow">An automatic slideshow</h2>
-<p>Increment <code>SelectedIndex</code> on a timer, with <code>CircularNavigation</code> so it wraps and <code>IsNavigationEnabled=&quot;False&quot;</code> so the buttons stay away. On <code>develop</code> add <code>IsSwipeEnabled=&quot;False&quot;</code> too, or the slides can still be dragged:</p>
+<p>Increment <code>SelectedIndex</code> on a timer, with <code>CircularNavigation</code> so it wraps and <code>IsNavigationEnabled=&quot;False&quot;</code> so the buttons stay away. Add <code>IsSwipeEnabled=&quot;False&quot;</code> too, or the slides can still be dragged:</p>
 <pre><code class="language-xml">&lt;mah:FlipView x:Name=&quot;Slideshow&quot;
               CircularNavigation=&quot;True&quot;
               IsNavigationEnabled=&quot;False&quot;
+              IsSwipeEnabled=&quot;False&quot;
               ShowIndex=&quot;True&quot;
               ItemsSource=&quot;{Binding Slides}&quot; /&gt;
 </code></pre>
@@ -688,11 +689,11 @@ timer.Start();
 </tbody>
 </table>
 <p>In both of the newer looks the buttons only show while the pointer is over the flip view, as in WinUI, and they are no tab stops; the arrow keys still flip. There is no hover border, and the index of the Windows 10 look draws the dots of the PipsPager.</p>
-<div class="alert alert-info"><p><strong>The Windows 10 and the WinUI look are new on <code>develop</code>.</strong> They are not in 2.4.11. Changing the template of a flip view at run time, by a set or by its <code>Style</code>, also needs <code>develop</code>: in 2.4.11 the banner animation throws when the template changes.</p>
+<div class="alert alert-info"><p><strong>The Windows 10 and the WinUI look are new in 3.0.</strong> They are not in 2.4.11. There the banner animation also throws when the template of a flip view changes at run time, by a set or by its <code>Style</code>.</p>
 </div>
 <h2 id="what-a-client-is-told">What a client is told</h2>
 <p>A flip view builds nothing for the pages it is not showing, so there is no list of pages to walk. It says which page is up and how many there are, as <code>1 / 3</code>, and the page itself with its banner is in the tree the way any content is.</p>
-<div class="alert alert-info"><p>New on <code>develop</code>. In a released version it arrives as an empty list. This is <a href="https://github.com/MahApps/MahApps.Metro/issues/4454">#4454</a>.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> In 2.4.11 it arrives as an empty list. This is <a href="https://github.com/MahApps/MahApps.Metro/issues/4454">#4454</a>.</p>
 </div>
 <h2 id="related">Related</h2>
 <p><code>FlipViewItem</code> is the container, styled by <code>MahApps.Styles.FlipViewItem</code>. The transitions come from <a href="transitioningcontentcontrol">TransitioningContentControl</a>. A <a href="pipspager">PipsPager</a> is the index of the WinUI look and can stand next to any flip view.</p>

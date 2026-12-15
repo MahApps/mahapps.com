@@ -420,7 +420,7 @@ if (result == MessageDialogResult.Affirmative)
     // delete it
 }
 </code></pre>
-<p><code>MessageDialogResult</code> also has a <code>Canceled</code> member. In 2.4.11 a message dialog does not produce it. From 3.0 on it is what a cancel returns when <code>DialogResultOnCancel</code> is not set, see <a href="#keyboard">Keyboard</a>.</p>
+<p><code>MessageDialogResult</code> also has a <code>Canceled</code> member. It is what a cancel returns when <code>DialogResultOnCancel</code> is not set, see <a href="#keyboard">Keyboard</a>. In 2.4.11 a message dialog does not produce it.</p>
 <h2 id="button-labels-and-appearance">Button labels and appearance</h2>
 <p>Everything else is set through <code>MetroDialogSettings</code>, passed as the last argument. The buttons are labelled <code>OK</code> and <code>Cancel</code> unless you say otherwise, which is rarely what you want for a question:</p>
 <p><img src="images/messagedialog-custom.png" alt="Custom labels and font sizes" /></p>
@@ -440,11 +440,11 @@ var result = await this.ShowMessageAsync(
 <p><code>ColorScheme</code> paints the dialog. <code>Theme</code> follows the current theme, <code>Accented</code> fills it with the accent colour, and <code>Inverted</code> uses the inverse of the theme:</p>
 <p><img src="images/messagedialog-colorscheme.png" alt="Theme and Accented colour schemes" /></p>
 <h2 id="keyboard">Keyboard</h2>
-<p><kbd>Enter</kbd> activates the focused button. <code>DefaultButtonFocus</code> decides which one that is at the start — it defaults to <code>Negative</code>, so the safe choice is preselected on a two-button dialog.</p>
-<p><kbd>Esc</kbd> and <kbd>Alt</kbd>+<kbd>F4</kbd> close the dialog. What that returns depends on <code>DialogResultOnCancel</code>: set it and you get that value, leave it unset and you get <code>Affirmative</code> for a one-button dialog and <code>Negative</code> for every other style.</p>
-<div class="alert alert-info"><p><strong>The 3.0 release candidate and <code>develop</code> return <code>Canceled</code> when <code>DialogResultOnCancel</code> is not set</strong>, and cancelling the <code>CancellationToken</code> returns the same as <kbd>Esc</kbd>. The fallback to <code>Affirmative</code> or <code>Negative</code> is 2.4.11 behaviour. See <a href="https://github.com/MahApps/MahApps.Metro/issues/4574">#4574</a>.</p>
+<p><kbd>Enter</kbd> activates the focused button. <code>DefaultButtonFocus</code> decides which one that is at the start — left unset it is <code>Negative</code>, so the safe choice is preselected on a two-button dialog.</p>
+<p><kbd>Esc</kbd> and <kbd>Alt</kbd>+<kbd>F4</kbd> close the dialog. What that returns depends on <code>DialogResultOnCancel</code>: set it and you get that value, leave it unset and you get <code>Canceled</code>. Cancelling the <code>CancellationToken</code> returns the same.</p>
+<div class="alert alert-warning"><p><strong>2.4.11 returns <code>Affirmative</code> for a one-button dialog and <code>Negative</code> for every other style</strong> when <code>DialogResultOnCancel</code> is not set, so code that checks for <code>Negative</code> misses the cancel in 3.0. See the <a href="../guides/migration-to-v3.0#what-changed-without-telling-you">migration guide</a> and <a href="https://github.com/MahApps/MahApps.Metro/issues/4574">#4574</a>. On 2.4.11, a cancel that has to be told apart from the negative button needs <code>DialogResultOnCancel</code> set to one of the auxiliary values.</p>
 </div>
-<p>In 2.4.11 Escape always returns <em>something</em>, since a message dialog there has no &quot;no answer&quot; result. If cancelling has to be distinguishable from choosing the negative button, set <code>DialogResultOnCancel</code> to one of the auxiliary values and check for it.</p>
+<p>Pointing <code>DialogResultOnCancel</code> at an auxiliary button gives the cancel a button of its own:</p>
 <pre><code class="language-csharp">var settings = new MetroDialogSettings
                {
                    AffirmativeButtonText = &quot;Save&quot;,
@@ -496,8 +496,8 @@ var result = await this.ShowMessageAsync(
 </tr>
 <tr>
 <td><code>DefaultButtonFocus</code></td>
-<td><code>MessageDialogResult</code></td>
-<td><code>Negative</code></td>
+<td><code>MessageDialogResult?</code></td>
+<td><code>null</code> — the negative button</td>
 </tr>
 <tr>
 <td><code>DialogResultOnCancel</code></td>
@@ -546,13 +546,13 @@ var result = await this.ShowMessageAsync(
 </tr>
 </tbody>
 </table>
-<p><code>MessageForeground</code> writes the message in a colour of its own. The title and the buttons keep theirs, which <code>ColorScheme</code> and the dialog's <code>Foreground</code> do not allow: those colour the whole dialog at once. It is on <code>develop</code> and ships with the next release.</p>
+<p><code>MessageForeground</code> writes the message in a colour of its own. The title and the buttons keep theirs, which <code>ColorScheme</code> and the dialog's <code>Foreground</code> do not allow: those colour the whole dialog at once. It is new in 3.0.</p>
 <pre><code class="language-csharp">await this.ShowMessageAsync(&quot;Careful&quot;, &quot;This cannot be undone.&quot;,
                             MessageDialogStyle.AffirmativeAndNegative,
                             new MetroDialogSettings { MessageForeground = Brushes.Red });
 </code></pre>
 <p><code>MaximumBodyHeight</code> gives the message area a fixed height and lets it scroll, which keeps a long message from pushing the dialog past the window. Left at <code>NaN</code> the area sizes itself to the text.</p>
-<p><code>CancellationToken</code> closes the dialog from your own code — cancel the token and the awaited call returns. In 2.4.11 it returns <code>Affirmative</code> for a one-button dialog and <code>Negative</code> for the others, and does <strong>not</strong> honour <code>DialogResultOnCancel</code>, unlike pressing <kbd>Esc</kbd>; to tell a programmatic cancel apart from a button press there, track that yourself. From 3.0 on it returns what <kbd>Esc</kbd> returns.</p>
+<p><code>CancellationToken</code> closes the dialog from your own code — cancel the token and the awaited call returns what <kbd>Esc</kbd> returns. In 2.4.11 it ignores <code>DialogResultOnCancel</code> and returns <code>Affirmative</code> or <code>Negative</code>, so a programmatic cancel there has to be tracked by your own code.</p>
 <p><code>OwnerCanCloseWithDialog</code> allows the window itself to be closed while the dialog is up. By default it cannot be, and the window's close button is disabled for as long as the dialog is showing.</p>
 <h2 id="defaults-for-the-whole-window">Defaults for the whole window</h2>
 <p>Rather than passing the same settings everywhere, set them once on the window. <code>ShowMessageAsync</code> falls back to <code>MetroDialogOptions</code> when no settings are given:</p>

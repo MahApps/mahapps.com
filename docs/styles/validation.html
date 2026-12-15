@@ -297,7 +297,7 @@ Validation
 </tr>
 </tbody>
 </table>
-<div class="alert alert-info"><p><code>AlwaysShowValidationError</code> is new in <code>develop</code> and not in 2.4.11, and so is <code>ValidationHelper.ShowValidationErrorOnKeyboardFocus</code>, which is how the first row is switched off. On <code>develop</code> that row wants both the property on the control, <code>True</code> unless somebody says otherwise, and <code>ShowValidationErrorOnKeyboardFocus</code> on the popup.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> Neither <code>AlwaysShowValidationError</code> nor <code>ValidationHelper.ShowValidationErrorOnKeyboardFocus</code>, which is how the first row is switched off, is in 2.4.11. That row wants both the property on the control, <code>True</code> unless somebody says otherwise, and <code>ShowValidationErrorOnKeyboardFocus</code> on the popup.</p>
 </div>
 <pre><code class="language-xml">&lt;TextBox Text=&quot;{Binding Age, ValidatesOnDataErrors=True}&quot;
          mah:ValidationHelper.ShowValidationErrorOnMouseOver=&quot;True&quot; /&gt;

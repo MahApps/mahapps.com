@@ -399,8 +399,9 @@ Input Dialog
 var name = await this.ShowInputAsync(&quot;What is your name?&quot;, &quot;This will appear on your profile.&quot;, settings);
 </code></pre>
 <h2 id="checking-what-was-typed">Checking what was typed</h2>
-<p><strong><code>InputDialogSettings</code> is on <code>develop</code> and ships with the next release.</strong> It is not in 2.4.11, where
-the only way to turn an answer down is to take it, look at it and ask again.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> <code>InputDialogSettings</code> is not in 2.4.11, where the only way to turn an answer down is
+to take it, look at it and ask again.</p>
+</div>
 <p>Left to itself the dialog hands back whatever is in the box. <code>InputDialogSettings</code> adds a check that
 decides whether it may be left at all:</p>
 <pre><code class="language-csharp">var settings = new InputDialogSettings
@@ -437,7 +438,7 @@ and a call that passes plain settings keeps behaving as it always has.</p>
 </tr>
 <tr>
 <td><code>ValidateInput</code></td>
-<td>on <code>InputDialogSettings</code>, <code>develop</code> only: decides whether the dialog may be left, see above</td>
+<td>on <code>InputDialogSettings</code> (new in 3.0): decides whether the dialog may be left, see above</td>
 </tr>
 <tr>
 <td><code>AffirmativeButtonText</code></td>
@@ -477,7 +478,7 @@ and a call that passes plain settings keeps behaving as it always has.</p>
 </tr>
 <tr>
 <td><code>DefaultButtonFocus</code></td>
-<td>on <code>develop</code>: marks the button it names, <strong>ignored</strong> in 2.4.11. The caret starts in the text box either way</td>
+<td>marks the button it names (<strong>ignored</strong> in 2.4.11). The caret starts in the text box either way</td>
 </tr>
 <tr>
 <td><code>DialogResultOnCancel</code></td>

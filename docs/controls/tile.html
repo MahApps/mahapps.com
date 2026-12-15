@@ -445,8 +445,8 @@ Tile
 <p>The title is rendered in an <code>AccessText</code>, so <code>Title=&quot;_Mail&quot;</code> gives it an access key, and it wraps rather than clipping when it does not fit.</p>
 <p><img src="images/tile-title.png" alt="The title in each corner, centred, and at a larger size" /></p>
 <p><code>HorizontalTitleAlignment</code> (default <code>Left</code>) and <code>VerticalTitleAlignment</code> (default <code>Bottom</code>) place the title independently of the content, which is aligned by the usual <code>HorizontalContentAlignment</code> and <code>VerticalContentAlignment</code> — both <code>Center</code> in the style.</p>
-<div class="alert alert-info"><p><strong>A tile with nothing but a title reaches a screen reader as a button with no caption</strong>, in a released version. The name of a button comes from its content, and a title is not content, so <code>Title=&quot;Mail&quot;</code> on its own leaves the name empty. The caption is in the tree as a piece of text, but it does not belong to the button.</p>
-<p>On <code>develop</code> the tile is named after its title whenever the content leaves the name empty, and it tells a client it is a tile rather than a plain button. <code>AutomationProperties.Name</code> still beats both. In a released version, set that name by hand.</p>
+<div class="alert alert-info"><p><strong>A tile is named after its title whenever the content leaves the name empty</strong>, and it tells an automation client it is a tile rather than a plain button. <code>AutomationProperties.Name</code> still beats both.</p>
+<p>In 2.4.11 a tile with nothing but a title reaches a screen reader as a button with no caption, since the name of a button comes from its content and a title is not content. Set <code>AutomationProperties.Name</code> by hand there.</p>
 </div>
 <h2 id="hover-and-press">Hover and press</h2>
 <div class="alert alert-info"><p><strong>There is no hover effect until you ask for one.</strong> The style sets <code>ControlsHelper.MouseOverBorderBrush</code> to <code>{x:Null}</code>, and the template's trigger requires it to be non-null before the border is shown:</p>
@@ -460,25 +460,24 @@ Tile
 </div>
 <p>Pressing a tile scales it to 0.98 about its centre, which is the small &quot;push&quot; the Start screen tiles had. That comes from a trigger on <code>Button.IsPressed</code> and needs no setting up.</p>
 <h2 id="the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</h2>
-<div class="alert alert-info"><p><strong>Both are on <code>develop</code>, and so is the key of the default style.</strong> 2.4.11 has the default style only, with no key, so a style of your own there cannot stand on it.</p>
+<div class="alert alert-info"><p><strong>New in 3.0, and so is the key of the default style.</strong> 2.4.11 has the default style only, with no key, so a style of your own there cannot stand on it.</p>
 </div>
-<p>The default style is <code>MahApps.Styles.Tile</code> on <code>develop</code>, which gives a style like the demo's two a base to stand on:</p>
+<p>The default style is <code>MahApps.Styles.Tile</code>, which gives a style like the demo's two a base to stand on:</p>
 <pre><code class="language-xml">&lt;Style x:Key=&quot;LargeTileStyle&quot; BasedOn=&quot;{StaticResource MahApps.Styles.Tile}&quot; TargetType=&quot;mah:Tile&quot; /&gt;
 </code></pre>
 <p>Beside it are <code>MahApps.Styles.Tile.Win10</code> and <code>MahApps.Styles.Tile.WinUI</code>, which the <a href="../stylevariants/win10">Win10</a> and the <a href="../stylevariants/winui">WinUI</a> set apply by type.</p>
 <p><code>MahApps.Styles.Tile.Win10</code> is the medium tile of the Windows 10 start menu: a square of 150 in the accent with the title at the size of a caption in its lower left corner, eight units in. The pointer draws a line of two units round it, inside the tile rather than over its edge, so it needs no brush of yours; a press lets it sink to 0.97, and switched off it takes the disabled colours of the set rather than fading.</p>
 <p><code>MahApps.Styles.Tile.WinUI</code> is the card Windows 11 puts a thing to click on, since Windows 11 has no tiles: the card fill with a line round it, the corners of <code>MahApps.CornerRadius.WinUI.Overlay</code>, the text in the colours of the page rather than on the accent, and 12 of padding. The pointer and a press darken the fill the way a settings card does, and there is no line under the pointer.</p>
 <p>Both share the template <code>MahApps.Templates.Tile.Windows</code>, which insets the title by <code>Padding</code> and rounds by <code>ControlsHelper.CornerRadius</code>. <code>Content</code>, <code>Count</code>, <code>Title</code> and their alignments work as above.</p>
-<h2 id="two-properties-that-do-nothing">Two properties that do nothing</h2>
-<div class="alert alert-warning"><p><code>Tile</code> declares <strong><code>KeepDragging</code></strong> and <strong><code>TiltFactor</code></strong>, and neither has any effect. Nothing in the library reads either one: <code>TiltFactor</code> appears only at its own declaration in <code>Tile.cs</code>, and the tile template contains no behaviour, no <code>Interaction.Behaviors</code> and no tilt code at all.</p>
-<p>The tilt effect they look like they control lives in <strong><code>TiltBehavior</code></strong>, which has its own <code>KeepDragging</code> and <code>TiltFactor</code> properties and has to be attached explicitly:</p>
+<h2 id="tilting">Tilting</h2>
+<p>The tile template has no tilt of its own. The tilt effect lives in <strong><code>TiltBehavior</code></strong>, which has <code>KeepDragging</code> and <code>TiltFactor</code> properties and has to be attached explicitly:</p>
 <pre><code class="language-xml">&lt;mah:Tile Title=&quot;Mail&quot;&gt;
     &lt;i:Interaction.Behaviors&gt;
         &lt;mah:TiltBehavior TiltFactor=&quot;10&quot; /&gt;
     &lt;/i:Interaction.Behaviors&gt;
 &lt;/mah:Tile&gt;
 </code></pre>
-<p>Both dead properties are <strong>removed on <code>develop</code></strong> (in <code>bc0c0560</code>), so they will be gone from the next release. Do not start using them.</p>
+<div class="alert alert-warning"><p><strong><code>Tile.KeepDragging</code> and <code>Tile.TiltFactor</code> are gone in 3.0.</strong> 2.4.11 declares both on the tile, but nothing reads either one, so they never had any effect. Markup that sets them fails to load in 3.0; take them out or move them to a <code>TiltBehavior</code>.</p>
 </div>
 <h2 id="related">Related</h2>
 <p><code>TiltBehavior</code> for the tilt-on-press effect. <a href="fonticon">FontIcon</a> is a convenient thing to put inside a tile, and <a href="badged">Badged</a> is the alternative when you want a count as a badge rather than beside the icon.</p>
@@ -494,7 +493,7 @@ Tile
                     <div class="sidebar-nav-item"><a href="#title-content-and-count">Title, content and count</a></div>
                     <div class="sidebar-nav-item"><a href="#hover-and-press">Hover and press</a></div>
                     <div class="sidebar-nav-item"><a href="#the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</a></div>
-                    <div class="sidebar-nav-item"><a href="#two-properties-that-do-nothing">Two properties that do nothing</a></div>
+                    <div class="sidebar-nav-item"><a href="#tilting">Tilting</a></div>
                     <div class="sidebar-nav-item"><a href="#related">Related</a></div>
             </div>
         </div>

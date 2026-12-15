@@ -395,7 +395,7 @@ ControlsHelper
 <td><code>FocusBorderThickness</code></td>
 <td><code>Thickness</code></td>
 <td><code>0</code></td>
-<td>its thickness, where the template uses one. Obsolete on <code>develop</code>, see below</td>
+<td>its thickness, where the template uses one. Obsolete in 3.0, see below</td>
 </tr>
 <tr>
 <td><code>MouseOverBorderBrush</code></td>
@@ -407,7 +407,7 @@ ControlsHelper
 <td><code>BottomBorderBrush</code></td>
 <td><code>Brush</code></td>
 <td>unset</td>
-<td>the bottom edge of the border, where a style draws that one stronger. On <code>develop</code></td>
+<td>the bottom edge of the border, where a style draws that one stronger (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>ContentCharacterCasing</code></td>
@@ -435,7 +435,7 @@ ControlsHelper
 </tr>
 </tbody>
 </table>
-<div class="alert alert-warning"><p><strong><code>FocusBorderThickness</code> is obsolete on <code>develop</code>, and no template reads it any more.</strong> Swapping the border thickness on focus made the control jump, because its content had to move along with the thicker border, and a style built on top of that had no way to keep the layout still. Focus now colours the border the control already has, through <code>FocusBorderBrush</code>, and nothing moves. Setting the property still compiles and still does nothing to the built-in styles.</p>
+<div class="alert alert-warning"><p><strong><code>FocusBorderThickness</code> is obsolete in 3.0, and no template reads it any more.</strong> Swapping the border thickness on focus made the control jump, because its content had to move along with the thicker border, and a style built on top of that had no way to keep the layout still. Focus now colours the border the control already has, through <code>FocusBorderBrush</code>, and nothing moves. Setting the property still compiles and does nothing to the built-in styles. In 2.4.11 it thickened the border on focus, see the <a href="../guides/migration-to-v3.0#attached-properties-that-are-gone">migration guide</a>.</p>
 </div>
 <pre><code class="language-xml">&lt;TextBox mah:ControlsHelper.CornerRadius=&quot;4&quot;
          mah:ControlsHelper.FocusBorderBrush=&quot;{DynamicResource MahApps.Brushes.Accent}&quot; /&gt;

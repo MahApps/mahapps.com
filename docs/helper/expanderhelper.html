@@ -458,14 +458,14 @@ ExpanderHelper
 </tr>
 </tbody>
 </table>
-<p><strong>All six are on <code>develop</code> and ship with the next release.</strong> Left unset, they hand nothing over: the glyph follows the header and sits on nothing. Set them on the <code>Expander</code>; it passes them to the toggle button that draws them. A background left empty is left empty rather than falling back, so the ground under the glyph can be given a colour for one state alone.</p>
+<p>All six are new in 3.0. Left unset, they hand nothing over: the glyph follows the header and sits on nothing. Set them on the <code>Expander</code>; it passes them to the toggle button that draws them. A background left empty is left empty rather than falling back, so the ground under the glyph can be given a colour for one state alone.</p>
 <pre><code class="language-xml">&lt;Expander Header=&quot;Details&quot;
           mah:ExpanderHelper.ToggleButtonForeground=&quot;{DynamicResource MahApps.Brushes.Gray2}&quot;
           mah:ExpanderHelper.ToggleButtonForegroundMouseOver=&quot;{DynamicResource MahApps.Brushes.Accent}&quot;&gt;
     &lt;TextBlock Margin=&quot;8&quot; Text=&quot;Expander content&quot; /&gt;
 &lt;/Expander&gt;
 </code></pre>
-<p><strong>What the glyph does under the mouse changed on <code>develop</code></strong> with <a href="https://github.com/MahApps/MahApps.Metro/issues/4386">#4386</a>. A released version turns the arrow and the circle grey while the mouse is over the header, which on the accent coloured band they sit on leaves a contrast of 1.2 to 1 and next to nothing to see. They keep the foreground of the header now, and what answers a touch is the ring, which grows, and a press, which pushes the glyph in a little. How thick the two strokes are drawn is the theme's to say:</p>
+<p>Under the mouse the arrow and the circle keep the foreground of the header, and what answers a touch is the ring, which grows, and a press, which pushes the glyph in a little. 2.4.11 turns them grey there, which on the accent coloured band leaves next to nothing to see, see the <a href="../guides/migration-to-v3.0#what-changed-without-telling-you">migration guide</a> and <a href="https://github.com/MahApps/MahApps.Metro/issues/4386">#4386</a>. How thick the two strokes are drawn is the theme's to say:</p>
 <table>
 <thead>
 <tr>
@@ -524,7 +524,7 @@ ExpanderHelper
 </tbody>
 </table>
 <p>The helper's own default for both is <code>null</code>, but the <code>Expander</code> style fills them in — <code>MahApps.Storyboard.Expander.Expand</code> and <code>.Collapse</code>, a quarter-second opacity fade on the content site. So an expander already animates, and setting these replaces that animation rather than adding one. Set them to <code>{x:Null}</code> to have the content switch over in a single frame instead.</p>
-<p>On <code>develop</code> the Windows 10 and WinUI expanders play <code>MahApps.Storyboard.Expander.Win10.Expand</code> and <code>.Collapse</code> instead, the slide of the WinUI expander. The content comes out from behind the header by the whole of its height over a third of a second and goes back over a sixth, without fading. A storyboard cannot know how tall the content is, so these two animate <code>ContentSlide</code>, a <code>double</code> on the content site that says how much of the content still stands behind the header: 1 for all of it, 0 for none. The template moves the site by that part of its height, or of its width when the expander opens sideways, towards the header. A storyboard of your own can animate it the same way. <code>ContentSlide</code> is new in <code>develop</code> and is not in 2.4.11.</p>
+<p>The Windows 10 and WinUI expanders play <code>MahApps.Storyboard.Expander.Win10.Expand</code> and <code>.Collapse</code> instead, the slide of the WinUI expander. The content comes out from behind the header by the whole of its height over a third of a second and goes back over a sixth, without fading. A storyboard cannot know how tall the content is, so these two animate <code>ContentSlide</code>, a <code>double</code> on the content site that says how much of the content still stands behind the header: 1 for all of it, 0 for none. The template moves the site by that part of its height, or of its width when the expander opens sideways, towards the header. A storyboard of your own can animate it the same way. <code>ContentSlide</code> is new in 3.0 and is not in 2.4.11.</p>
 <p><code>ExpandSiteControl</code> is read-only and exists for the template's own use; it gives the content site the storyboards are applied to.</p>
 
 

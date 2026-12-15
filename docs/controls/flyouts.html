@@ -519,7 +519,7 @@ Flyouts
 <p><img src="images/flyout-chrome.png" alt="The default header row, without the close button, and without the title" /></p>
 <p><code>CloseButtonVisibility</code> and <code>TitleVisibility</code> are both <code>Visible</code> by default and each hides one part of the header row. Hiding the close button without giving the user another way out — a binding on <code>IsOpen</code>, <code>IsPinned=&quot;False&quot;</code>, or auto-close — leaves the flyout stuck open.</p>
 <h2 id="shadow">Shadow</h2>
-<div class="alert alert-info"><p>New on <code>develop</code>.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> It is not in 2.4.11.</p>
 </div>
 <p><code>ShadowEffect</code> throws a shadow onto whatever the flyout covers. Nothing is thrown until one is set:</p>
 <pre><code class="language-xml">&lt;mah:Flyout Position=&quot;Left&quot; Header=&quot;Settings&quot;&gt;
@@ -530,7 +530,7 @@ Flyouts
 </code></pre>
 <p>It takes any <code>Effect</code>, so a blur or a glow works the same way. <code>Direction</code> counts anticlockwise from the right, which for a flyout on the left means <code>0</code>.</p>
 <p>The effect is given to a pane of its own behind the content rather than to the flyout, and that is worth knowing if you are tempted to set <code>Effect</code> instead. An effect on a control takes everything inside it through a bitmap on the way to the screen: the text loses ClearType and every frame of the slide costs more to draw. <code>ShadowEffect</code> leaves the content alone.</p>
-<p>The shadow is drawn inside the window, so it falls on the page rather than past the window edge. <a href="https://github.com/MahApps/MahApps.Metro/issues/3306">#3306</a> asked for this, and until it shipped the answer was to copy the whole control template.</p>
+<p>The shadow is drawn inside the window, so it falls on the page rather than past the window edge. <a href="https://github.com/MahApps/MahApps.Metro/issues/3306">#3306</a> asked for this. In 2.4.11 the answer is a copy of the whole control template.</p>
 <h2 id="animation-and-focus">Animation and focus</h2>
 <table>
 <thead>
@@ -623,8 +623,8 @@ public enum OverlayBehavior
 </div>
 <h2 id="what-it-means-for-an-inspection-tool">What it means for an inspection tool</h2>
 <p>The <code>FlyoutsControl</code> lies over the whole window, so a flyout can come in from any side. It paints nothing while every flyout is shut, and a mouse click goes straight through it to the content underneath.</p>
-<div class="alert alert-warning"><p><strong>On .NET 8 and later, in a released version, this leaves nothing in the window reachable for a UI automation tool.</strong> Accessibility Insights, inspect.exe, FlaUInspect and WinAppDriver all ask Windows what sits under the pointer, and that question goes by the box an element occupies rather than by what a click would hit. Point at a button in a <code>MetroWindow</code> and the answer is the flyouts control, whatever is actually drawn there. On .NET 7 the same window answers with the button, and so does a plain <code>Window</code> on either.</p>
-<p>Fixed on <code>develop</code> by <a href="https://github.com/MahApps/MahApps.Metro/issues/4454">#4454</a>: the control answers a point only while a flyout is open, and reports itself off screen while none is. An open flyout is found the way it always was. Until that ships, a tool that picks the element by keyboard focus rather than by pointer gets through.</p>
+<p>A UI automation tool such as Accessibility Insights, inspect.exe, FlaUInspect or WinAppDriver asks Windows what sits under the pointer, and that question goes by the box an element occupies rather than by what a click would hit. So the control answers a point only while a flyout is open, and reports itself off screen while none is. An open flyout is found the way it always was. This is <a href="https://github.com/MahApps/MahApps.Metro/issues/4454">#4454</a>.</p>
+<div class="alert alert-warning"><p><strong>On .NET 8 and later, 2.4.11 leaves nothing in the window reachable for such a tool.</strong> Point at a button in a <code>MetroWindow</code> and the answer is the flyouts control, whatever is actually drawn there. On .NET 7 the same window answers with the button, and so does a plain <code>Window</code> on either. A tool that picks the element by keyboard focus rather than by pointer gets through.</p>
 </div>
 <h2 id="related">Related</h2>
 <p><a href="metrowindow">MetroWindow</a> hosts them and owns the overlay behaviour. <a href="customvalidationpopup">CustomValidationPopup</a> suppresses itself while a flyout is animating, which is what <code>Flyout</code>'s animation state is used for elsewhere.</p>

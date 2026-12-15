@@ -313,7 +313,7 @@ Hyperlink
 </code></pre>
 <p>Keep the <code>BasedOn</code>, or the underline, the hover colour and the hand cursor go with it.</p>
 <h2 id="windows-10-and-winui">Windows 10 and WinUI</h2>
-<div class="alert alert-info"><p><strong>The two styles below are on <code>develop</code>.</strong> They are not in 2.4.11.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> Neither style below is in 2.4.11.</p>
 </div>
 <p>The <a href="../stylevariants/win10">Win10</a> and the <a href="../stylevariants/winui">WinUI</a> set each bring a link of their own, and apply it to every <code>Hyperlink</code> in their part of the tree. Both stand on <code>MahApps.Styles.Hyperlink</code>, so the hand cursor stays.</p>
 <table>
@@ -347,7 +347,7 @@ Hyperlink
 </tr>
 </tbody>
 </table>
-<p>The values are the ones of <code>generic.xaml</code> of the Windows SDK and of WinUI, where <code>HyperlinkUnderlineVisible</code> is False and the link only gets its line in high contrast. On <code>develop</code> the WinUI link takes the <a href="../themes/usage">shades of the accent</a> WinUI writes text in, <code>MahApps.Brushes.WinUI.AccentTextFillPrimary</code>, <code>Secondary</code> and <code>Tertiary</code>. The colours are aliases you can override, <code>MahApps.Brushes.Hyperlink.Win10.Foreground</code>, <code>.ForegroundPointerOver</code> and <code>.ForegroundDisabled</code>, and the same for <code>WinUI</code>. A WPF <code>Hyperlink</code> has no pressed state, so the <code>.ForegroundPressed</code> of each set only colours the <a href="../controls/hyperlinkbutton">HyperlinkButton</a>.</p>
+<p>The values are the ones of <code>generic.xaml</code> of the Windows SDK and of WinUI, where <code>HyperlinkUnderlineVisible</code> is False and the link only gets its line in high contrast. The WinUI link takes the <a href="../themes/usage">shades of the accent</a> WinUI writes text in, <code>MahApps.Brushes.WinUI.AccentTextFillPrimary</code>, <code>Secondary</code> and <code>Tertiary</code>. The colours are aliases you can override, <code>MahApps.Brushes.Hyperlink.Win10.Foreground</code>, <code>.ForegroundPointerOver</code> and <code>.ForegroundDisabled</code>, and the same for <code>WinUI</code>. A WPF <code>Hyperlink</code> has no pressed state, so the <code>.ForegroundPressed</code> of each set only colours the <a href="../controls/hyperlinkbutton">HyperlinkButton</a>.</p>
 <p>For a link that stands on its own rather than in running text, the <a href="../controls/hyperlinkbutton">HyperlinkButton</a> is a button with the same colours.</p>
 <h2 id="navigating">Navigating</h2>
 <p>The style does nothing about navigation — that is WPF's job, and WPF does not open a browser for you. Handle <code>RequestNavigate</code>:</p>

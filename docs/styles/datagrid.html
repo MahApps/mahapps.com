@@ -259,7 +259,7 @@ DataGrid
                                             </div>
                                         </div>
                                         <div id="content" class="col-md-9 col-lg-8 p-4 pt-md-0 bg-white">
-<p><code>DataGrid</code> ships with WPF; MahApps restyles it and everything inside it. There is one alternative look, a Windows 10 and a WinUI look on <code>develop</code>, one variant for long grids, and a set of properties for the parts of a grid that WPF gives you no other way to reach.</p>
+<p><code>DataGrid</code> ships with WPF; MahApps restyles it and everything inside it. There is one alternative look, a Windows 10 and a WinUI look, one variant for long grids, and a set of properties for the parts of a grid that WPF gives you no other way to reach.</p>
 <p><img src="images/datagrid-styles.png" alt="The default DataGrid and the Azure variant" /></p>
 <h2 id="the-implicit-style">The implicit style</h2>
 <p><code>Styles/Controls.xaml</code> applies <code>MahApps.Styles.DataGrid</code> to every <code>DataGrid</code>. Merging that dictionary — which the <a href="../guides/quick-start">quick start</a> does — is all it takes:</p>
@@ -310,7 +310,7 @@ DataGrid
           RowStyle=&quot;{StaticResource MahApps.Styles.DataGridRow.AzureWithMargin}&quot; /&gt;
 </code></pre>
 <h2 id="the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</h2>
-<div class="alert alert-info"><p><strong>The Windows 10 and the WinUI grid are on <code>develop</code>.</strong> They are not in 2.4.11. On <code>develop</code> the header row of every grid style, the Metro and the Azure one included, also goes on over the vertical scroll bar, where 2.4.11 leaves the corner above the bar empty.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> The Windows 10 and the WinUI grid are not in 2.4.11. The header row of every grid style, the Metro and the Azure one included, also goes on over the vertical scroll bar now, where 2.4.11 leaves the corner above the bar empty.</p>
 </div>
 <p><code>MahApps.Styles.DataGrid.Win10</code> follows the DataGrid of the Windows Community Toolkit, the one UWP had, and <code>MahApps.Styles.DataGrid.WinUI</code> the TableView of WinUI 3. The <a href="../stylevariants/win10">Win10</a> and the <a href="../stylevariants/winui">WinUI</a> set apply them by type. Each grid hands its headers, rows and cells their look itself, and its columns the boxes of its set to show and edit values in, so a grid with the key looks the same in a window of the default set, and a grid whose style stands on the Metro one keeps the Metro rows inside a set.</p>
 <pre><code class="language-xml">&lt;DataGrid ItemsSource=&quot;{Binding Albums}&quot;
@@ -399,21 +399,21 @@ DataGrid
 <pre><code class="language-xml">&lt;DataGrid ItemsSource=&quot;{Binding GroupedAlbums}&quot;
           Style=&quot;{StaticResource MahApps.Styles.DataGrid.Virtualized}&quot; /&gt;
 </code></pre>
-<div class="alert alert-info"><p><strong>The key is on <code>develop</code> and in no release yet.</strong> 2.4.11 does not have it; the four <code>.Virtualized</code> styles it does carry belong to <a href="listbox">ListBox</a>, <a href="listview">ListView</a>, <a href="combobox">ComboBox</a> and <a href="treeview">TreeView</a>. Until it ships, the two properties a grid lacks by default go onto the grid itself:</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> 2.4.11 does not have the key. There the two properties a grid lacks by default go onto the grid itself:</p>
 <pre><code class="language-xml">&lt;DataGrid VirtualizingPanel.IsVirtualizingWhenGrouping=&quot;True&quot;
           VirtualizingPanel.VirtualizationMode=&quot;Recycling&quot; /&gt;
 </code></pre>
 </div>
 <p>Column virtualisation is the part of that style worth a thought before you use it, which is also why it is a style of its own rather than a change to the implicit one. An <code>Auto</code> column width needs every cell of that column measured, and not measuring the cells that are off screen is precisely what column virtualisation does, so the two work against each other. Explicit or star widths keep the layout still while the grid scrolls sideways; otherwise set <code>EnableColumnVirtualization</code> back to <code>False</code> on the grid and keep the rest.</p>
 <h2 id="grouping">Grouping</h2>
-<p>Grouping is WPF's own, and MahApps styles the group headers through <code>MahApps.Styles.GroupItem.DataGrid</code>, whose expander uses <code>MahApps.Styles.ToggleButton.ExpanderHeader.Down.DataGrid.GroupItem</code>. Point the grid's <code>GroupStyle</code> at it:</p>
+<p>Grouping is WPF's own, and MahApps styles the group headers through <code>MahApps.Styles.GroupItem.DataGrid</code>, whose expander uses <code>MahApps.Styles.ToggleButton.ExpanderHeader.Down.DataGrid.GroupItem</code>. The grid brings that header along: all three grid styles hand it over through <code>GroupContainerStyle</code> of <a href="../helper/groupitemhelper">GroupItemHelper</a> while the view is grouped and the grid has no <code>GroupStyle</code> of its own. The Metro grid takes <code>MahApps.Styles.GroupItem.DataGrid</code>, which shows the name of the group when there is no <code>HeaderTemplate</code>; the Windows 10 and the WinUI grid take <code>MahApps.Styles.GroupItem.DataGrid.Win10</code> and <code>.WinUI</code>. The setters are dynamic resources, so a style of your own under one of those keys takes the place of the header.</p>
+<div class="alert alert-info"><p><strong>In 2.4.11 the grid does not bring the header.</strong> Point its <code>GroupStyle</code> at the style yourself:</p>
 <pre><code class="language-xml">&lt;DataGrid ItemsSource=&quot;{Binding GroupedAlbums}&quot;&gt;
     &lt;DataGrid.GroupStyle&gt;
         &lt;GroupStyle ContainerStyle=&quot;{StaticResource MahApps.Styles.GroupItem.DataGrid}&quot; /&gt;
     &lt;/DataGrid.GroupStyle&gt;
 &lt;/DataGrid&gt;
 </code></pre>
-<div class="alert alert-info"><p><strong>On <code>develop</code> the grid brings the group header along.</strong> All three grid styles hand it over through <code>GroupContainerStyle</code> of <a href="../helper/groupitemhelper">GroupItemHelper</a> while the view is grouped and the grid has no <code>GroupStyle</code> of its own, so the <code>GroupStyle</code> above is only needed in 2.4.11. The Metro grid takes <code>MahApps.Styles.GroupItem.DataGrid</code>, which shows the name of the group when there is no <code>HeaderTemplate</code>; the Windows 10 and the WinUI grid take <code>MahApps.Styles.GroupItem.DataGrid.Win10</code> and <code>.WinUI</code>. The setters are dynamic resources, so a style of your own under one of those keys takes the place of the header.</p>
 </div>
 <p>As with a <a href="combobox">ComboBox</a>, the grouping itself comes from the bound collection being a grouped view, not from the grid. The container style only dresses the headers; what grouping costs is the virtualisation above.</p>
 <h2 id="related">Related</h2>

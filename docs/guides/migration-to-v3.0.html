@@ -158,8 +158,6 @@ Migration to v3.0
                                         <div id="content" class="col-md-9 col-lg-8 p-4 pt-md-0 bg-white">
 <p>This guide covers the step from 2.4.11 to 3.0. It is a much smaller step than <a href="migration-to-v2.0">the one to v2.0</a> was: a handful of names went, a few more changed shape, and most of what is new is new rather than different.</p>
 <p>The part worth reading twice is <a href="#what-changed-without-telling-you">what changed without telling you</a>. Everything above it the compiler or the XAML parser will point at; everything in it compiles and then behaves differently.</p>
-<div class="alert alert-info"><p>v3 is not released yet. What is described here is <code>develop</code> and the 3.0.0 prereleases, and it can still move before it ships.</p>
-</div>
 <h2 id="start-with-the-target-framework">Start with the target framework</h2>
 <p>This is the first thing to settle, because nothing else matters until the package restores.</p>
 <table>
@@ -318,6 +316,7 @@ Migration to v3.0
 </tr>
 </tbody>
 </table>
+<p>Two properties of a control went as well, and one is obsolete. <code>Tile.KeepDragging</code> and <code>Tile.TiltFactor</code> never did anything; XAML that still sets them no longer loads, and a tile that should tilt takes the <code>TiltBehavior</code> described on the <a href="../controls/tile">Tile</a> page. <code>RangeSlider.MinRangeWidth</code> is marked obsolete and does nothing, <code>MinRange</code> alone keeps the thumbs apart now, so a project that treats warnings as errors has to drop it. <a href="../controls/rangeslider">RangeSlider</a> has the detail.</p>
 <h2 id="types-that-changed-shape">Types that changed shape</h2>
 <p><strong><code>PathIcon</code> is a control.</strong> In 2.4.11 a vector icon was a <code>ContentControl</code> wearing a style with the geometry as its content. Now it is a control of its own with a <code>Data</code> property, which is what the library's own templates use.</p>
 <pre><code class="language-xml">&lt;!-- 2.4.11 --&gt;

@@ -316,34 +316,30 @@ ListView
 <p>The list's own template wraps everything in <code>MahApps.Styles.ScrollViewer.GridView</code> rather than the ordinary scroll viewer — that is the one that keeps the header row in place while the rows scroll under it. See <a href="scrollbars">ScrollBar</a>.</p>
 <h3 id="dragging-a-column-into-another-place">Dragging a column into another place</h3>
 <p>Dragging a header shows a line where the column would land. WPF draws that line navy and gives you no say in it, which on a dark theme is a navy line on a dark ground.</p>
-<div class="alert alert-info"><p><strong>New on <code>develop</code>.</strong> The template uses <code>GridViewHeaderRowPresenterEx</code> rather than WPF's own presenter, which colours the line with <code>ItemHelper.GridViewHeaderIndicatorBrush</code>. The list style sets it to the accent, and setting it on the <code>ListView</code> is how you pick another colour.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> The template uses <code>GridViewHeaderRowPresenterEx</code> rather than WPF's own presenter, which colours the line with <code>ItemHelper.GridViewHeaderIndicatorBrush</code>. The list style sets it to the accent, and setting it on the <code>ListView</code> is how you pick another colour.</p>
 <pre><code class="language-xml">&lt;ListView mah:ItemHelper.GridViewHeaderIndicatorBrush=&quot;{DynamicResource MahApps.Brushes.Gray2}&quot; /&gt;
 </code></pre>
 <p>In 2.4.11 the line is navy and stays navy.</p>
 </div>
-<h2 id="pixel-scrolling-by-default">Pixel scrolling by default</h2>
-<div class="alert alert-info"><p><strong>In a released version a <code>ListView</code> does not virtualise at all.</strong> 2.4.11 sets <code>ScrollViewer.CanContentScroll</code> to <strong><code>False</code></strong> on <code>MahApps.Styles.ListView</code>, where <a href="listbox">ListBox</a> sets it to <code>True</code>, so the list scrolls by pixel, which is smooth and right for rows of differing heights, and every row is realised up front. On <code>develop</code> that setter is <code>True</code> and a list view virtualises the way a list box does.</p>
-<p><code>MahApps.Styles.ListView.Virtualized</code> is worth having either way. In the released version it is what turns virtualisation on at all; on <code>develop</code> it is what makes the containers recycle, since <code>VirtualizationMode</code> stays at <code>Standard</code> until something sets it on the list itself:</p>
+<h2 id="virtualisation">Virtualisation</h2>
+<p><code>MahApps.Styles.ListView</code> sets <code>ScrollViewer.CanContentScroll</code> to <code>True</code>, so a list view virtualises the way a <a href="listbox">ListBox</a> does. <code>MahApps.Styles.ListView.Virtualized</code> is what makes the containers recycle, since <code>VirtualizationMode</code> stays at <code>Standard</code> until something sets it on the list itself:</p>
 <pre><code class="language-xml">&lt;ListView Style=&quot;{StaticResource MahApps.Styles.ListView.Virtualized}&quot; ItemsSource=&quot;{Binding ManyRows}&quot; /&gt;
 </code></pre>
+<div class="alert alert-warning"><p><strong>In 2.4.11 a <code>ListView</code> does not virtualise at all.</strong> That version sets <code>CanContentScroll</code> to <strong><code>False</code></strong>, so the list scrolls by pixel and every row is realised up front. There the <code>.Virtualized</code> style is what turns virtualisation on.</p>
 </div>
 <p>The rest of the list style is the same as the <code>ListBox</code> one: <code>BorderThickness</code> <code>0</code> with <code>BorderBrush</code> on <code>ThemeForeground</code>, <code>ControlsHelper.CornerRadius</code> on the border, both scrollbars <code>Auto</code>.</p>
 <p>A rounded corner is bitten out at the top for the same reason it is on a <a href="listbox">ListBox</a> — the template root is a plain <code>Border</code> and the opaque item background covers the arc. That page has the two workarounds.</p>
 <h2 id="rows-that-cannot-be-selected">Rows that cannot be selected</h2>
-<p><code>MahApps.Styles.ListViewItem.NonSelectable</code> is for a grid that only displays. It drops the selection triggers, sets <code>IsTabStop</code> to <code>False</code> and leaves one hover colour:</p>
+<p><code>MahApps.Styles.ListViewItem.NonSelectable</code> is for a grid that only displays. It is based on <code>MahApps.Styles.ListViewItem</code>, drops the selection triggers, sets <code>IsTabStop</code> to <code>False</code> and leaves one hover colour from the theme brushes:</p>
 <p><img src="images/listview-nonselectable.png" alt="The default rows and non-selectable ones" /></p>
 <pre><code class="language-xml">&lt;ListView ItemContainerStyle=&quot;{StaticResource MahApps.Styles.ListViewItem.NonSelectable}&quot; /&gt;
 </code></pre>
-<div class="alert alert-warning"><p>Two things about this style are worth knowing before you reach for it.</p>
-<p>Its hover colour is the literal <strong><code>#e0eff8</code></strong> — a pale blue written into the template rather than a theme brush. Under the dark base theme it stays pale blue.</p>
-<p>It also carries <code>AlternationIndex</code> triggers meant to shade every other row, and they point at <code>AlternateRow1BackgroundBrush</code> and <code>AlternateRow2BackgroundBrush</code> — <strong>resource keys that do not exist anywhere in MahApps.Metro v2</strong>. They are v1.x names that survived the rename. The <code>DynamicResource</code> finds nothing, so the rows are not striped.</p>
-</div>
-<div class="alert alert-info"><p>Both are already fixed in <code>develop</code> and will arrive with the next release: <code>MahApps.Styles.ListViewItem.NonSelectable</code> is now based on <code>MahApps.Styles.ListViewItem</code> and uses theme brushes throughout, which removes the hardcoded colour and the two dead keys along with the triggers that used them.</p>
+<div class="alert alert-warning"><p><strong>In 2.4.11 this style has two flaws.</strong> Its hover colour is the literal <strong><code>#e0eff8</code></strong>, which stays pale blue under the dark theme, and its <code>AlternationIndex</code> triggers point at <code>AlternateRow1BackgroundBrush</code> and <code>AlternateRow2BackgroundBrush</code>, v1.x keys that no longer exist, so the rows are not striped.</p>
 </div>
 <h2 id="striping-the-rows">Striping the rows</h2>
 <p><code>AlternationCount</code> is <code>2</code> on the list style, so the index is being counted for you — the ordinary row style simply has no trigger reading it. Two routes get you stripes:</p>
 <p><img src="images/listview-alternation.png" alt="Plain rows, an AlternationIndex trigger, and the missing keys supplied" /></p>
-<p>The middle panel adds a trigger of its own, which is the one to use — it works today and after the fix above:</p>
+<p>The middle panel adds a trigger of its own, which is the one to use:</p>
 <pre><code class="language-xml">&lt;ListView.ItemContainerStyle&gt;
     &lt;Style BasedOn=&quot;{StaticResource MahApps.Styles.ListViewItem}&quot; TargetType=&quot;{x:Type ListViewItem}&quot;&gt;
         &lt;Style.Triggers&gt;
@@ -354,13 +350,13 @@ ListView
     &lt;/Style&gt;
 &lt;/ListView.ItemContainerStyle&gt;
 </code></pre>
-<p>The right-hand panel is the non-selectable style with the two missing keys defined, which brings its own triggers to life and is what pins the diagnosis:</p>
+<p>The right-hand panel is the non-selectable style of 2.4.11 with the two missing keys defined, which brings its own triggers to life:</p>
 <pre><code class="language-xml">&lt;ListView.Resources&gt;
     &lt;SolidColorBrush x:Key=&quot;AlternateRow1BackgroundBrush&quot; Color=&quot;Transparent&quot; /&gt;
     &lt;SolidColorBrush x:Key=&quot;AlternateRow2BackgroundBrush&quot; Color=&quot;{StaticResource MahApps.Colors.Gray8}&quot; /&gt;
 &lt;/ListView.Resources&gt;
 </code></pre>
-<p>That second route stops working once the fix ships, since the triggers go with it. Prefer the first.</p>
+<p>That route works in 2.4.11 only, since 3.0 dropped those triggers.</p>
 <div class="alert alert-info"><p>Pick the grey with care. <code>MahApps.Brushes.Gray10</code> is the obvious-looking choice and it is <strong><code>#F7F7F7</code></strong> under the light theme — eight steps off white, which is invisible on most screens. <code>Gray8</code> is <code>#E0E0E0</code> and reads as a stripe, and it inverts sensibly in the dark theme, where it is <code>#454545</code>.</p>
 </div>
 <p>Note in the middle panel that the selected row keeps its selection colour: <code>Background</code> is what the trigger sets, and the selection brushes are applied on top of it by the template.</p>
@@ -378,7 +374,7 @@ ListView
                         <div class="sidebar-nav-children">
                                 <div class="sidebar-nav-item"><a href="#dragging-a-column-into-another-place">Dragging a column into another place</a></div>
                         </div>
-                    <div class="sidebar-nav-item"><a href="#pixel-scrolling-by-default">Pixel scrolling by default</a></div>
+                    <div class="sidebar-nav-item"><a href="#virtualisation">Virtualisation</a></div>
                     <div class="sidebar-nav-item"><a href="#rows-that-cannot-be-selected">Rows that cannot be selected</a></div>
                     <div class="sidebar-nav-item"><a href="#striping-the-rows">Striping the rows</a></div>
                     <div class="sidebar-nav-item"><a href="#related">Related</a></div>

@@ -504,7 +504,9 @@ SplitButton
 <p>The <a href="../styles/slider">Slider</a> style has the same shape and the same trap.</p>
 </div>
 <h2 id="the-drop-down-frame">The drop-down frame</h2>
-<p>The popup's <code>PopupBorder</code> takes its <code>BorderBrush</code> from the control, but its <code>Background</code> is a fixed <code>MahApps.Brushes.ThemeBackground</code>, its <code>BorderThickness</code> is a hardcoded <code>1</code>, and it has no <code>CornerRadius</code> at all. So <code>ControlsHelper.CornerRadius</code> rounds the button and leaves the list square. The same shape in the <a href="datetimepicker">DateTimePicker</a> template is tracked as <a href="https://github.com/MahApps/MahApps.Metro/issues/4582">#4582</a>.</p>
+<p>The popup's <code>PopupBorder</code> takes its background, border colour and corners from <a href="../helper/comboboxhelper">ComboBoxHelper</a>: <code>DropDownBackground</code> (<code>MahApps.Brushes.ThemeBackground</code> in the default style), <code>DropDownBorderBrush</code> (the control's <code>BorderBrush</code>) and <code>DropDownCornerRadius</code>. Its <code>BorderThickness</code> is a hardcoded <code>1</code>. <code>ControlsHelper.CornerRadius</code> rounds the button only, so a rounded list needs <code>DropDownCornerRadius</code> as well; the WinUI style sets it.</p>
+<div class="alert alert-info"><p><strong>The three helper properties are new on this template in 3.0.</strong> In 2.4.11 the background is a fixed <code>MahApps.Brushes.ThemeBackground</code> and the list has no <code>CornerRadius</code> at all.</p>
+</div>
 <h2 id="related">Related</h2>
 <p><a href="dropdownbutton">DropDownButton</a> — no selection, a static label, and a <code>ContextMenu</code> instead of a popup list. <a href="contentcontrolex">ContentControlEx</a> presents the label, so <code>ControlsHelper.ContentCharacterCasing</code> and <code>ControlsHelper.RecognizesAccessKey</code> apply here too.</p>
 

@@ -293,15 +293,15 @@ TabControl
 </tr>
 <tr>
 <td><code>MahApps.Styles.TabControl.Win10</code>, <code>MahApps.Styles.TabItem.Win10</code></td>
-<td>the Pivot of UWP (on <code>develop</code>)</td>
+<td>the Pivot of UWP (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>MahApps.Styles.TabControl.WinUI</code>, <code>MahApps.Styles.TabItem.WinUI</code></td>
-<td>the TabView of Windows 11 (on <code>develop</code>)</td>
+<td>the TabView of Windows 11 (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>MahApps.Styles.TabControl.WinUI.SelectorBar</code> and its item</td>
-<td>the other WinUI reading of a strip (on <code>develop</code>)</td>
+<td>the other WinUI reading of a strip (new in 3.0)</td>
 </tr>
 </tbody>
 </table>
@@ -319,7 +319,7 @@ TabControl
 </code></pre>
 <p>Both are keyed, so they have to be asked for. They are ordinary <code>TabControl</code> styles — for the MahApps controls that do the same thing, see <a href="../controls/metrotabcontrol">MetroTabControl</a>.</p>
 <h2 id="the-windows-10-look">The Windows 10 look</h2>
-<div class="alert alert-info"><p><strong>It is on <code>develop</code> and ships with the next release.</strong></p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> It is not in 2.4.11.</p>
 </div>
 <p>UWP drew a row of tabs with the Pivot, so that is what <code>MahApps.Styles.TabControl.Win10</code> reads: the headers as large text in SemiLight, 24 by default, with no frame and no fill. The tab showing is in the full text colour with a bar of two units of the accent under it, the others are dimmed and come up a step under the pointer, and a row is at least 48 high.</p>
 <pre><code class="language-xml">&lt;TabControl Style=&quot;{StaticResource MahApps.Styles.TabControl.Win10}&quot; /&gt;
@@ -327,7 +327,7 @@ TabControl
 <p>The bar is the underline of this library, set to <code>SelectedTabItem</code>, so the brushes of <a href="../helper/tabcontrolhelper">TabControlHelper</a> recolour it; the Pivot draws nothing under a header the pointer is only over, and neither does this. The size of the headers is the resource <code>MahApps.Font.Size.TabItem.Win10</code>, which a dictionary of your own can answer smaller, and <code>HeaderedControlHelper.HeaderFontSize</code> still beats it on a single control.</p>
 <p>It comes in the animated and the single row variant as well, as <code>MahApps.Styles.TabControl.Animated.Win10</code> and <code>MahApps.Styles.TabControl.AnimatedSingleRow.Win10</code>. The three MahApps tab controls are the exception: their Win10 styles keep the strip of this page and take only the font of the set, so a <a href="../controls/metrotabcontrol">MetroTabControl</a> in the set is not a Pivot.</p>
 <h2 id="the-two-winui-looks">The two WinUI looks</h2>
-<div class="alert alert-info"><p><strong>Both are on <code>develop</code> and ship with the next release.</strong></p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> Neither is in 2.4.11.</p>
 </div>
 <p>Windows 11 draws a row of tabs with the TabView, so that is what <code>MahApps.Styles.TabControl.WinUI</code> reads. The tab that is showing is a card with its upper corners rounded, filled with the same colour as the page under it, and the line along the strip is the edge of that page, which the card reaches a unit over so that the line stops where it begins. The others carry no fill until the pointer reaches them, with a hairline between two of them, and every tab is at least as wide as the TabView makes one.</p>
 <pre><code class="language-xml">&lt;TabControl Style=&quot;{StaticResource MahApps.Styles.TabControl.WinUI}&quot; /&gt;

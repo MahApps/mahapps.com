@@ -441,10 +441,8 @@ MetroHeader
 </code></pre>
 <p>Note the two defaults that bind back to the control: <code>HeaderBackground</code> follows <code>Background</code> and <code>HeaderForeground</code> follows <code>Foreground</code>. So setting <code>Foreground</code> on the <code>MetroHeader</code> recolours the header and not the content, which is the opposite of what you might expect — set the header property directly when you mean only the header.</p>
 <p>The header is presented by a <a href="contentcontrolex">ContentControlEx</a>, so <code>ControlsHelper.ContentCharacterCasing</code> and <code>ControlsHelper.RecognizesAccessKey</code> work on it too.</p>
-<h2 id="the-layout-is-fixed-for-now">The layout is fixed — for now</h2>
-<p>In a released version the template is a two-row <code>Grid</code>: header on top, content below, always. There is no way to put the header beside the content.</p>
-<div class="alert alert-info"><p><strong>Two additions are on <code>develop</code> and ship with the next release.</strong> They are not in 2.4.11, and older documentation listed the first of them as though it already existed.</p>
-<p><strong><code>Orientation</code></strong> — an <code>Orientation</code> property defaulting to <code>Vertical</code>, where <code>Vertical</code> keeps the header above the content and <code>Horizontal</code> puts it beside:</p>
+<h2 id="layout">Layout</h2>
+<p><code>Orientation</code> decides where the header goes. It defaults to <code>Vertical</code>, which keeps the header above the content, and <code>Horizontal</code> puts it beside:</p>
 <pre><code class="language-xml">&lt;mah:MetroHeader Header=&quot;Display name&quot; Orientation=&quot;Horizontal&quot;&gt;
     &lt;TextBox Text=&quot;{Binding DisplayName}&quot; /&gt;
 &lt;/mah:MetroHeader&gt;
@@ -454,7 +452,7 @@ MetroHeader
     ? Visibility.Collapsed
     : Visibility.Visible;
 </code></pre>
-<p>Until then, an empty header still occupies its row plus the 2px <code>HeaderMargin</code>.</p>
+<div class="alert alert-info"><p><strong>Both are new in 3.0.</strong> In 2.4.11 the template is a two-row <code>Grid</code> with the header always on top, and an empty header still occupies its row plus the 2px <code>HeaderMargin</code>.</p>
 </div>
 <h2 id="accessibility">Accessibility</h2>
 <p><code>MetroHeader</code> supplies a <code>MetroHeaderAutomationPeer</code>, so screen readers announce the header as the labelled name of the content rather than as a separate element.</p>
@@ -469,7 +467,7 @@ MetroHeader
             <div class="sidebar-nav-item sidebar-header">On This Page</div>
             <div class="sidebar-nav-children">
                     <div class="sidebar-nav-item"><a href="#styling-the-header">Styling the header</a></div>
-                    <div class="sidebar-nav-item"><a href="#the-layout-is-fixed-for-now">The layout is fixed &#x2014; for now</a></div>
+                    <div class="sidebar-nav-item"><a href="#layout">Layout</a></div>
                     <div class="sidebar-nav-item"><a href="#accessibility">Accessibility</a></div>
                     <div class="sidebar-nav-item"><a href="#related">Related</a></div>
             </div>

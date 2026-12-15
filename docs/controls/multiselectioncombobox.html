@@ -368,7 +368,7 @@ MultiSelectionComboBox
                                         </div>
                                         <div id="content" class="col-md-9 col-lg-8 p-4 pt-md-0 bg-white">
 <p><code>MultiSelectionComboBox</code> is a <code>ComboBox</code> that holds more than one pick. Everything a <code>ComboBox</code> can do it can do, and the properties below come on top.</p>
-<div class="alert alert-info"><p>This control is not in 2.4.11. It arrives with the next release and is in the 3.0.0 prereleases.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> It is not in 2.4.11.</p>
 </div>
 <p><img src="images/MultiSelectionComboBox_Numbered.png" alt="The field, the chevron and the list that comes down" /></p>
 <table>
@@ -564,8 +564,6 @@ MultiSelectionComboBox
 <p><img src="images/MultiSelectionComboBox_SelectedItemContainerStyle_Removeable.png" alt="A nugget per pick, each with a delete button" /></p>
 <p>The two Windows sets bring their own nuggets along, <code>MahApps.Styles.MultiSelectionComboBoxSelectedItem.Win10</code> and <code>…WinUI</code> with <code>…Removable.Win10</code> and <code>…Removable.WinUI</code> beside them, and the set picks the plain one for you. A nugget of those two is a layer over the box rather than a colour of its own, because the box of either set changes its fill under the pointer and again while the list is down, and a nugget in a fixed grey would land on one of those colours.</p>
 <h3 id="the-windows-looks">The Windows looks</h3>
-<div class="alert alert-info"><p>New on <code>develop</code>.</p>
-</div>
 <p><code>MahApps.Styles.MultiSelectionComboBox.Win10</code> and <code>MahApps.Styles.MultiSelectionComboBox.WinUI</code> put the control in the look of the <a href="../stylevariants/win10">Windows 10</a> and the <a href="../stylevariants/winui">WinUI</a> set. Either one is the combo box of that set holding more than one answer: the same fill, the same frame, the same padding, the same chevron and the same rows in the list that comes down, so the two standing next to each other in a form are the same height and the same colour. The WinUI one rounds its corners and says the focus with the stronger line along its bottom edge.</p>
 <pre><code class="language-xml">&lt;mah:MultiSelectionComboBox Width=&quot;320&quot;
                             ItemsSource=&quot;{Binding Names}&quot;

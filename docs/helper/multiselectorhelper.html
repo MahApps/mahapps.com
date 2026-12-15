@@ -402,15 +402,15 @@ MultiSelectorHelper
     // this.SelectedPeople already holds what was just picked
 }
 </code></pre>
-<div class="alert alert-warning"><p><strong>In a released version it is the other way round whenever your handler was hooked up first</strong>, which is what writing <code>SelectionChanged=&quot;...&quot;</code> in XAML does: your handler runs before the helper, and the collection it reads is the one from before the click, one step behind. Fixed on <code>develop</code> by <a href="https://github.com/MahApps/MahApps.Metro/issues/4458">#4458</a>, where the helper listens on the class rather than on the list, which puts it ahead of anything an application hooks up.</p>
+<div class="alert alert-warning"><p><strong>In 2.4.11 it is the other way round whenever your handler was hooked up first</strong>, which is what writing <code>SelectionChanged=&quot;...&quot;</code> in XAML does: your handler runs before the helper and reads the collection from before the click. 3.0 listens on the class, which puts the helper ahead of anything an application hooks up, <a href="https://github.com/MahApps/MahApps.Metro/issues/4458">#4458</a>.</p>
 </div>
 <h2 id="a-list-inside-a-list">A list inside a list</h2>
-<p><code>SelectionChanged</code> is a routed event, so a list sitting in the item template of another one sends its selection up to the outer list as well.</p>
-<div class="alert alert-warning"><p><strong>In a released version the outer helper takes that for its own</strong>, and puts whatever the inner list holds into your collection. Where the two hold different things, that throws:</p>
+<p><code>SelectionChanged</code> is a routed event, so a list sitting in the item template of another one sends its selection up to the outer list as well. The helper only takes up a change from the list it is attached to, so the outer collection stays as it is, <a href="https://github.com/MahApps/MahApps.Metro/issues/4461">#4461</a>.</p>
+<div class="alert alert-warning"><p><strong>In 2.4.11 the outer helper takes that for its own</strong>, and puts whatever the inner list holds into your collection. Where the two hold different things, that throws:</p>
 <pre><code>System.ArgumentException: The value &quot;Dog&quot; is not of type &quot;Person&quot;
 and cannot be used in this generic collection.
 </code></pre>
-<p>Fixed on <code>develop</code> by <a href="https://github.com/MahApps/MahApps.Metro/issues/4461">#4461</a>: a change is only taken up by the list it came from. Until that ships, mark the event as handled in the inner list so it does not travel:</p>
+<p>On 2.4.11, mark the event as handled in the inner list so it does not travel:</p>
 <pre><code class="language-csharp">private void OnInnerSelectionChanged(object sender, SelectionChangedEventArgs e)
 {
     e.Handled = true;

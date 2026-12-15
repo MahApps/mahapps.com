@@ -259,7 +259,7 @@ GroupBox
                                             </div>
                                         </div>
                                         <div id="content" class="col-md-9 col-lg-8 p-4 pt-md-0 bg-white">
-<p>A <code>GroupBox</code> gets an accent-filled header band and a bordered body. There are two alternative styles, a Windows 10 and a WinUI one on <code>develop</code>, and the header is reachable through attached properties rather than a template.</p>
+<p>A <code>GroupBox</code> gets an accent-filled header band and a bordered body. There are two alternative styles, a Windows 10 and a WinUI one, and the header is reachable through attached properties rather than a template.</p>
 <p><img src="images/groupbox-styles.png" alt="The three GroupBox styles" /></p>
 <h2 id="the-implicit-style">The implicit style</h2>
 <p><code>Styles/Controls.xaml</code> applies <code>MahApps.Styles.GroupBox</code> to every <code>GroupBox</code>. Merging that dictionary — which the <a href="../guides/quick-start">quick start</a> does — is all it takes:</p>
@@ -293,12 +293,12 @@ GroupBox
 <tr>
 <td><code>MahApps.Styles.GroupBox.Win10</code></td>
 <td><code>Controls.xaml</code></td>
-<td>the header as plain text above a frame of one unit (on <code>develop</code>)</td>
+<td>the header as plain text above a frame of one unit (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>MahApps.Styles.GroupBox.WinUI</code></td>
 <td><code>Controls.xaml</code></td>
-<td>the header above a card (on <code>develop</code>)</td>
+<td>the header above a card (new in 3.0)</td>
 </tr>
 </tbody>
 </table>
@@ -325,7 +325,7 @@ GroupBox
 </code></pre>
 <p>Merging the dictionary once in <code>App.xaml</code> is tidier than per control; it is shown here on the control only to keep the sample self-contained.</p>
 <h2 id="the-windows-10-and-the-winui-look">The Windows 10 and the WinUI look</h2>
-<div class="alert alert-info"><p><strong>Both are on <code>develop</code>.</strong> They are not in 2.4.11.</p>
+<div class="alert alert-info"><p><strong>New in 3.0.</strong> Neither is in 2.4.11.</p>
 </div>
 <p>Neither UWP nor WinUI has a group box, so the two are drawn after a section of the Windows settings: the header as text above, with no band behind it, and what belongs to it in a frame of its own below. The <a href="../stylevariants/win10">Win10</a> and the <a href="../stylevariants/winui">WinUI</a> set apply them by type, and both live in <code>Controls.xaml</code>, so they can be named on a single group box without merging anything:</p>
 <pre><code class="language-xml">&lt;GroupBox Header=&quot;Notifications&quot; Style=&quot;{StaticResource MahApps.Styles.GroupBox.WinUI}&quot;&gt;

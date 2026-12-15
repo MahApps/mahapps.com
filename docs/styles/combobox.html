@@ -293,12 +293,12 @@ ComboBox
 <tr>
 <td><code>MahApps.Styles.ComboBox.Win10</code></td>
 <td><code>ComboBox</code></td>
-<td>the Windows 10 look (on <code>develop</code>)</td>
+<td>the Windows 10 look (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>MahApps.Styles.ComboBox.WinUI</code></td>
 <td><code>ComboBox</code></td>
-<td>the WinUI look (on <code>develop</code>)</td>
+<td>the WinUI look (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>MahApps.Styles.ComboBoxItem</code></td>
@@ -308,12 +308,12 @@ ComboBox
 <tr>
 <td><code>MahApps.Styles.ComboBoxItem.Win10</code></td>
 <td><code>ComboBoxItem</code></td>
-<td>one row in the Windows 10 list (on <code>develop</code>)</td>
+<td>one row in the Windows 10 list (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>MahApps.Styles.ComboBoxItem.WinUI</code></td>
 <td><code>ComboBoxItem</code></td>
-<td>one row in the WinUI list (on <code>develop</code>)</td>
+<td>one row in the WinUI list (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>MahApps.Styles.TextBox.ComboBox.Editable</code></td>
@@ -323,7 +323,7 @@ ComboBox
 <tr>
 <td><code>MahApps.Styles.TextBox.ComboBox.Editable.Win10</code>, <code>…WinUI</code></td>
 <td><code>TextBox</code></td>
-<td>the same with the caret and the selection of that set (on <code>develop</code>)</td>
+<td>the same with the caret and the selection of that set (new in 3.0)</td>
 </tr>
 <tr>
 <td><code>MahApps.Styles.ToggleButton.ComboBoxDropDown</code></td>
@@ -333,13 +333,13 @@ ComboBox
 <tr>
 <td><code>MahApps.Styles.ToggleButton.ComboBoxDropDown.Win10</code></td>
 <td><code>ToggleButton</code></td>
-<td>the same with the chevron both Windows sets draw (on <code>develop</code>)</td>
+<td>the same with the chevron both Windows sets draw (new in 3.0)</td>
 </tr>
 </tbody>
 </table>
 <p>The last four are building blocks of the template rather than something to set yourself.</p>
 <h2 id="the-two-windows-looks">The two Windows looks</h2>
-<p>On <code>develop</code> the box has a style in each of the two Windows sets, and either one is the text box of that set with a list behind a chevron instead of the filled triangle the Metro box draws.</p>
+<p>The box has a style in each of the two Windows sets, and either one is the text box of that set with a list behind a chevron instead of the filled triangle the Metro box draws.</p>
 <p><code>MahApps.Styles.ComboBox.Win10</code> is <code>MahApps.Styles.TextBox.Win10</code> with a list behind the chevron, and it is that box down to the detail: the same fill, the same two units of frame, the same padding, the same delete button and the same watermark standing against the text rather than four units off it. The accent runs round the frame while the caret is in it, and an editable one types into the text box of that set through <code>MahApps.Styles.TextBox.ComboBox.Editable.Win10</code>. Its rows are <code>MahApps.Styles.ComboBoxItem.Win10</code>: the full width of the list, square, and the one that is picked carries the accent turned right down behind it rather than the accent itself, which is what keeps the text on it readable without a colour of its own.</p>
 <p><code>MahApps.Styles.ComboBox.WinUI</code> stands on that one and does the same with <code>MahApps.Styles.TextBox.WinUI</code>: rounded corners, and a border that is a touch stronger along its bottom edge and turns into the accent there once the caret is in. That edge is a border of its own in the template and two units thick either way, so the box stays as tall as it was and nothing under it moves. Its rows are <code>MahApps.Styles.ComboBoxItem.WinUI</code>, rounded tiles with air around them, and the row that is picked carries the accent as a short bar along its left edge. The list itself is rounded a little more than the box, the way a Fluent flyout is.</p>
 <p>Both sets set their own <code>ItemContainerStyle</code>, so a single box in the Windows look brings its rows with it and nothing else has to be merged. The <a href="../stylevariants/win10">Win10</a> and <a href="../stylevariants/winui">WinUI</a> sets apply both styles to every <code>ComboBox</code> in the tree they are merged into. One box at a time:</p>

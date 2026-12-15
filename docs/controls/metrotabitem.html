@@ -430,7 +430,7 @@ MetroTabItem
 <li>Then the control's <code>CloseThisTabItem</code> runs, which raises the closing event and, unless a handler says no, either executes the <strong>control's</strong> <code>CloseTabCommand</code> or removes the tab.</li>
 </ol>
 <p>So there are three ways to keep a tab: a <code>CanExecute</code> of <code>false</code> on the item's command, a cancelled closing event on the <a href="metrotabcontrol">MetroTabControl</a>, or a <code>CloseTabCommand</code> on the control, which takes the removal over entirely.</p>
-<div class="alert alert-info"><p><strong>The first of those three is new on <code>develop</code>.</strong> In 2.4.11 the item's command could not stop anything: a <code>CanExecute</code> of <code>false</code> only meant the command did not run, and the tab went anyway.</p>
+<div class="alert alert-info"><p><strong>The first of those three is new in 3.0.</strong> In 2.4.11 the item's command could not stop anything: a <code>CanExecute</code> of <code>false</code> only meant the command did not run, and the tab went anyway.</p>
 <p>The button itself is disabled while the answer is <code>false</code>, so the case only shows when the answer turns without the command saying that it has.</p>
 </div>
 <pre><code class="language-xml">&lt;mah:MetroTabItem Header=&quot;Report&quot;
