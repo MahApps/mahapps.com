@@ -40,7 +40,7 @@ As with the other helpers, the defaults in the table are the helper's own; a sty
 
 ## While the header is touched
 
-**The last five are on `develop` and ship with the next release.** A released version has one background and one foreground, and a header looks the same whether somebody is on it or not.
+**The last five are new in 3.0.** 2.4.11 has one background and one foreground, and a header looks the same whether somebody is on it or not.
 
 Left unset, they hand nothing over and the header keeps the colours it has at rest, so adding them changes nothing until you fill one in. They also only reach as far as the control has a state to show:
 
@@ -94,4 +94,4 @@ Set on the control it reaches every tab, and a brush on one tab beats it. The or
 ```
 :::
 
-`MetroTabItem` carries the same set of brushes as the plain `TabItem` on `develop`. In a released version it reads `HeaderForeground` and nothing else, so a closable tab answers the mouse with a fixed grey however the rest of the strip is painted.
+`MetroTabItem` carries the same set of brushes as the plain `TabItem`. In 2.4.11 it reads `HeaderForeground` and nothing else, so a closable tab answers the mouse with a fixed grey however the rest of the strip is painted.

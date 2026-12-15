@@ -3,7 +3,11 @@ Title: ToolTipHelper
 Description: Puts a tool tip where Windows puts it and closes it when the page scrolls
 ---
 
-Applies to `ToolTip`. On `develop` only; it ships with the next release.
+Applies to `ToolTip`.
+
+:::{.alert .alert-info}
+**New in 3.0.** `ToolTipHelper` is not in 2.4.11.
+:::
 
 WPF puts a tool tip below and to the right of the pointer. Windows puts it above: `ToolTip_Partial.cpp` of WinUI has `PlacementMode_Top` as its default, centres the tip on the pointer with 20 between the two, and centres it on the control with 12 between them when the keyboard opened it. Where there is no room above, the tip goes below.
 

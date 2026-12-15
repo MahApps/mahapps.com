@@ -50,8 +50,10 @@ var name = await this.ShowInputAsync("What is your name?", "This will appear on 
 
 ## Checking what was typed
 
-**`InputDialogSettings` is on `develop` and ships with the next release.** It is not in 2.4.11, where
-the only way to turn an answer down is to take it, look at it and ask again.
+:::{.alert .alert-info}
+**New in 3.0.** `InputDialogSettings` is not in 2.4.11, where the only way to turn an answer down is
+to take it, look at it and ask again.
+:::
 
 Left to itself the dialog hands back whatever is in the box. `InputDialogSettings` adds a check that
 decides whether it may be left at all:
@@ -89,7 +91,7 @@ and a call that passes plain settings keeps behaving as it always has.
 | Setting | Effect on an input dialog |
 | --- | --- |
 | `DefaultText` | prefills the box |
-| `ValidateInput` | on `InputDialogSettings`, `develop` only: decides whether the dialog may be left, see above |
+| `ValidateInput` | on `InputDialogSettings` (new in 3.0): decides whether the dialog may be left, see above |
 | `AffirmativeButtonText` | label of the confirm button, `OK` by default |
 | `NegativeButtonText` | label of the cancel button, `Cancel` by default |
 | `ColorScheme` | as above |
@@ -99,7 +101,7 @@ and a call that passes plain settings keeps behaving as it always has.
 | `CancellationToken` | closes the dialog; the call returns `null` |
 | `CustomResourceDictionary` | resources for the dialog |
 | `FirstAuxiliaryButtonText`, `SecondAuxiliaryButtonText` | **ignored** — an input dialog has exactly two buttons |
-| `DefaultButtonFocus` | on `develop`: marks the button it names, **ignored** in 2.4.11. The caret starts in the text box either way |
+| `DefaultButtonFocus` | marks the button it names (**ignored** in 2.4.11). The caret starts in the text box either way |
 | `DialogResultOnCancel` | **ignored** — cancelling always gives `null` |
 | `MaximumBodyHeight` | **ignored** — only the message dialog uses it |
 

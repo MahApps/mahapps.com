@@ -17,7 +17,7 @@ Applies to `TabControl` and `TabItem`. Four groups: the underline that marks the
 | `UnderlineSelectedBrush` | `Brush` | `null` | under the selected tab |
 | `UnderlineMouseOverBrush` | `Brush` | `null` | under a tab the pointer is over |
 | `UnderlineMouseOverSelectedBrush` | `Brush` | `null` | under the selected tab, pointer over it |
-| `UnderlineMargin` | `Thickness` | `0` | room around the line, so it need not run the whole width of the tab (on `develop`) |
+| `UnderlineMargin` | `Thickness` | `0` | room around the line, so it need not run the whole width of the tab (new in 3.0) |
 
 `UnderlinedType` has four values. `None` is the default and draws nothing; `TabItems` underlines every tab; `SelectedTabItem` underlines only the selected one; `TabPanel` draws a line under the whole strip and a coloured one under the selected tab.
 
@@ -35,7 +35,7 @@ Set `Underlined` on the `TabControl` and it reaches the items; setting it on a s
 The underline and the caption are painted separately, so a strip that answers the mouse in one colour wants the matching brush from [HeaderedControlHelper](headeredcontrolhelper) as well.
 
 :::{.alert .alert-info}
-**A brush cleared to `null` takes the line away in a released version.** Each state is painted from its own brush and nothing stood in for one that was empty, so binding `UnderlineSelectedBrush` to something that can be cleared left the selected tab with no line at all. On `develop` a state nobody handed a brush to falls back to the nearest one that was: the selected tab and a tab under the mouse to `UnderlineBrush`, the selected tab under the mouse to `UnderlineSelectedBrush`. The styles set all four, so a strip nobody says anything to looks the way it always did.
+**A state nobody handed a brush to falls back to the nearest one that was:** the selected tab and a tab under the mouse to `UnderlineBrush`, the selected tab under the mouse to `UnderlineSelectedBrush`. The styles set all four, so a strip nobody says anything to looks the way it always did. In 2.4.11 nothing stands in for an empty brush, so a brush cleared to `null` takes the line away, see the [migration guide](../guides/migration-to-v3.0#what-changed-without-telling-you).
 
 `MetroTabItem` had a second helping of this. The trigger painting the line of the selected tab watched the header rather than the tab, so running the pointer onto the line itself left that state and the line went out from under it. Both templates watch the tab now.
 :::
@@ -56,7 +56,7 @@ The underline and the caption are painted separately, so a strip that answers th
 
 | Property | Type | Default | |
 | --- | --- | --- | --- |
-| `TabWidthMode` | `TabWidthMode` | `SizeToContent` | whether the room is shared out between the tabs (on `develop`) |
+| `TabWidthMode` | `TabWidthMode` | `SizeToContent` | whether the room is shared out between the tabs (new in 3.0) |
 
 `SizeToContent` is what a tab control has always done: every tab is as wide as what is written on it. `Equal` shares the room out instead, so each tab gets the width divided by the number of them, held between its own `MinWidth` and `MaxWidth`. Where that no longer fits, the strip runs past the edge of the control, which is where `MahApps.Styles.TabControl.AnimatedSingleRow` starts scrolling.
 
@@ -76,10 +76,10 @@ A strip down either side and a strip that wraps onto a second row are laid out t
 | `CloseTabCommand` | `ICommand` | `null` | invoked when it is clicked |
 | `CloseTabCommandParameter` | `object` | `null` | passed to that command |
 
-:::{.alert .alert-warning}
-**In a released version these three are only read by the Visual Studio tab styles** — `MahApps.Styles.TabControl.VisualStudio` and `MahApps.Styles.TabItem.VisualStudio` in `Styles/VS/TabControl.xaml`, which `Controls.xaml` does **not** merge. On a tab control with the ordinary styles they have no effect at all.
+Every tab style reads them, the one a control wears with nothing merged included. The button is the one `MetroTabItem` draws and it follows the same rules: out of the way until it is asked for, then showing itself on the tab that is showing and on the one under the pointer. The two WinUI styles put it on every tab instead, which is what the TabView does.
 
-On `develop` every tab style reads them, the one a control wears with nothing merged included. The button is the one `MetroTabItem` draws and it follows the same rules: out of the way until it is asked for, then showing itself on the tab that is showing and on the one under the pointer. The two WinUI styles put it on every tab instead, which is what the TabView does.
+:::{.alert .alert-warning}
+**In 2.4.11 these three are only read by the Visual Studio tab styles** in `Styles/VS/TabControl.xaml`, which `Controls.xaml` does not merge. One of them left on a plain `TabControl` from an earlier attempt shows a close button in 3.0, see the [migration guide](../guides/migration-to-v3.0#what-changed-without-telling-you).
 :::
 
 `CloseButtonEnabled` is inherited, so one answer on the `TabControl` reaches every tab under it. A tab with something of its own to say beats it: `MetroTabItem` carries the answer on itself, and the Visual Studio item style sets it.
@@ -98,7 +98,7 @@ Merge the dictionary and apply the styles to use them:
 
 The VS tab item style sets `CloseButtonEnabled` to `True` itself, so the button is there as soon as the style is.
 
-For a closable tab without the Visual Studio look, use `MetroTabItem`, which has its own `CloseButtonEnabled`. On `develop` it hands that answer and the two about the command to the matching properties here, so a style written for a plain tab draws its button too.
+For a closable tab without the Visual Studio look, use `MetroTabItem`, which has its own `CloseButtonEnabled`. It hands that answer and the two about the command to the matching properties here, so a style written for a plain tab draws its button too.
 
 ## Related
 

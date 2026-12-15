@@ -6,7 +6,7 @@ Description: Items named the way WPF names its own text box menu
 Applies to `ContextMenu`.
 
 :::{.alert .alert-info}
-`UseSystemCommandText` is new in `develop` and is not in 2.4.11.
+**New in 3.0.** `UseSystemCommandText` is not in 2.4.11.
 :::
 
 | Property | Type | Default | |

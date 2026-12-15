@@ -43,7 +43,7 @@ if (result == MessageDialogResult.Affirmative)
 }
 ```
 
-`MessageDialogResult` also has a `Canceled` member. In 2.4.11 a message dialog does not produce it. From 3.0 on it is what a cancel returns when `DialogResultOnCancel` is not set, see [Keyboard](#keyboard).
+`MessageDialogResult` also has a `Canceled` member. It is what a cancel returns when `DialogResultOnCancel` is not set, see [Keyboard](#keyboard). In 2.4.11 a message dialog does not produce it.
 
 ## Button labels and appearance
 
@@ -73,15 +73,15 @@ var result = await this.ShowMessageAsync(
 
 ## Keyboard
 
-<kbd>Enter</kbd> activates the focused button. `DefaultButtonFocus` decides which one that is at the start — it defaults to `Negative`, so the safe choice is preselected on a two-button dialog.
+<kbd>Enter</kbd> activates the focused button. `DefaultButtonFocus` decides which one that is at the start — left unset it is `Negative`, so the safe choice is preselected on a two-button dialog.
 
-<kbd>Esc</kbd> and <kbd>Alt</kbd>+<kbd>F4</kbd> close the dialog. What that returns depends on `DialogResultOnCancel`: set it and you get that value, leave it unset and you get `Affirmative` for a one-button dialog and `Negative` for every other style.
+<kbd>Esc</kbd> and <kbd>Alt</kbd>+<kbd>F4</kbd> close the dialog. What that returns depends on `DialogResultOnCancel`: set it and you get that value, leave it unset and you get `Canceled`. Cancelling the `CancellationToken` returns the same.
 
-:::{.alert .alert-info}
-**The 3.0 release candidate and `develop` return `Canceled` when `DialogResultOnCancel` is not set**, and cancelling the `CancellationToken` returns the same as <kbd>Esc</kbd>. The fallback to `Affirmative` or `Negative` is 2.4.11 behaviour. See [#4574](https://github.com/MahApps/MahApps.Metro/issues/4574).
+:::{.alert .alert-warning}
+**2.4.11 returns `Affirmative` for a one-button dialog and `Negative` for every other style** when `DialogResultOnCancel` is not set, so code that checks for `Negative` misses the cancel in 3.0. See the [migration guide](../guides/migration-to-v3.0#what-changed-without-telling-you) and [#4574](https://github.com/MahApps/MahApps.Metro/issues/4574). On 2.4.11, a cancel that has to be told apart from the negative button needs `DialogResultOnCancel` set to one of the auxiliary values.
 :::
 
-In 2.4.11 Escape always returns *something*, since a message dialog there has no "no answer" result. If cancelling has to be distinguishable from choosing the negative button, set `DialogResultOnCancel` to one of the auxiliary values and check for it.
+Pointing `DialogResultOnCancel` at an auxiliary button gives the cancel a button of its own:
 
 ```csharp
 var settings = new MetroDialogSettings
@@ -104,7 +104,7 @@ var settings = new MetroDialogSettings
 | `SecondAuxiliaryButtonText` | `string` | `null` |
 | `ColorScheme` | `MetroDialogColorScheme` | `Theme` |
 | `MessageForeground` | `Brush` | `null` — goes with the dialog |
-| `DefaultButtonFocus` | `MessageDialogResult` | `Negative` |
+| `DefaultButtonFocus` | `MessageDialogResult?` | `null` — the negative button |
 | `DialogResultOnCancel` | `MessageDialogResult?` | `null` |
 | `DialogTitleFontSize` | `double` | `NaN` — theme decides |
 | `DialogMessageFontSize` | `double` | `NaN` — theme decides |
@@ -115,7 +115,7 @@ var settings = new MetroDialogSettings
 | `CancellationToken` | `CancellationToken` | `None` |
 | `CustomResourceDictionary` | `ResourceDictionary` | `null` |
 
-`MessageForeground` writes the message in a colour of its own. The title and the buttons keep theirs, which `ColorScheme` and the dialog's `Foreground` do not allow: those colour the whole dialog at once. It is on `develop` and ships with the next release.
+`MessageForeground` writes the message in a colour of its own. The title and the buttons keep theirs, which `ColorScheme` and the dialog's `Foreground` do not allow: those colour the whole dialog at once. It is new in 3.0.
 
 ```csharp
 await this.ShowMessageAsync("Careful", "This cannot be undone.",
@@ -125,7 +125,7 @@ await this.ShowMessageAsync("Careful", "This cannot be undone.",
 
 `MaximumBodyHeight` gives the message area a fixed height and lets it scroll, which keeps a long message from pushing the dialog past the window. Left at `NaN` the area sizes itself to the text.
 
-`CancellationToken` closes the dialog from your own code — cancel the token and the awaited call returns. In 2.4.11 it returns `Affirmative` for a one-button dialog and `Negative` for the others, and does **not** honour `DialogResultOnCancel`, unlike pressing <kbd>Esc</kbd>; to tell a programmatic cancel apart from a button press there, track that yourself. From 3.0 on it returns what <kbd>Esc</kbd> returns.
+`CancellationToken` closes the dialog from your own code — cancel the token and the awaited call returns what <kbd>Esc</kbd> returns. In 2.4.11 it ignores `DialogResultOnCancel` and returns `Affirmative` or `Negative`, so a programmatic cancel there has to be tracked by your own code.
 
 `OwnerCanCloseWithDialog` allows the window itself to be closed while the dialog is up. By default it cannot be, and the window's close button is disabled for as long as the dialog is showing.
 

@@ -11,7 +11,7 @@ Applies to `PasswordBox`. Five properties, covering the two things MahApps adds 
 | `CapsLockWarningToolTip` | `object` | `Caps lock is on` | its tooltip |
 | `RevealButtonContent` | `object` | an eye icon | content of the reveal button |
 | `RevealButtonContentTemplate` | `DataTemplate` | `null` | template for that content |
-| `ShowRevealButton` | `bool` | `true` | whether a box that carries the reveal button shows it, `develop` only |
+| `ShowRevealButton` | `bool` | `true` | whether a box that carries the reveal button shows it (new in 3.0) |
 
 Both content properties are typed `object`, so they take a string, a `Path`, or a whole `Grid`.
 
@@ -30,15 +30,15 @@ The library shows the indicator by looking the template part up and setting its 
 
 ## The reveal button
 
-The reveal button is not part of the base style. It comes with `MahApps.Styles.PasswordBox.Button.Revealed` (called `MahApps.Styles.PasswordBox.Revealed` on `develop`) or `MahApps.Styles.PasswordBox.Win8`, and shows the password only while it is held down:
+The reveal button is not part of the base style. It comes with `MahApps.Styles.PasswordBox.Revealed` (`MahApps.Styles.PasswordBox.Button.Revealed` in 2.4.11, see the [migration guide](../guides/migration-to-v3.0#style-keys-that-are-gone)) or `MahApps.Styles.PasswordBox.Win8`, and shows the password only while it is held down:
 
 ```xml
-<PasswordBox Style="{StaticResource MahApps.Styles.PasswordBox.Button.Revealed}"
+<PasswordBox Style="{StaticResource MahApps.Styles.PasswordBox.Revealed}"
              mah:PasswordBoxHelper.RevealButtonContent="Show" />
 ```
 
 
-On `develop` the Windows 10 and the WinUI password box carry it as well, as the eye a UWP box carries, and there it is drawn out of the symbol font rather than as the path icon of the styles above. Both set `RevealButtonContent` and `RevealButtonContentTemplate` for that, so a content of your own wants the template answered too:
+The Windows 10 and the WinUI password box carry it as well, as the eye a UWP box carries, and there it is drawn out of the symbol font rather than as the path icon of the styles above. Both set `RevealButtonContent` and `RevealButtonContentTemplate` for that, so a content of your own wants the template answered too:
 
 ```xml
 <PasswordBox Style="{StaticResource MahApps.Styles.PasswordBox.Win10}"

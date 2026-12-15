@@ -110,7 +110,7 @@ private async void OnLaterClick(object sender, RoutedEventArgs e)
 It is `protected`, so this lives in a dialog class of your own, which a custom dialog is anyway. While the dialog is up it names the window showing it; once it is hidden again it falls back to the window the constructor was given, or to `null` if it was given none, so a dialog that outlives its window does not hold on to it.
 
 :::{.alert .alert-warning}
-**In a released version `OwningWindow` is only filled in by a constructor that was given the window.** `new ExportDialog(this)` and the `ShowMetroDialogAsync<TDialog>()` overload have one, a dialog built with its parameterless constructor and then passed to `ShowMetroDialogAsync` does not, because showing a dialog never set it. On `develop` adding a dialog to a window sets it, fixed by [#4601](https://github.com/MahApps/MahApps.Metro/issues/4601). Before that, fall back to the visual tree, which is what the library itself does to find the theme of a dialog:
+**In 2.4.11 `OwningWindow` is only filled in by a constructor that was given the window.** A dialog built with its parameterless constructor and then passed to `ShowMetroDialogAsync` has none there, which [#4601](https://github.com/MahApps/MahApps.Metro/issues/4601) fixed for 3.0. On 2.4.11, fall back to the visual tree:
 
 ```csharp
 var window = this.OwningWindow ?? this.TryFindParent<MetroWindow>();
@@ -118,7 +118,7 @@ var window = this.OwningWindow ?? this.TryFindParent<MetroWindow>();
 :::
 
 :::{.alert .alert-info}
-A released version also has `RequestCloseAsync`, dropped on `develop` together with the external dialog API. Its XML doc claims it throws for a dialog inside a `MetroWindow`, which it never did: that case is the first thing it handles, and it routes to `HideMetroDialogAsync`. It went through `OwningWindow` though, so on a dialog you created yourself it traced a warning and closed nothing.
+2.4.11 also has `RequestCloseAsync`, which 3.0 dropped together with the external dialog API, see the [migration guide](../guides/migration-to-v3.0#types-that-changed-shape). It went through `OwningWindow`, so on a dialog you created yourself it traced a warning and closed nothing; `HideMetroDialogAsync` is the way to close a dialog in either version.
 :::
 
 There is also an overload that constructs the dialog for you:

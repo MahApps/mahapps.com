@@ -94,15 +94,13 @@ namespace SimpleApp
 
 ## Unregister views that come and go
 
+`DialogParticipation` keeps its registrations in a `ConditionalWeakTable`, so one lasts exactly as long as the context it was made for and a window that is closed takes its entry with it. Clearing the property by hand still works, and it is the way to take a registration back while the view and the view model are both still around.
+
 :::{.alert .alert-warning}
-**In 2.4.11 a registration that is never removed keeps the view model and the window alive for the lifetime of the process.**
+**In 2.4.11 a registration that is never removed keeps the view model and the window alive for the lifetime of the process.** The registrations live in a static dictionary there, held by strong references, and an entry is only removed when the attached property *changes*, which closing a window does not do. [#4573](https://github.com/MahApps/MahApps.Metro/issues/4573) fixed that for 3.0.
 :::
 
-`DialogParticipation` keeps its registrations in a static dictionary that maps the context to the element it was registered on. Both are held by a strong reference, and an entry is only removed when the attached property *changes*. Closing a window does not change it.
-
-For a main window that lives as long as the application this makes no difference. For a dialog window or a view that is opened repeatedly it does: every instance leaves its view model behind, and memory grows with each round.
-
-Clear the registration when the view goes away:
+On 2.4.11, clear the registration when a view that is opened repeatedly goes away:
 
 ```csharp
 public partial class MyDialogWindow : MetroWindow
@@ -116,8 +114,6 @@ public partial class MyDialogWindow : MetroWindow
 ```
 
 Setting the property to `null` removes the old value from the dictionary and puts nothing back, which is exactly what is wanted. For a `UserControl` that is swapped in and out, do the same from `Unloaded`.
-
-**On `develop` this is nothing you have to remember any more**, which is [#4573](https://github.com/MahApps/MahApps.Metro/issues/4573): the registrations live in a `ConditionalWeakTable`, so one lasts exactly as long as the context it was made for and a window that is closed takes its entry with it. Clearing the property by hand still works, and it is still the way to take a registration back while the view and the view model are both still around.
 
 ## Views that move into a window of their own
 

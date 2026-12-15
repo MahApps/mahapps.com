@@ -6,7 +6,7 @@ Description: A group header that stays at the top, and one that picks its whole 
 Applies to a grouped `ListView`, `ListBox` or `DataGrid`. It gives a group of items two things beyond standing there: a header that holds at the top while its own items pass under it, and a box in that header picking the whole group at once.
 
 :::{.alert .alert-info}
-`GroupItemHelper` is new in `develop` and is not in 2.4.11.
+**New in 3.0.** `GroupItemHelper` is not in 2.4.11.
 :::
 
 | Property | Type | Default | |

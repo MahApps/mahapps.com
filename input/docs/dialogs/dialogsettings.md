@@ -47,7 +47,7 @@ this.MetroDialogOptions.ColorScheme = MetroDialogColorScheme.Accented;
 Settings are read when the dialog is created, so changing the object after a dialog is up has no effect on it.
 
 :::{.alert .alert-warning}
-**In a released version, login dialogs do not use `MetroDialogOptions`.** `ShowLoginAsync` takes a `LoginDialogSettings` and falls back to `new LoginDialogSettings()` when you pass none, so the window's defaults never reach it, while every other type does fall back to the window. That is fixed on `develop` by [#4577](https://github.com/MahApps/MahApps.Metro/issues/4577), where both login entry points build their settings from `MetroDialogOptions`. Until it ships, hand the window's options in yourself:
+**In 2.4.11, login dialogs do not use `MetroDialogOptions`.** `ShowLoginAsync` falls back to `new LoginDialogSettings()` there, so the window's defaults never reach it; 3.0 builds the settings from `MetroDialogOptions` like every other type, [#4577](https://github.com/MahApps/MahApps.Metro/issues/4577). On 2.4.11, hand the window's options in yourself:
 
 ```csharp
 await this.ShowLoginAsync("Sign in", "Message", new LoginDialogSettings(this.MetroDialogOptions));
@@ -63,7 +63,7 @@ await this.ShowLoginAsync("Sign in", "Message", new LoginDialogSettings(this.Met
 | `FirstAuxiliaryButtonText` | `string` | `null` | message |
 | `SecondAuxiliaryButtonText` | `string` | `null` | message |
 | `ColorScheme` | `MetroDialogColorScheme` | `Theme` | all |
-| `MessageForeground` | `Brush` | `null` | message, input, login, progress (`develop` only) |
+| `MessageForeground` | `Brush` | `null` | message, input, login, progress (new in 3.0) |
 | `DialogTitleFontSize` | `double` | `26` | all |
 | `DialogMessageFontSize` | `double` | `15` | all |
 | `DialogButtonFontSize` | `double` | the system message font size | all |
@@ -95,7 +95,7 @@ await this.ShowInputAsync("Delete", "Which file?",
 The caret waits in the field of an input or a login dialog whichever button is marked, since filling that in is what somebody has come to do.
 
 :::{.alert .alert-info}
-**In a released version only the message dialog reads this**, and the setting starts out at `Negative` rather than holding nothing. An input dialog marks its OK button come what may, which is [#4358](https://github.com/MahApps/MahApps.Metro/issues/4358). Both are fixed on `develop`. Code that reads the setting into a plain `MessageDialogResult` needs a line changed there, since it is now a `MessageDialogResult?`; assigning to it and comparing against it are unchanged.
+**In 2.4.11 only the message dialog reads this**, the setting starts out at `Negative` rather than holding nothing, and an input dialog marks its OK button come what may, [#4358](https://github.com/MahApps/MahApps.Metro/issues/4358). Code that reads the setting into a plain `MessageDialogResult` needs a line changed for 3.0, since it is a `MessageDialogResult?` now; assigning to it and comparing against it are unchanged.
 :::
 
 
@@ -113,7 +113,9 @@ Nothing here controls *whether* a button appears. That is the `MessageDialogStyl
 
 ## The colour of the message
 
-**`MessageForeground` is on `develop` and ships with the next release.** It is not in 2.4.11.
+:::{.alert .alert-info}
+**New in 3.0.** It is not in 2.4.11.
+:::
 
 The message and the title of a dialog both take its `Foreground`, so setting that colours the whole
 dialog. `MessageForeground` colours the message alone, which is what a warning usually wants:
@@ -195,7 +197,7 @@ The [message dialog](message-dialog) page shows what this looks like in practice
 ## The Windows 10 and the WinUI look
 
 :::{.alert .alert-info}
-**The two looks are new on `develop`.** They are not in 2.4.11.
+**New in 3.0.** Neither look is in 2.4.11.
 :::
 
 Next to the Metro band there is a look after the content dialog of Windows 10 and one after WinUI: a card in the middle of the window, with the buttons sharing one row. An application that merges `Styles/Win10/Controls.xaml` or `Styles/WinUI/Controls.xaml` gets that look for every dialog. A single call gets it by handing the matching dictionary over as its custom resources:
@@ -221,4 +223,4 @@ await this.ShowMessageAsync("Deep Thought", "Come back in seven and a half milli
 
 ## Login dialogs
 
-`LoginDialogSettings` derives from `MetroDialogSettings` and adds the username, password and remember-checkbox settings. Everything on this page applies to it as well, with the fallback caveat noted above. One thing stays true either way: the constructor sets `AffirmativeButtonText` to `Login` after copying, so that label comes from the login settings and not from the window. See [Login Dialog](login-dialogs).
+`LoginDialogSettings` derives from `MetroDialogSettings` and adds the username, password and remember-checkbox settings. Everything on this page applies to it as well, with the 2.4.11 fallback caveat noted above. One thing stays true either way: the constructor sets `AffirmativeButtonText` to `Login` after copying, so that label comes from the login settings and not from the window. See [Login Dialog](login-dialogs).

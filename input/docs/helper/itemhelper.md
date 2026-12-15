@@ -44,7 +44,7 @@ Each row is a set of three: a `...BackgroundBrush`, a `...ForegroundBrush` and a
 The split between `ActiveSelection` and `Selected` is the one that catches people out: a list that loses focus draws its selection with the second set, so recolouring only `ActiveSelection` leaves the selection reverting to the theme colour as soon as the user clicks elsewhere.
 
 :::{.alert .alert-info}
-**The eight `...BorderBrush` properties are new on `develop`.** In 2.4.11 each state is a pair, background and foreground, and the frame around a row cannot be coloured per state. The Windows 10 and the WinUI list styles are what wanted them: both mark a row by its edge rather than by filling it.
+**The eight `...BorderBrush` properties are new in 3.0.** In 2.4.11 each state is a pair, background and foreground, and the frame around a row cannot be coloured per state. The Windows 10 and the WinUI list styles are what wanted them: both mark a row by its edge rather than by filling it.
 :::
 
 `IsMouseLeftButtonPressed` and `IsMouseRightButtonPressed` are read-only and say which of the two pressed states a row is in, should you want to trigger on that yourself.
@@ -52,7 +52,7 @@ The split between `ActiveSelection` and `Selected` is the one that catches peopl
 ## A box saying what is picked
 
 :::{.alert .alert-info}
-New on `develop`.
+**New in 3.0.** It is not in 2.4.11.
 :::
 
 `IsMultiSelectCheckBoxEnabled` puts a check box in front of every row, the way Windows marks a list that takes more than one answer. Set it on the list:
@@ -69,7 +69,7 @@ Nothing is drawn while `SelectionMode` is `Single`. The flag is weighed against 
 
 ## The sort indicator of a ListView
 
-`GridViewHeaderIndicatorBrush` is the colour of the mark a `GridViewHeaderRowPresenter` shows while a column is being dragged into a new place. It is set on the `ListView`, not on an item, and is new on `develop`.
+`GridViewHeaderIndicatorBrush` is the colour of the mark a `GridViewHeaderRowPresenter` shows while a column is being dragged into a new place. It is set on the `ListView`, not on an item, and is new in 3.0.
 
 ## Related
 

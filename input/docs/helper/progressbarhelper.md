@@ -6,7 +6,7 @@ Description: The paused and error colours of a bar, and the dots of its indeterm
 Applies to `ProgressBar`. Every property here is read by the [Windows 10 and WinUI](../stylevariants/winui) bar styles; the default MahApps bar looks at none of them.
 
 :::{.alert .alert-info}
-`ProgressBarHelper` is new in `develop` and is not in 2.4.11.
+**New in 3.0.** `ProgressBarHelper` is not in 2.4.11.
 :::
 
 | Property | Type | Default | |

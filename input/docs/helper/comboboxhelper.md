@@ -22,7 +22,7 @@ Both only apply while `IsEditable` is `True`. On a drop-down-only combo box ther
 
 ## The drop-down
 
-On `develop` the fill, the frame and the corners of the list are the box's own rather than three keys everything else reads too. A list hangs over whatever is behind it, so it needs a chrome that can differ from the one the box wears, and a set that gives its boxes a look of its own wants the same one here:
+The fill, the frame and the corners of the list are the box's own rather than three keys everything else reads too; in 2.4.11 these three properties do not exist. A list hangs over whatever is behind it, so it needs a chrome that can differ from the one the box wears, and a set that gives its boxes a look of its own wants the same one here:
 
 | Property | Type | Default | |
 | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ On `develop` the fill, the frame and the corners of the list are the box's own r
 
 WPF opens the list of a combo box with F4 or with Alt and an arrow key. The combo box of UWP and WinUI also opens it with Enter and the space bar, and with this property set a MahApps box does the same. It only applies to a box that cannot be typed into: an editable one takes the space as a character and Enter as the end of what was typed. A key held together with Alt or Ctrl is left alone too. It works on a `MultiSelectionComboBox` as well.
 
-The [Win10](../stylevariants/win10) and [WinUI](../stylevariants/winui) styles of both boxes turn it on, while the Metro style keeps the WPF behaviour. The property is new in `develop` and not in 2.4.11.
+The [Win10](../stylevariants/win10) and [WinUI](../stylevariants/winui) styles of both boxes turn it on, while the Metro style keeps the WPF behaviour. The property is new in 3.0 and not in 2.4.11.
 
 ```xml
 <ComboBox mah:ComboBoxHelper.OpenDropDownOnEnterAndSpace="True" />

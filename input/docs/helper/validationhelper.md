@@ -13,7 +13,7 @@ Applies to any `UIElement`. Four properties, all of them about the popup MahApps
 | `AlwaysShowValidationError` | `bool` | `false` | keep the message up whatever the focus and the pointer do |
 
 :::{.alert .alert-info}
-The last two are new in `develop` and are not in 2.4.11, which has the first two.
+**The last two are new in 3.0.** 2.4.11 has the first two.
 :::
 
 ```xml

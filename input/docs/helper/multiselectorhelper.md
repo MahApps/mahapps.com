@@ -37,22 +37,22 @@ private void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
 ```
 
 :::{.alert .alert-warning}
-**In a released version it is the other way round whenever your handler was hooked up first**, which is what writing `SelectionChanged="..."` in XAML does: your handler runs before the helper, and the collection it reads is the one from before the click, one step behind. Fixed on `develop` by [#4458](https://github.com/MahApps/MahApps.Metro/issues/4458), where the helper listens on the class rather than on the list, which puts it ahead of anything an application hooks up.
+**In 2.4.11 it is the other way round whenever your handler was hooked up first**, which is what writing `SelectionChanged="..."` in XAML does: your handler runs before the helper and reads the collection from before the click. 3.0 listens on the class, which puts the helper ahead of anything an application hooks up, [#4458](https://github.com/MahApps/MahApps.Metro/issues/4458).
 :::
 
 ## A list inside a list
 
-`SelectionChanged` is a routed event, so a list sitting in the item template of another one sends its selection up to the outer list as well.
+`SelectionChanged` is a routed event, so a list sitting in the item template of another one sends its selection up to the outer list as well. The helper only takes up a change from the list it is attached to, so the outer collection stays as it is, [#4461](https://github.com/MahApps/MahApps.Metro/issues/4461).
 
 :::{.alert .alert-warning}
-**In a released version the outer helper takes that for its own**, and puts whatever the inner list holds into your collection. Where the two hold different things, that throws:
+**In 2.4.11 the outer helper takes that for its own**, and puts whatever the inner list holds into your collection. Where the two hold different things, that throws:
 
 ```
 System.ArgumentException: The value "Dog" is not of type "Person"
 and cannot be used in this generic collection.
 ```
 
-Fixed on `develop` by [#4461](https://github.com/MahApps/MahApps.Metro/issues/4461): a change is only taken up by the list it came from. Until that ships, mark the event as handled in the inner list so it does not travel:
+On 2.4.11, mark the event as handled in the inner list so it does not travel:
 
 ```csharp
 private void OnInnerSelectionChanged(object sender, SelectionChangedEventArgs e)

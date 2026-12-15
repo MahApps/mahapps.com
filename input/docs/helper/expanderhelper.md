@@ -49,7 +49,7 @@ The circle and the arrow in the header are drawn in the foreground of the header
 | `ToggleButtonBackgroundMouseOver` | `Brush` | the same while the mouse is over the header |
 | `ToggleButtonBackgroundPressed` | `Brush` | the same while the header is held down |
 
-**All six are on `develop` and ship with the next release.** Left unset, they hand nothing over: the glyph follows the header and sits on nothing. Set them on the `Expander`; it passes them to the toggle button that draws them. A background left empty is left empty rather than falling back, so the ground under the glyph can be given a colour for one state alone.
+All six are new in 3.0. Left unset, they hand nothing over: the glyph follows the header and sits on nothing. Set them on the `Expander`; it passes them to the toggle button that draws them. A background left empty is left empty rather than falling back, so the ground under the glyph can be given a colour for one state alone.
 
 ```xml
 <Expander Header="Details"
@@ -59,7 +59,7 @@ The circle and the arrow in the header are drawn in the foreground of the header
 </Expander>
 ```
 
-**What the glyph does under the mouse changed on `develop`** with [#4386](https://github.com/MahApps/MahApps.Metro/issues/4386). A released version turns the arrow and the circle grey while the mouse is over the header, which on the accent coloured band they sit on leaves a contrast of 1.2 to 1 and next to nothing to see. They keep the foreground of the header now, and what answers a touch is the ring, which grows, and a press, which pushes the glyph in a little. How thick the two strokes are drawn is the theme's to say:
+Under the mouse the arrow and the circle keep the foreground of the header, and what answers a touch is the ring, which grows, and a press, which pushes the glyph in a little. 2.4.11 turns them grey there, which on the accent coloured band leaves next to nothing to see, see the [migration guide](../guides/migration-to-v3.0#what-changed-without-telling-you) and [#4386](https://github.com/MahApps/MahApps.Metro/issues/4386). How thick the two strokes are drawn is the theme's to say:
 
 | Resource key | |
 | --- | --- |
@@ -81,6 +81,6 @@ The circle and the arrow in the header are drawn in the foreground of the header
 
 The helper's own default for both is `null`, but the `Expander` style fills them in — `MahApps.Storyboard.Expander.Expand` and `.Collapse`, a quarter-second opacity fade on the content site. So an expander already animates, and setting these replaces that animation rather than adding one. Set them to `{x:Null}` to have the content switch over in a single frame instead.
 
-On `develop` the Windows 10 and WinUI expanders play `MahApps.Storyboard.Expander.Win10.Expand` and `.Collapse` instead, the slide of the WinUI expander. The content comes out from behind the header by the whole of its height over a third of a second and goes back over a sixth, without fading. A storyboard cannot know how tall the content is, so these two animate `ContentSlide`, a `double` on the content site that says how much of the content still stands behind the header: 1 for all of it, 0 for none. The template moves the site by that part of its height, or of its width when the expander opens sideways, towards the header. A storyboard of your own can animate it the same way. `ContentSlide` is new in `develop` and is not in 2.4.11.
+The Windows 10 and WinUI expanders play `MahApps.Storyboard.Expander.Win10.Expand` and `.Collapse` instead, the slide of the WinUI expander. The content comes out from behind the header by the whole of its height over a third of a second and goes back over a sixth, without fading. A storyboard cannot know how tall the content is, so these two animate `ContentSlide`, a `double` on the content site that says how much of the content still stands behind the header: 1 for all of it, 0 for none. The template moves the site by that part of its height, or of its width when the expander opens sideways, towards the header. A storyboard of your own can animate it the same way. `ContentSlide` is new in 3.0 and is not in 2.4.11.
 
 `ExpandSiteControl` is read-only and exists for the template's own use; it gives the content site the storyboards are applied to.
