@@ -5,7 +5,7 @@ Description: A bar that tells the user how things stand, inline or over the top 
 `InfoBar` is the InfoBar of WinUI for WPF. It is a bar in the layout with a severity, a title, a message, an optional action and a close button, for news the user should see but does not have to answer, such as an update that is ready or a connection that is gone. Unlike a [dialog](contentdialog) it blocks nothing, and unlike a [flyout](flyouts) it does not slide in from an edge.
 
 :::{.alert .alert-info}
-**`InfoBar` is new on `develop`.** It is not in 2.4.11.
+**New in 3.0.** It is not in 2.4.11.
 :::
 
 ```xml
@@ -88,7 +88,7 @@ Each style set has its own bar, and the bar follows the set it is in.
 | Windows 10, `Styles/Win10/Controls.xaml` | `MahApps.Styles.InfoBar.Win10` | square with a border, the close button of the Windows 10 SDK |
 | WinUI, `Styles/WinUI/Controls.xaml` | `MahApps.Styles.InfoBar.WinUI` | rounded with a border, the close button of WinUI |
 
-The colours come from the theme and are the ones of WinUI, in a light and a dark version: `MahApps.Brushes.InfoBar.Informational.Background`, `.Success.Background`, `.Warning.Background` and `.Error.Background`, with an `.IconBackground` and an `.IconForeground` for each severity, plus `MahApps.Brushes.InfoBar.Border` and `.Foreground`. The informational icon takes the accent of the theme, and on `develop` the lighter shade WinUI gives it in the dark theme. The close buttons are `MahApps.Styles.Button.InfoBar.Close`, `.Close.Win10` and `.Close.WinUI`, and `CloseButtonStyle` sets one per bar.
+The colours come from the theme and are the ones of WinUI, in a light and a dark version: `MahApps.Brushes.InfoBar.Informational.Background`, `.Success.Background`, `.Warning.Background` and `.Error.Background`, with an `.IconBackground` and an `.IconForeground` for each severity, plus `MahApps.Brushes.InfoBar.Border` and `.Foreground`. The informational icon takes the accent of the theme, in the dark theme the lighter shade WinUI gives it there. The close buttons are `MahApps.Styles.Button.InfoBar.Close`, `.Close.Win10` and `.Close.WinUI`, and `CloseButtonStyle` sets one per bar.
 
 ## Differences to WinUI
 

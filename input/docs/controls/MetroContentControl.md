@@ -58,11 +58,7 @@ this.contentControl.Reload();
 
 It returns without doing anything when `TransitionsEnabled` is `False` **or** when `OnlyLoadTransition` is `True` — the latter is easy to miss, since the two properties otherwise look unrelated.
 
-:::{.alert .alert-warning}
-In 2.4.11, `Reload()` on a control with `ReverseTransition="True"` plays the **leaving** animation rather than the arriving one and leaves the content at opacity 0, thirty units to the left, where it stays until something makes the control load again. The forward direction is fine.
-
-Fixed on `develop`: the reverse branch now goes to the same `AfterLoadedReverse` state that the loaded handler uses. Until the next release, either leave `ReverseTransition` off where you call `Reload()` or set the state yourself.
-:::
+With `ReverseTransition="True"`, `Reload()` goes to the same `AfterLoadedReverse` state that the loaded handler uses. In 2.4.11 it plays the **leaving** animation instead and leaves the content invisible, thirty units to the left; leave `ReverseTransition` off there where you call `Reload()`.
 
 `ReloadBehavior` wires `Reload()` to two common triggers, so you rarely have to call it yourself:
 
@@ -99,7 +95,7 @@ if (clock.CurrentState == ClockState.Active)
 }
 ```
 
-One transition of a default `MetroContentControl` raises **37 `TransitionStarted` events and a single `TransitionCompleted`**. It is the same on `develop`.
+One transition of a default `MetroContentControl` raises **37 `TransitionStarted` events and a single `TransitionCompleted`**, in 3.0 as in 2.4.11.
 
 So do not treat it as "the transition began" — put anything that must happen once behind a flag of your own, or use `TransitionCompleted`, which really is raised once. `IsTransitioning` is set repeatedly to the same value, which is harmless.
 :::

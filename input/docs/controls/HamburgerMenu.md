@@ -70,7 +70,7 @@ All item types derive from `HamburgerMenuItemBase`, which is a `FrameworkContent
 ![Item types](images/hamburgermenu-itemtypes.png)
 
 :::{.alert .alert-info}
-**The base was a `Freezable` in 2.4.11 and is a `FrameworkContentElement` on `develop`.** `Tag`, `IsEnabled` and `ToolTip` are no longer properties of the MahApps types; they are the framework's own and work as they do anywhere else, so nothing written in XAML needs changing.
+**The base was a `Freezable` in 2.4.11 and is a `FrameworkContentElement` in 3.0.** `Tag`, `IsEnabled` and `ToolTip` are no longer properties of the MahApps types; they are the framework's own and work as they do anywhere else, so nothing written in XAML needs changing. The [migration guide](../guides/migration-to-v3.0#types-that-changed-shape) lists it.
 
 What the swap bought is the logical tree. The menu takes its items into it, which is what lets a `DynamicResource` inside an item hear about a theme change, and what lets a binding in one reach the `DataContext` of the window around it. A `Freezable` had neither.
 :::
@@ -119,7 +119,7 @@ A list with more items than room says so even while the pointer is somewhere els
 <mah:HamburgerMenu VerticalScrollBarVisibility="Visible" />
 ```
 
-**Both properties and the panning indicator are new on `develop` and ship with the next release** ([#4549](https://github.com/MahApps/MahApps.Metro/issues/4549), [#3568](https://github.com/MahApps/MahApps.Metro/issues/3568)). Up to and including 2.4.11 the two lists get `Auto` and `Disabled` from the template, where nothing can override them: `ScrollViewer.VerticalScrollBarVisibility` on the menu itself does not reach the lists inside it.
+**Both properties and the panning indicator are new in 3.0** ([#4549](https://github.com/MahApps/MahApps.Metro/issues/4549), [#3568](https://github.com/MahApps/MahApps.Metro/issues/3568)). Up to and including 2.4.11 the two lists get `Auto` and `Disabled` from the template, where nothing can override them: `ScrollViewer.VerticalScrollBarVisibility` on the menu itself does not reach the lists inside it.
 
 ## The hamburger button and the pane header
 
@@ -151,7 +151,7 @@ A list with more items than room says so even while the pointer is somewhere els
 
 `OptionsVisibility` hides the options list without taking `OptionsItemsSource` away. `Collapsed` leaves the pane to the items, `Hidden` keeps the room the options had.
 
-**In a released version it does nothing.** The template bound the visibility of the options container to it up to and including MahApps.Metro 1.4.2. That line was dropped in 1.5.0 when the pane's scroll bar behaviour was reworked ([#2914](https://github.com/MahApps/MahApps.Metro/pull/2914)) and never put back, so the property was settable and ignored from there on. It reads again on `develop` and ships with the next release ([#4572](https://github.com/MahApps/MahApps.Metro/issues/4572)). Until then, leave the options block out by not assigning `OptionsItemsSource` at all.
+**From 1.5.0 up to and including 2.4.11 it does nothing.** The template bound the visibility of the options container to it up to 1.4.2, and that line was dropped in 1.5.0 when the pane's scroll bar behaviour was reworked ([#2914](https://github.com/MahApps/MahApps.Metro/pull/2914)). 3.0 puts it back ([#4572](https://github.com/MahApps/MahApps.Metro/issues/4572)). In 2.4.11, leave the options block out by not assigning `OptionsItemsSource` at all.
 
 ## Selection, content and navigation
 
@@ -585,7 +585,7 @@ Instead of handling events you can let each item carry a `Command`, or give the 
 
 ## Styling
 
-MahApps ships two styles for the control, and a third on `develop`:
+MahApps ships three styles for the control:
 
 | Style | Look |
 | --- | --- |
@@ -594,7 +594,7 @@ MahApps ships two styles for the control, and a third on `develop`:
 | `MahApps.Styles.HamburgerMenu.WinUI` | the NavigationView of Windows 11: rounded tiles inset in the pane, a short accent bar beside the row showing, the content as a card |
 
 :::{.alert .alert-info}
-**`MahApps.Styles.HamburgerMenu.WinUI` is on `develop` and ships with the next release.** 2.4.11 has only the first two.
+**`MahApps.Styles.HamburgerMenu.WinUI` is new in 3.0.** 2.4.11 has only the first two.
 :::
 
 The WinUI style is read off the NavigationView, the control Windows 11 draws a navigation down the side with. A row is a tile four units in from either side of the pane and two from its neighbours, rounded by `MahApps.CornerRadius.WinUI.Control`, with no fill until the pointer reaches it. The row showing keeps that fill and gets the bar of the accent at its left edge; the bar follows `ShowSelectionIndicator`, which this style turns on. The hamburger button is the forty by thirty-six one of the NavigationView, a header is forty units of quieter text that goes away while the pane is closed, and the content is laid on the ground of the window as a card, edged along the pane and the top and rounded where the two meet. With no pane beside it, in `Overlay` or a closed `Inline`, only the edge along the top is left. The [WinUI set](../stylevariants/winui) applies the style to every `HamburgerMenu` it reaches.

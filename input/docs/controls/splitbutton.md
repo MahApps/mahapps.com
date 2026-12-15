@@ -108,7 +108,11 @@ The [Slider](../styles/slider) style has the same shape and the same trap.
 
 ## The drop-down frame
 
-The popup's `PopupBorder` takes its `BorderBrush` from the control, but its `Background` is a fixed `MahApps.Brushes.ThemeBackground`, its `BorderThickness` is a hardcoded `1`, and it has no `CornerRadius` at all. So `ControlsHelper.CornerRadius` rounds the button and leaves the list square. The same shape in the [DateTimePicker](datetimepicker) template is tracked as [#4582](https://github.com/MahApps/MahApps.Metro/issues/4582).
+The popup's `PopupBorder` takes its background, border colour and corners from [ComboBoxHelper](../helper/comboboxhelper): `DropDownBackground` (`MahApps.Brushes.ThemeBackground` in the default style), `DropDownBorderBrush` (the control's `BorderBrush`) and `DropDownCornerRadius`. Its `BorderThickness` is a hardcoded `1`. `ControlsHelper.CornerRadius` rounds the button only, so a rounded list needs `DropDownCornerRadius` as well; the WinUI style sets it.
+
+:::{.alert .alert-info}
+**The three helper properties are new on this template in 3.0.** In 2.4.11 the background is a fixed `MahApps.Brushes.ThemeBackground` and the list has no `CornerRadius` at all.
+:::
 
 ## Related
 

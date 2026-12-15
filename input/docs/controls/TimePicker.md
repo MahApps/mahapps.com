@@ -34,7 +34,7 @@ this.SetCurrentValue(SelectedDateTimeProperty,
                      this.SelectedDateTime.GetValueOrDefault().Date + timeSpan.TimeOfDay);
 ```
 
-On `develop` there is a second way in. `SelectedTime` is a `TimeSpan?` and carries that same value without the day it falls on, so bind whichever of the two your view model is written for:
+There is a second way in. `SelectedTime` is a `TimeSpan?` and carries that same value without the day it falls on, so bind whichever of the two your view model is written for:
 
 ```xml
 <mah:TimePicker Width="170" SelectedTime="{Binding Departure}" />
@@ -43,7 +43,7 @@ On `develop` there is a second way in. `SelectedTime` is a `TimeSpan?` and carri
 The two follow each other. Written to, `SelectedTime` keeps the day that is already selected and settles on today where there is none, and null clears the selection. More than a day takes the date along, so 25 hours land on the next day at 01:00. It sits on `TimePickerBase`, so the [DateTimePicker](datetimepicker) has it as well, where it is the time half of its value.
 
 :::{.alert .alert-info}
-**`SelectedTime` is new on `develop`**, which is [#4080](https://github.com/MahApps/MahApps.Metro/issues/4080). It is in neither 2.4.11 nor the 3.0 release candidate, where a view model holding a `TimeSpan` needs a converter in between.
+**`SelectedTime` is new in 3.0**, which is [#4080](https://github.com/MahApps/MahApps.Metro/issues/4080). In 2.4.11 a view model holding a `TimeSpan` needs a converter in between.
 :::
 
 :::{.alert .alert-warning}
@@ -53,13 +53,11 @@ On an empty picker the date part depends on how the time was set, and the two wa
 
 **Picking** from the drop-down runs through `ClockSelectedTimeChanged` instead, which falls back to today — so the same 14:30 gives you **today at 14:30**.
 
-If your view model wants a time on a particular day, seed `SelectedDateTime` with that date first. If it only wants the time, bind `SelectedTime` and the date part stays out of the way; before `develop`, take `.TimeOfDay` from what you get back.
+If your view model wants a time on a particular day, seed `SelectedDateTime` with that date first. If it only wants the time, bind `SelectedTime` and the date part stays out of the way; in 2.4.11, take `.TimeOfDay` from what you get back.
 :::
 
 :::{.alert .alert-info}
-**`DateTimeKind` is `Unspecified` on `develop`. Before that it depended on the order.** Picking the time first produced `DateTimeKind.Local`, because that path fell back to `DateTime.Today`, while the calendar and the text field produced `Unspecified`. A view model bound to `SelectedDateTime` saw two different kinds from one control.
-
-This is not in 2.4.11, nor in the 3.0 release candidate. Fixed for the next release in [#4551](https://github.com/MahApps/MahApps.Metro/issues/4551); all three paths report `Unspecified` now. The date the drop-down falls back to is unchanged, it is still today.
+**`DateTimeKind` is always `Unspecified`**, whether the time was picked, typed or came with the calendar ([#4551](https://github.com/MahApps/MahApps.Metro/issues/4551)). The date the drop-down falls back to is still today. In 2.4.11 picking the time first produced `DateTimeKind.Local`, so a view model bound to `SelectedDateTime` could see two different kinds from one control.
 :::
 
 ## Format and culture
@@ -69,7 +67,7 @@ This is not in 2.4.11, nor in the 3.0 release candidate. Fixed for the next rele
 | Property | Type | Default | |
 | --- | --- | --- | --- |
 | `SelectedTimeFormat` | `TimePickerFormat` | **`Long`** | `Long` shows seconds, `Short` does not |
-| `SelectedDateTimeFormat` | `string` | `null` | a format of your own, which overrules the enum (on `develop`) |
+| `SelectedDateTimeFormat` | `string` | `null` | a format of your own, which overrules the enum (new in 3.0) |
 | `Culture` | `CultureInfo` | `null` | formatting and the twelve- or twenty-four-hour clock |
 | `IsReadOnly` | `bool` | `False` | |
 
@@ -78,7 +76,7 @@ The default is `Long`, which is why an untouched picker already shows `2:30:00 P
 With no `Culture` the control follows the thread's culture, and a `Language` set on it or passed down from further up wins over that. `de-DE` gives a twenty-four-hour clock and drops the AM/PM list from the drop-down.
 
 :::{.alert .alert-warning}
-In a released version the thread is never asked. Without a `Culture` the picker goes by `Language`, which starts out at `en-US` however the thread is set, so a picker nobody said anything to shows an American time on a German machine while the `DatePicker` beside it shows a German date. Set `Culture` and it behaves. Fixed on `develop`, which is [#4064](https://github.com/MahApps/MahApps.Metro/issues/4064).
+In 2.4.11 the thread is never asked ([#4064](https://github.com/MahApps/MahApps.Metro/issues/4064)). Without a `Culture` the picker goes by `Language`, which starts out at `en-US`, so it shows an American time on a German machine while the `DatePicker` beside it shows a German date. Set `Culture` there.
 :::
 
 ### A format of your own
@@ -89,7 +87,7 @@ In a released version the thread is never asked. Without a `Culture` the picker 
 <mah:TimePicker SelectedDateTimeFormat="HH:mm" />
 ```
 
-It sits on `TimePickerBase`, so both pickers take one, and [DateTimePicker](datetimepicker#the-format) covers it in full. So does `DateTimeValidationError`, the event that says what was typed when the field holds something that is not a time — both are new on `develop` ([#4644](https://github.com/MahApps/MahApps.Metro/issues/4644) and [#4645](https://github.com/MahApps/MahApps.Metro/issues/4645)).
+It sits on `TimePickerBase`, so both pickers take one, and [DateTimePicker](datetimepicker#the-format) covers it in full. So does `DateTimeValidationError`, the event that says what was typed when the field holds something that is not a time — both are new in 3.0 ([#4644](https://github.com/MahApps/MahApps.Metro/issues/4644) and [#4645](https://github.com/MahApps/MahApps.Metro/issues/4645)).
 
 ## The drop-down
 
@@ -103,9 +101,9 @@ It sits on `TimePickerBase`, so both pickers take one, and [DateTimePicker](date
 | `IsDropDownOpen` | `bool` | `False` | |
 | `IsNowButtonVisible` | `bool` | `True` | the button that sets the picker to the time of day |
 | `NowButtonContent` | `object` | `Now` | what that button says |
-| `ClockSize` | `double` | `120` | how large the face is drawn (on `develop`) |
-| `ClockStyle` | `Style` | `null` | the look of the clock (on `develop`) |
-| `PopupStyle` | `Style` | the built-in one | the drop-down itself (on `develop`) |
+| `ClockSize` | `double` | `120` | how large the face is drawn (new in 3.0) |
+| `ClockStyle` | `Style` | `null` | the look of the clock (new in 3.0) |
+| `PopupStyle` | `Style` | the built-in one | the drop-down itself (new in 3.0) |
 
 `TimePartVisibility` is a flags enum — `Hour`, `Minute`, `Second`, plus the combinations `HourMinute` and `All`. Seconds are off in both places by default, so turning them on takes two properties:
 
@@ -123,12 +121,12 @@ It sits on `TimePickerBase`, so both pickers take one, and [DateTimePicker](date
 
 Each has a matching `HoursItemStringFormat`, `MinutesItemStringFormat` and `SecondsItemStringFormat`.
 
-The button under the lists puts the picker on the time of day in one press. It is the same one the `DateTimePicker` carries, described on [its page](datetimepicker) along with the caption property and the note that it is new on `develop`.
+The button under the lists puts the picker on the time of day in one press. It is the same one the `DateTimePicker` carries, described on [its page](datetimepicker) along with the caption property. Both are new in 3.0.
 
 ### Reaching into the drop-down
 
 :::{.alert .alert-info}
-**The three properties below and the `AnalogClock` control are new on `develop`**, which is [#4514](https://github.com/MahApps/MahApps.Metro/issues/4514). In a released version the clock and the popup are markup in the middle of the shared template, so the only way at either of them is a copy of the whole template.
+**The three properties below and the `AnalogClock` control are new in 3.0**, which is [#4514](https://github.com/MahApps/MahApps.Metro/issues/4514). In 2.4.11 the clock and the popup are markup in the middle of the shared template, so the only way at either of them is a copy of the whole template.
 :::
 
 The clock face is a control of its own, [AnalogClock](analogclock), and the picker carries three properties that reach it and the popup around it.
@@ -162,9 +160,9 @@ The clock face is a control of its own, [AnalogClock](analogclock), and the pick
 
 ## Two nicer alternatives
 
-On `develop` the two other style sets carry the pickers themselves, so there is nothing to download: merge `Styles/Win10/Controls.xaml` or `Styles/WinUI/Controls.xaml` instead of `Styles/Controls.xaml` and the `TimePicker` wears that set without another line ([#4514](https://github.com/MahApps/MahApps.Metro/issues/4514)). The keys are the same ones the drop-ins use, `MahApps.Styles.TimePicker.Win10` and `MahApps.Styles.TimePicker.WinUI`, and both sets bring the field chrome of their text boxes along with the time selection described below.
+The two other style sets carry the pickers themselves, so there is nothing to download: merge `Styles/Win10/Controls.xaml` or `Styles/WinUI/Controls.xaml` instead of `Styles/Controls.xaml` and the `TimePicker` wears that set without another line ([#4514](https://github.com/MahApps/MahApps.Metro/issues/4514)). The keys are the same ones the drop-ins use, `MahApps.Styles.TimePicker.Win10` and `MahApps.Styles.TimePicker.WinUI`, and both sets bring the field chrome of their text boxes along with the time selection described below.
 
-In a released version they are the two drop-in dictionaries that restyle the [DateTimePicker](datetimepicker), one `TimePicker` style each.
+In 2.4.11 they come as the two drop-in dictionaries that restyle the [DateTimePicker](datetimepicker), one `TimePicker` style each.
 
 ![The built-in field, the Win10 one and the WinUI one](images/timepicker-variants.png)
 
@@ -198,9 +196,7 @@ The Win10 variant is the same row; the two only part company inside the open lis
 
 Reaching those lists at all needs a trick, because they are plain `ComboBox`es with no style of their own — see [the DateTimePicker page](datetimepicker) for how `Style.Resources` scopes an implicit style to one control's drop-down.
 
-:::{.alert .alert-warning}
-The drop-down frame stays square in a released version, whichever variant you use, because `PART_PopupBorder` in the shared template has no `CornerRadius`. It is **fixed on `develop`** by [#4582](https://github.com/MahApps/MahApps.Metro/issues/4582), where that border follows `ControlsHelper.CornerRadius` and clips its content to it. Its background and border colour still come from the `MahApps.Brushes.Control.Background` and `.Border` keys rather than from the control.
-:::
+The drop-down frame, `PART_PopupBorder`, follows `ControlsHelper.CornerRadius` and clips its content to it ([#4582](https://github.com/MahApps/MahApps.Metro/issues/4582)). Its background and border colour come from the `MahApps.Brushes.Control.Background` and `.Border` keys rather than from the control. In 2.4.11 the frame stays square whichever variant you use.
 
 ## Watermark and the clear button
 

@@ -5,7 +5,7 @@ Description: A text box that offers suggestions while the user types
 `AutoSuggestBox` is a text box with a list that comes up while the user types, the way a search field offers what you might have meant. It derives from `ComboBox`, so everything a `ComboBox` can do it can do too, and it wears the same clothes as every other MahApps text control.
 
 :::{.alert .alert-info}
-**`AutoSuggestBox` is on `develop` and ships with the next release.** It is not in 2.4.11.
+**New in 3.0.** It is not in 2.4.11.
 :::
 
 ```xml

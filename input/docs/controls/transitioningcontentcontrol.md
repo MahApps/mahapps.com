@@ -54,7 +54,7 @@ So `Left` moves both layers past each other, while `LeftReplace` slides the new 
 </StackPanel>
 ```
 
-In a released version this does not work, in two ways. The property is registered with `DependencyProperty.Register` rather than `RegisterAttached`, so the markup above does not compile: `MC3015: The attached property 'TransitioningContentControl.Transition' is not defined on 'StackPanel' or one of its base classes`. And the default style carries `<Setter Property="Transition" Value="Default" />`, which beats an inherited value in the [precedence order](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/properties/dependency-property-value-precedence), so even `SetValue` on a parent leaves every control at `Default`. Both changed on `develop` and ship with the next release.
+This is new in 3.0. In 2.4.11 `Transition` is an ordinary dependency property, so the markup above fails with `MC3015`, and the default style sets `Transition` to `Default`, which would beat an inherited value anyway.
 :::
 
 ## What a change of content costs
@@ -62,7 +62,7 @@ In a released version this does not work, in two ways. The property is registere
 Changing the content builds the view that arrives. The one leaving is already standing and stays where it is until it has faded.
 
 :::{.alert .alert-info}
-New on `develop`. In a released version both were built, so in a view model first application the constructor of a view runs as it leaves the screen, with whatever work hangs off it. That is [#4108](https://github.com/MahApps/MahApps.Metro/issues/4108).
+New in 3.0, which is [#4108](https://github.com/MahApps/MahApps.Metro/issues/4108). In 2.4.11 both are built, so in a view model first application the constructor of a view runs as it leaves the screen, with whatever work hangs off it.
 
 Content sharing a template with what is showing still builds one view. A fade shows both at once, so both have to be there, which is the one thing a plain `ContentControl` gets away with that this cannot.
 :::
@@ -167,7 +167,7 @@ Nothing is thrown and nothing is written back to the property, so a binding on `
 
 `OnApplyTemplate` runs the same coercion, so a transition set before the template was applied is checked as soon as the states are known. A template that has none of the states, `DefaultTransition` included, leaves the control at `Default` and without an animation rather than failing.
 
-In a released version this path throws instead. The property changed callback writes the previous transition back over whatever was on the property, a binding included, and throws an `ArgumentException` whose message is the leftover placeholder `Temporary removed exception message`. Two transitions that both fail revert each other until the stack overflows. The behaviour above is on `develop` and ships with the next release.
+In 2.4.11 this path throws instead: an `ArgumentException` with the placeholder message `Temporary removed exception message`, after the previous transition has been written back over the property, a binding included.
 :::
 
 ## Related

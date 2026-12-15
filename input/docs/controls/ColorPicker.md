@@ -387,7 +387,7 @@ private void ColorPicker_SelectedColorChanged(object sender, RoutedPropertyChang
 A colour has a name, and the name can be translated. `ColorHelper` turns one into the other, in both directions, against a `Dictionary<Color, string>`.
 
 :::{.alert .alert-warning}
-**`ColorHelper` is an instance class on `develop` and was a static one in 2.4.11.** Calls go through `ColorHelper.DefaultInstance` rather than through the type, `ColorNamesDictionary` is read-only, the dictionary key is `Color` rather than `Color?`, and `GetColorName` takes a third argument saying whether the alpha channel counts.
+**`ColorHelper` is an instance class and was a static one in 2.4.11.** Calls go through `ColorHelper.DefaultInstance` rather than through the type, `ColorNamesDictionary` is read-only, the dictionary key is `Color` rather than `Color?`, and `GetColorName` takes a third argument saying whether the alpha channel counts. The [migration guide](../guides/migration-to-v3.0#types-that-changed-shape) lists it with the other breaking changes.
 :::
 
 ```csharp
@@ -462,7 +462,7 @@ public class MyColorHelper : ColorHelper
 ## The Windows looks
 
 :::{.alert .alert-info}
-New on `develop`.
+**New in 3.0.** It is not in 2.4.11.
 :::
 
 `MahApps.Styles.ColorPicker.Win10` and `MahApps.Styles.ColorPicker.WinUI` put the control in the look of the [Windows 10](../stylevariants/win10) and the [WinUI](../stylevariants/winui) set. Either one is the combo box of that set with a swatch and the name of a colour where the one pick would stand: the same fill, the same frame, the same padding and the same chevron, so a picker and a combo box standing next to each other in a form are the same height and the same colour. The WinUI one rounds its corners and says the focus with the stronger line along its bottom edge.

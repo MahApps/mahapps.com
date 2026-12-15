@@ -5,7 +5,7 @@ Description: A button that looks like a link, in the Metro, the Windows 10 and t
 `HyperlinkButton` is the HyperlinkButton of WinUI for WPF. It is a `ButtonBase` that looks like a link, for a link that stands on its own: under a form, in a dialog, below a list. The WPF [Hyperlink](../styles/hyperlink) is an inline that only lives inside a `TextBlock`; the button stands anywhere a button can, takes any content and has `Click`, `Command` and the focus of a button.
 
 :::{.alert .alert-info}
-**`HyperlinkButton` is new on `develop`.** It is not in 2.4.11.
+**New in 3.0.** It is not in 2.4.11.
 :::
 
 ```xml

@@ -120,7 +120,7 @@ The chevron is a Material `ChevronDown` path drawn by a [PathIcon](fonticon#path
 It is a button that opens and shuts, named after its `Content`, and a client can open it through the expand pattern rather than having to press it.
 
 :::{.alert .alert-info}
-New on `develop`. In a released version the entries of the menu are the items of the control, which made it a list with no name, the button and its caption nowhere to be seen. This is [#4454](https://github.com/MahApps/MahApps.Metro/issues/4454).
+**New in 3.0.** In 2.4.11 the entries of the menu are the items of the control, which makes it a list with no name, the button and its caption nowhere to be seen. This is [#4454](https://github.com/MahApps/MahApps.Metro/issues/4454).
 :::
 
 ## Related

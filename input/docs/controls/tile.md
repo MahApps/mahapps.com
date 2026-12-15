@@ -88,9 +88,9 @@ The title is rendered in an `AccessText`, so `Title="_Mail"` gives it an access 
 `HorizontalTitleAlignment` (default `Left`) and `VerticalTitleAlignment` (default `Bottom`) place the title independently of the content, which is aligned by the usual `HorizontalContentAlignment` and `VerticalContentAlignment` — both `Center` in the style.
 
 :::{.alert .alert-info}
-**A tile with nothing but a title reaches a screen reader as a button with no caption**, in a released version. The name of a button comes from its content, and a title is not content, so `Title="Mail"` on its own leaves the name empty. The caption is in the tree as a piece of text, but it does not belong to the button.
+**A tile is named after its title whenever the content leaves the name empty**, and it tells an automation client it is a tile rather than a plain button. `AutomationProperties.Name` still beats both.
 
-On `develop` the tile is named after its title whenever the content leaves the name empty, and it tells a client it is a tile rather than a plain button. `AutomationProperties.Name` still beats both. In a released version, set that name by hand.
+In 2.4.11 a tile with nothing but a title reaches a screen reader as a button with no caption, since the name of a button comes from its content and a title is not content. Set `AutomationProperties.Name` by hand there.
 :::
 
 ## Hover and press
@@ -117,10 +117,10 @@ Pressing a tile scales it to 0.98 about its centre, which is the small "push" th
 ## The Windows 10 and the WinUI look
 
 :::{.alert .alert-info}
-**Both are on `develop`, and so is the key of the default style.** 2.4.11 has the default style only, with no key, so a style of your own there cannot stand on it.
+**New in 3.0, and so is the key of the default style.** 2.4.11 has the default style only, with no key, so a style of your own there cannot stand on it.
 :::
 
-The default style is `MahApps.Styles.Tile` on `develop`, which gives a style like the demo's two a base to stand on:
+The default style is `MahApps.Styles.Tile`, which gives a style like the demo's two a base to stand on:
 
 ```xml
 <Style x:Key="LargeTileStyle" BasedOn="{StaticResource MahApps.Styles.Tile}" TargetType="mah:Tile" />
@@ -134,12 +134,9 @@ Beside it are `MahApps.Styles.Tile.Win10` and `MahApps.Styles.Tile.WinUI`, which
 
 Both share the template `MahApps.Templates.Tile.Windows`, which insets the title by `Padding` and rounds by `ControlsHelper.CornerRadius`. `Content`, `Count`, `Title` and their alignments work as above.
 
-## Two properties that do nothing
+## Tilting
 
-:::{.alert .alert-warning}
-`Tile` declares **`KeepDragging`** and **`TiltFactor`**, and neither has any effect. Nothing in the library reads either one: `TiltFactor` appears only at its own declaration in `Tile.cs`, and the tile template contains no behaviour, no `Interaction.Behaviors` and no tilt code at all.
-
-The tilt effect they look like they control lives in **`TiltBehavior`**, which has its own `KeepDragging` and `TiltFactor` properties and has to be attached explicitly:
+The tile template has no tilt of its own. The tilt effect lives in **`TiltBehavior`**, which has `KeepDragging` and `TiltFactor` properties and has to be attached explicitly:
 
 ```xml
 <mah:Tile Title="Mail">
@@ -149,7 +146,8 @@ The tilt effect they look like they control lives in **`TiltBehavior`**, which h
 </mah:Tile>
 ```
 
-Both dead properties are **removed on `develop`** (in `bc0c0560`), so they will be gone from the next release. Do not start using them.
+:::{.alert .alert-warning}
+**`Tile.KeepDragging` and `Tile.TiltFactor` are gone in 3.0.** 2.4.11 declares both on the tile, but nothing reads either one, so they never had any effect. Markup that sets them fails to load in 3.0; take them out or move them to a `TiltBehavior`.
 :::
 
 ## Related

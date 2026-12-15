@@ -51,7 +51,7 @@ The button raises no `Click` you can handle — a `CloseTabItemAction` behaviour
 So there are three ways to keep a tab: a `CanExecute` of `false` on the item's command, a cancelled closing event on the [MetroTabControl](metrotabcontrol), or a `CloseTabCommand` on the control, which takes the removal over entirely.
 
 :::{.alert .alert-info}
-**The first of those three is new on `develop`.** In 2.4.11 the item's command could not stop anything: a `CanExecute` of `false` only meant the command did not run, and the tab went anyway.
+**The first of those three is new in 3.0.** In 2.4.11 the item's command could not stop anything: a `CanExecute` of `false` only meant the command did not run, and the tab went anyway.
 
 The button itself is disabled while the answer is `false`, so the case only shows when the answer turns without the command saying that it has.
 :::

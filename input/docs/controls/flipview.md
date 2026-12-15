@@ -77,7 +77,7 @@ A drag that starts on a button in the item, or on content that scrolls in the sa
 `IsNavigationEnabled="False"` hides the buttons but leaves swiping on. Set `IsSwipeEnabled="False"` as well where only code should flip.
 
 :::{.alert .alert-info}
-New on `develop`, it is not in 2.4.11. A released `FlipView` has no swipe gesture, only the buttons and the arrow keys. This is [#2508](https://github.com/MahApps/MahApps.Metro/issues/2508).
+**New in 3.0.** A `FlipView` in 2.4.11 has no swipe gesture, only the buttons and the arrow keys. This is [#2508](https://github.com/MahApps/MahApps.Metro/issues/2508).
 :::
 
 ## Transitions
@@ -117,7 +117,7 @@ The banner does not follow the selection on its own. Bind it to the selected ite
 ```
 
 :::{.alert .alert-info}
-On `develop` an item can also name its own banner, by way of a `FlipViewItem` in the item template:
+An item can also name its own banner, by way of a `FlipViewItem` in the item template:
 
 ```xml
 <mah:FlipView ItemsSource="{Binding Slides}">
@@ -131,7 +131,7 @@ On `develop` an item can also name its own banner, by way of a `FlipViewItem` in
 </mah:FlipView>
 ```
 
-That is the only place for it. A `FlipView` shows its selected item in a presenter and wraps nothing in a container of its own, so there are no `FlipViewItem` containers for an `ItemContainerStyle` to reach. In a released version the item never found the control it belongs to and the banner kept the text a `FlipViewItem` starts out with, which is [#4447](https://github.com/MahApps/MahApps.Metro/issues/4447).
+That is the only place for it. A `FlipView` shows its selected item in a presenter and wraps nothing in a container of its own, so there are no `FlipViewItem` containers for an `ItemContainerStyle` to reach. In 2.4.11 the item never finds the control it belongs to and the banner keeps the text a `FlipViewItem` starts out with, which is [#4447](https://github.com/MahApps/MahApps.Metro/issues/4447).
 
 An item that names no banner leaves the one on the control alone, so the two ways can be mixed.
 :::
@@ -170,7 +170,7 @@ A row of dots showing how many items there are and which one is current. It is *
 The index is a `ListBox` in the template and it is clickable, so it navigates as well as reports. It shows every page, so with more pages than fit the dots share the row.
 
 :::{.alert .alert-info}
-On `develop` a dot of the Metro index stays whole when the row is too short for all of them and reaches into the space beside it. In a released version the padding of the theme cut it to a sliver. The WinUI look shows a [PipsPager](pipspager) as its index instead, with at most five dots that slide along with the selection, and there `IndexItemContainerStyle` has no effect.
+A dot of the Metro index stays whole when the row is too short for all of them and reaches into the space beside it. In 2.4.11 the padding of the theme cuts it to a sliver. The WinUI look shows a [PipsPager](pipspager) as its index instead, with at most five dots that slide along with the selection, and there `IndexItemContainerStyle` has no effect.
 :::
 
 ## The hover border
@@ -185,12 +185,13 @@ A border drawn over the item while the mouse is inside, to show the control has 
 
 ## An automatic slideshow
 
-Increment `SelectedIndex` on a timer, with `CircularNavigation` so it wraps and `IsNavigationEnabled="False"` so the buttons stay away. On `develop` add `IsSwipeEnabled="False"` too, or the slides can still be dragged:
+Increment `SelectedIndex` on a timer, with `CircularNavigation` so it wraps and `IsNavigationEnabled="False"` so the buttons stay away. Add `IsSwipeEnabled="False"` too, or the slides can still be dragged:
 
 ```xml
 <mah:FlipView x:Name="Slideshow"
               CircularNavigation="True"
               IsNavigationEnabled="False"
+              IsSwipeEnabled="False"
               ShowIndex="True"
               ItemsSource="{Binding Slides}" />
 ```
@@ -214,7 +215,7 @@ timer.Start();
 In both of the newer looks the buttons only show while the pointer is over the flip view, as in WinUI, and they are no tab stops; the arrow keys still flip. There is no hover border, and the index of the Windows 10 look draws the dots of the PipsPager.
 
 :::{.alert .alert-info}
-**The Windows 10 and the WinUI look are new on `develop`.** They are not in 2.4.11. Changing the template of a flip view at run time, by a set or by its `Style`, also needs `develop`: in 2.4.11 the banner animation throws when the template changes.
+**The Windows 10 and the WinUI look are new in 3.0.** They are not in 2.4.11. There the banner animation also throws when the template of a flip view changes at run time, by a set or by its `Style`.
 :::
 
 ## What a client is told
@@ -222,7 +223,7 @@ In both of the newer looks the buttons only show while the pointer is over the f
 A flip view builds nothing for the pages it is not showing, so there is no list of pages to walk. It says which page is up and how many there are, as `1 / 3`, and the page itself with its banner is in the tree the way any content is.
 
 :::{.alert .alert-info}
-New on `develop`. In a released version it arrives as an empty list. This is [#4454](https://github.com/MahApps/MahApps.Metro/issues/4454).
+**New in 3.0.** In 2.4.11 it arrives as an empty list. This is [#4454](https://github.com/MahApps/MahApps.Metro/issues/4454).
 :::
 
 ## Related

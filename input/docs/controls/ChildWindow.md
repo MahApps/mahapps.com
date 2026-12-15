@@ -5,7 +5,7 @@ Description: A window inside a MetroWindow, on the container the dialogs use
 `ChildWindow` is a window that opens inside a [MetroWindow](metrowindow). It is a `ContentControl` with a title bar of its own, and it sits over an overlay in the container the [dialogs](../dialogs/custom-dialogs) use, where it can be moved and closed. It brings no buttons and no result type of its own, so the content and what the window hands back are up to you.
 
 :::{.alert .alert-info}
-**`ChildWindow` is new on `develop`.** In 2.4.11 it is the separate package MahApps.Metro.SimpleChildWindow. The last section says what changes when you move over.
+**New in 3.0.** In 2.4.11 it is the separate package MahApps.Metro.SimpleChildWindow. The last section and the [migration guide](../guides/migration-to-v3.0#types-that-changed-shape) say what changes when you move over.
 :::
 
 ```xml

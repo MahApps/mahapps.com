@@ -5,7 +5,7 @@ Description: A dialog with a title, content and up to three buttons, in the Metr
 `ContentDialog` is the dialog of WinUI for a [MetroWindow](metrowindow). It is a [ChildWindow](childwindow), so it opens in the container the dialogs use, over an overlay, and it brings what the WinUI dialog has: a title, any content, a primary, a secondary and a close button, and a result that says which of them closed it.
 
 :::{.alert .alert-info}
-**`ContentDialog` is new on `develop`.** It is not in 2.4.11.
+**New in 3.0.** It is not in 2.4.11.
 :::
 
 ```xml

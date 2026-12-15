@@ -5,7 +5,7 @@ Description: A row of dots for paging, in the Metro, the Windows 10 and the WinU
 `PipsPager` is the PipsPager of WinUI for WPF: a row of dots, one per page, that shows which page is up and lets the user pick another. It knows nothing about the pages themselves, only how many there are and which one is selected, so it goes with anything that pages: a [FlipView](flipview), a wizard, a list shown a page at a time.
 
 :::{.alert .alert-info}
-**`PipsPager` is new on `develop`.** It is not in 2.4.11.
+**New in 3.0.** It is not in 2.4.11.
 :::
 
 ```xml

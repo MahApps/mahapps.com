@@ -17,7 +17,7 @@ Description: A TabControl with closable tabs and a choice about the visual tree
 </mah:MetroTabControl>
 ```
 
-Its style is based on `MahApps.Styles.TabControl`, so everything on the [TabControl styles](../styles/tabcontrol) page applies: the placement triggers, the underline through [TabControlHelper](../helper/tabcontrolhelper), the large header font. On `develop` it has the two WinUI looks as well, under `MahApps.Styles.MetroTabControl.WinUI` and `MahApps.Styles.MetroTabControl.WinUI.SelectorBar`, each keeping the template this control brings.
+Its style is based on `MahApps.Styles.TabControl`, so everything on the [TabControl styles](../styles/tabcontrol) page applies: the placement triggers, the underline through [TabControlHelper](../helper/tabcontrolhelper), the large header font. It has the two WinUI looks as well (new in 3.0), under `MahApps.Styles.MetroTabControl.WinUI` and `MahApps.Styles.MetroTabControl.WinUI.SelectorBar`, each keeping the template this control brings.
 
 Bind `ItemsSource` and you do not have to make the items yourself — `GetContainerForItemOverride` hands back a [MetroTabItem](metrotabitem), not a plain `TabItem`, so the close button is available either way.
 
@@ -54,7 +54,7 @@ A tab goes only when everyone who was asked agrees. Once a close button is click
 4. with no command on the control, the item is taken out: of `Items` when there is no `ItemsSource`, of the bound collection otherwise, matching either the container or its `DataContext`.
 
 :::{.alert .alert-info}
-**Steps 1 and 2 are new on `develop`.** In 2.4.11 a command that answered `No` still lost its tab, and a `CloseTabCommand` on the control meant the closing event was never raised at all. Both are fixed, which also means a handler that cancels now stops a `CloseTabCommand` on the control as well.
+**Steps 1 and 2 are new in 3.0.** In 2.4.11 a command that answered `No` still lost its tab, and a `CloseTabCommand` on the control meant the closing event was never raised at all.
 :::
 
 ### Saying no
@@ -106,7 +106,7 @@ A deferral that is never completed leaves the tab where it is for good. Take one
 Nothing changes for a handler that does not ask for one. With no deferral taken the whole thing stays synchronous, exactly as it was.
 
 :::{.alert .alert-info}
-`TabItemClosing`, the deferral and the veto are on `develop` and ship with the next release. In 2.4.11 there is `TabItemClosingEvent` alone, and it has to answer on the spot.
+**`TabItemClosing`, the deferral and the veto are new in 3.0.** In 2.4.11 there is `TabItemClosingEvent` alone, and it has to answer on the spot.
 :::
 
 ### The command on the control
@@ -122,7 +122,7 @@ Nothing changes for a handler that does not ask for one. With no deferral taken 
 The parameter is the item's `CloseTabCommandParameter` if it has one, otherwise the `MetroTabItem` itself.
 
 :::{.alert .alert-warning}
-When this command is set the control does **not** remove the tab. It runs the command and stops, so taking the item out is yours to do. What changed on `develop` is that the closing event is raised before the command, and a handler that cancels keeps the command from running at all.
+When this command is set the control does **not** remove the tab. It runs the command and stops, so taking the item out is yours to do. The closing event is raised before the command, and a handler that cancels keeps the command from running at all; in 2.4.11 the event is not raised in this case.
 :::
 
 ## TabStripMargin

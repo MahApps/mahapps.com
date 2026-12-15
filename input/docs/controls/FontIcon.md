@@ -88,7 +88,7 @@ There is **no `Symbol` enumeration** in MahApps.Metro. That is a UWP and WinUI A
 `Data` is a `Geometry` with a `GeometryConverter` on it, so the path markup syntax works straight from the attribute. The template puts the path in a `Viewbox` and stretches it uniformly, which means `Width` and `Height`, both **16** to begin with, are what size an icon and `Padding` is the room left around it. The path is filled with `Foreground` and never stroked, so a geometry drawn as an outline comes out solid.
 
 :::{.alert .alert-info}
-`PathIcon` is new on `develop`. In 2.4.11 the same thing was a `ContentControl` carrying `MahApps.Styles.ContentControl.PathIcon` with the geometry as its `Content`, and that style key is gone.
+**`PathIcon` is new in 3.0.** In 2.4.11 the same thing was a `ContentControl` carrying `MahApps.Styles.ContentControl.PathIcon` with the geometry as its `Content`, and that style key is gone. The [migration guide](../guides/migration-to-v3.0#types-that-changed-shape) shows the change.
 :::
 
 ## IconElement
@@ -100,7 +100,7 @@ There is **no `Symbol` enumeration** in MahApps.Metro. That is a UWP and WinUI A
 `InheritsForegroundFromVisualParent` is the read-only property saying whether that is happening. It is `True` while the icon carries no `Foreground` of its own and its two parents differ, which is exactly the case of an icon handed to a control as content. Give the icon a `Foreground` and it stops, and the colour you set is the colour it keeps.
 
 :::{.alert .alert-info}
-`IconElement` was an empty base class in 2.4.11 with `FontIcon` as its only subclass. Both the colour handling and `PathIcon` are new on `develop`.
+`IconElement` was an empty base class in 2.4.11 with `FontIcon` as its only subclass. Both the colour handling and `PathIcon` are new in 3.0.
 :::
 
 ## Related

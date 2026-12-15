@@ -119,7 +119,7 @@ The figure is rendered against a light application theme, which is why `Adapt` m
 ## Shadow
 
 :::{.alert .alert-info}
-New on `develop`.
+**New in 3.0.** It is not in 2.4.11.
 :::
 
 `ShadowEffect` throws a shadow onto whatever the flyout covers. Nothing is thrown until one is set:
@@ -136,7 +136,7 @@ It takes any `Effect`, so a blur or a glow works the same way. `Direction` count
 
 The effect is given to a pane of its own behind the content rather than to the flyout, and that is worth knowing if you are tempted to set `Effect` instead. An effect on a control takes everything inside it through a bitmap on the way to the screen: the text loses ClearType and every frame of the slide costs more to draw. `ShadowEffect` leaves the content alone.
 
-The shadow is drawn inside the window, so it falls on the page rather than past the window edge. [#3306](https://github.com/MahApps/MahApps.Metro/issues/3306) asked for this, and until it shipped the answer was to copy the whole control template.
+The shadow is drawn inside the window, so it falls on the page rather than past the window edge. [#3306](https://github.com/MahApps/MahApps.Metro/issues/3306) asked for this. In 2.4.11 the answer is a copy of the whole control template.
 
 ## Animation and focus
 
@@ -192,10 +192,10 @@ So `IconOverlayBehavior="Flyouts"` does put the icon above one. A modal flyout s
 
 The `FlyoutsControl` lies over the whole window, so a flyout can come in from any side. It paints nothing while every flyout is shut, and a mouse click goes straight through it to the content underneath.
 
-:::{.alert .alert-warning}
-**On .NET 8 and later, in a released version, this leaves nothing in the window reachable for a UI automation tool.** Accessibility Insights, inspect.exe, FlaUInspect and WinAppDriver all ask Windows what sits under the pointer, and that question goes by the box an element occupies rather than by what a click would hit. Point at a button in a `MetroWindow` and the answer is the flyouts control, whatever is actually drawn there. On .NET 7 the same window answers with the button, and so does a plain `Window` on either.
+A UI automation tool such as Accessibility Insights, inspect.exe, FlaUInspect or WinAppDriver asks Windows what sits under the pointer, and that question goes by the box an element occupies rather than by what a click would hit. So the control answers a point only while a flyout is open, and reports itself off screen while none is. An open flyout is found the way it always was. This is [#4454](https://github.com/MahApps/MahApps.Metro/issues/4454).
 
-Fixed on `develop` by [#4454](https://github.com/MahApps/MahApps.Metro/issues/4454): the control answers a point only while a flyout is open, and reports itself off screen while none is. An open flyout is found the way it always was. Until that ships, a tool that picks the element by keyboard focus rather than by pointer gets through.
+:::{.alert .alert-warning}
+**On .NET 8 and later, 2.4.11 leaves nothing in the window reachable for such a tool.** Point at a button in a `MetroWindow` and the answer is the flyouts control, whatever is actually drawn there. On .NET 7 the same window answers with the button, and so does a plain `Window` on either. A tool that picks the element by keyboard focus rather than by pointer gets through.
 :::
 
 ## Related

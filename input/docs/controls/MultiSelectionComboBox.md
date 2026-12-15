@@ -5,7 +5,7 @@ Description: A combo box that keeps more than one answer
 `MultiSelectionComboBox` is a `ComboBox` that holds more than one pick. Everything a `ComboBox` can do it can do, and the properties below come on top.
 
 :::{.alert .alert-info}
-This control is not in 2.4.11. It arrives with the next release and is in the 3.0.0 prereleases.
+**New in 3.0.** It is not in 2.4.11.
 :::
 
 ![The field, the chevron and the list that comes down](images/MultiSelectionComboBox_Numbered.png)
@@ -85,10 +85,6 @@ The default wraps every pick in a nugget. `MahApps.Styles.MultiSelectionComboBox
 The two Windows sets bring their own nuggets along, `MahApps.Styles.MultiSelectionComboBoxSelectedItem.Win10` and `…WinUI` with `…Removable.Win10` and `…Removable.WinUI` beside them, and the set picks the plain one for you. A nugget of those two is a layer over the box rather than a colour of its own, because the box of either set changes its fill under the pointer and again while the list is down, and a nugget in a fixed grey would land on one of those colours.
 
 ### The Windows looks
-
-:::{.alert .alert-info}
-New on `develop`.
-:::
 
 `MahApps.Styles.MultiSelectionComboBox.Win10` and `MahApps.Styles.MultiSelectionComboBox.WinUI` put the control in the look of the [Windows 10](../stylevariants/win10) and the [WinUI](../stylevariants/winui) set. Either one is the combo box of that set holding more than one answer: the same fill, the same frame, the same padding, the same chevron and the same rows in the list that comes down, so the two standing next to each other in a form are the same height and the same colour. The WinUI one rounds its corners and says the focus with the stronger line along its bottom edge.
 

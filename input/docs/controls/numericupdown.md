@@ -16,7 +16,7 @@ Description: A numeric text field with increment and decrement buttons
 
 ## Five controls, one template
 
-**On `develop` there are five of these, one per type.** They share a base class, a template and every property on this page; all that differs is what `Value`, `Minimum`, `Maximum` and `Interval` are. A released version has only `NumericUpDown`.
+**There are five of these, one per type.** They share a base class, a template and every property on this page; all that differs is what `Value`, `Minimum`, `Maximum` and `Interval` are. 2.4.11 has only `NumericUpDown`, and the shared base changes how a style of your own is written, see the end of this page and the [migration guide](../guides/migration-to-v3.0#types-that-changed-shape).
 
 | Control | Value | Use it for |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ The reason to reach for `DecimalUpDown` is that a `double` cannot hold `0.1`. It
 ```
 
 :::{.alert .alert-info}
-**`TimeSpanUpDown` is new on `develop`**, which is [#3718](https://github.com/MahApps/MahApps.Metro/issues/3718). What is typed is read the way the framework reads a `TimeSpan`, so a bare number is a count of days and five minutes are written `0:05`. Both ends stop at `TimeSpan.MinValue` and `TimeSpan.MaxValue` rather than throwing. The properties that only a number has, `NumericInputMode`, `ParsingNumberStyle` and `DecimalPointCorrection`, come along from the shared base and have nothing to say there.
+**`TimeSpanUpDown` is new in 3.0**, which is [#3718](https://github.com/MahApps/MahApps.Metro/issues/3718). What is typed is read the way the framework reads a `TimeSpan`, so a bare number is a count of days and five minutes are written `0:05`. Both ends stop at `TimeSpan.MinValue` and `TimeSpan.MaxValue` rather than throwing. The properties that only a number has, `NumericInputMode`, `ParsingNumberStyle` and `DecimalPointCorrection`, come along from the shared base and have nothing to say there.
 :::
 
 ## The value and its range
@@ -54,7 +54,7 @@ The reason to reach for `DecimalUpDown` is that a `double` cannot hold `0.1`. It
 | `Maximum` | `T` | the type's `MaxValue` |
 | `Interval` | `T` | `1` |
 
-`T` is `double` for `NumericUpDown` and the matching type for each of the other four. In a released version everything here is a `double`. The `Interval` of a `TimeSpanUpDown` starts at one minute rather than at one of whatever a `1` would mean there.
+`T` is `double` for `NumericUpDown` and the matching type for each of the other four. The `Interval` of a `TimeSpanUpDown` starts at one minute rather than at one of whatever a `1` would mean there.
 
 `Value` is **nullable**, so an empty field is a real state rather than zero. Bind to a nullable if the user is allowed to clear it.
 
@@ -147,13 +147,13 @@ The Win10 and WinUI styles already set it to `Left`.
 
 A format such as `X`, `X8` or `{}0x{0:X}` writes letters, and only a hexadecimal parse reads them back. The control therefore follows the format: it sets `ParsingNumberStyle` to `NumberStyles.HexNumber` and adds `NumericInput.Decimal` to the `NumericInputMode` for as long as the format stays hexadecimal.
 
-**This changed on `develop`** with [#4499](https://github.com/MahApps/MahApps.Metro/issues/4499). In a released version there was no way out again: once a hexadecimal format had been set the parsing stayed hexadecimal even after the format changed back, and a typed `10` came out as `16`. On `develop` the control gives back what the format took over. A parsing style or input mode you changed in the meantime is yours and is left alone.
+When the format stops being hexadecimal, the control gives back what the format took over. A parsing style or input mode you changed in the meantime is yours and is left alone. In 2.4.11 the parsing stays hexadecimal once such a format has been set, so after switching back a typed `10` comes out as `16` ([#4499](https://github.com/MahApps/MahApps.Metro/issues/4499)).
 
 ### Without a StringFormat
 
-**This changed on `develop`** with [#3673](https://github.com/MahApps/MahApps.Metro/issues/3673). A value with no format of its own used to go straight to `double.ToString()`, which reaches for an exponent on a small number and, since .NET Core 3.0, writes out every digit a calculation left behind:
+A value with no format of its own is written in plain decimal notation, which changed in 3.0 with [#3673](https://github.com/MahApps/MahApps.Metro/issues/3673). In 2.4.11 it goes straight to `double.ToString()`, which reaches for an exponent on a small number and, since .NET Core 3.0, writes out every digit a calculation left behind:
 
-| Value | A released version | `develop` |
+| Value | 2.4.11 | 3.0 |
 | --- | --- | --- |
 | `0.00005` | `5E-05` | `0.00005` |
 | `0.1 + 0.2` | `0.30000000000000004` | `0.3` |

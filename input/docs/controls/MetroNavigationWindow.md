@@ -41,16 +41,10 @@ All seven of the `Frame`'s navigation events are re-raised on the window, so you
 
 `PageContent` is a read-only property holding whatever the frame currently shows, updated after every navigation.
 
+The title comes from `(e.Content as Page)?.Title`, so content that is not a `Page`, such as a `UserControl`, navigates fine and leaves the title empty.
+
 :::{.alert .alert-warning}
-**Navigate to a `Page`, not to anything else.** `Navigate` accepts `object`, but the window's `Navigated` handler casts the result without checking:
-
-```csharp
-PART_Title.Content = ((Page)PART_Frame.Content).Title;
-```
-
-Navigating to a `UserControl`, or to a URI whose root is not a `Page`, therefore throws an `InvalidCastException` from inside the handler rather than failing gracefully.
-
-This is **fixed on `develop`** — the line is now `(e.Content as Page)?.Title` — so it ships repaired with the next release. Until then, wrap non-`Page` content in a `Page`.
+**In 2.4.11, navigate to a `Page` and nothing else.** The `Navigated` handler there casts the content to `Page` without checking, so a `UserControl`, or a URI whose root is not a `Page`, throws an `InvalidCastException` from inside the handler. Wrap such content in a `Page`.
 :::
 
 ## The content property is the overlay, not the page
@@ -77,9 +71,9 @@ That is useful for a busy indicator or a dimming layer that has to survive navig
 The content is hosted in a `Frame`, and a `Frame` is a boundary for **both** property value inheritance and resource lookup. A `Page` inside it will not see resources you merged into the window's own `Resources`, nor inherit values like `Foreground` from the window. Put shared resources in `App.xaml` instead.
 :::
 
-## Coming in the next release
+## The navigation bar
 
-`develop` reworks the navigation bar, and none of this is in 2.4.11:
+Three members control the bar itself:
 
 | | |
 | --- | --- |
@@ -88,6 +82,10 @@ The content is hosted in a `Frame`, and a `Frame` is a boundary for **both** pro
 | `GoHome()` | navigates back to the first entry and clears the history behind it |
 
 `GoHome()` removes back entries until one remains and then goes back to it, with the `Navigated` handler detached while it unwinds so the intermediate steps do not fire events.
+
+:::{.alert .alert-info}
+**New in 3.0.** None of the three is in 2.4.11.
+:::
 
 ## Related
 

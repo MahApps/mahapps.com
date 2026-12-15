@@ -71,14 +71,9 @@ Note the two defaults that bind back to the control: `HeaderBackground` follows 
 
 The header is presented by a [ContentControlEx](contentcontrolex), so `ControlsHelper.ContentCharacterCasing` and `ControlsHelper.RecognizesAccessKey` work on it too.
 
-## The layout is fixed — for now
+## Layout
 
-In a released version the template is a two-row `Grid`: header on top, content below, always. There is no way to put the header beside the content.
-
-:::{.alert .alert-info}
-**Two additions are on `develop` and ship with the next release.** They are not in 2.4.11, and older documentation listed the first of them as though it already existed.
-
-**`Orientation`** — an `Orientation` property defaulting to `Vertical`, where `Vertical` keeps the header above the content and `Horizontal` puts it beside:
+`Orientation` decides where the header goes. It defaults to `Vertical`, which keeps the header above the content, and `Horizontal` puts it beside:
 
 ```xml
 <mah:MetroHeader Header="Display name" Orientation="Horizontal">
@@ -94,7 +89,8 @@ headerPresenter.Visibility = string.IsNullOrEmpty(headerText)
     : Visibility.Visible;
 ```
 
-Until then, an empty header still occupies its row plus the 2px `HeaderMargin`.
+:::{.alert .alert-info}
+**Both are new in 3.0.** In 2.4.11 the template is a two-row `Grid` with the header always on top, and an empty header still occupies its row plus the 2px `HeaderMargin`.
 :::
 
 ## Accessibility

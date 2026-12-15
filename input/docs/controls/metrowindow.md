@@ -49,7 +49,7 @@ A normal border is `BorderBrush` plus `BorderThickness`, inherited from `Window`
 ![A window with a glow](images/metrowindow_glow.png)
 
 :::{.alert .alert-warning}
-**The glow is a colour now, not a brush.** `GlowBrush` and `NonActiveGlowBrush` were in 2.4.11; on `develop` they are `GlowColor` and `NonActiveGlowColor`, which came along when the window moved onto ControlzEx's `WindowChromeWindow`. Reach for a `MahApps.Colors.…` key rather than a `MahApps.Brushes.…` one, and set the colour to `{x:Null}` to take the glow away.
+**The glow is a colour, not a brush.** 2.4.11 has `GlowBrush` and `NonActiveGlowBrush`; 3.0 has `GlowColor` and `NonActiveGlowColor`, which came along when the window moved onto ControlzEx's `WindowChromeWindow`. Reach for a `MahApps.Colors.…` key rather than a `MahApps.Brushes.…` one, and set the colour to `{x:Null}` to take the glow away. The [migration guide](../guides/migration-to-v3.0#the-window) lists this with the other window changes.
 :::
 
 :::{.alert .alert-info}
@@ -161,7 +161,7 @@ A right click is left to the template, so an icon of your own can bring a menu o
 Where the template has none, the right click falls back to the system menu, which is what Windows does on an icon, and `ShowSystemMenuOnRightClick` turns that off.
 
 :::{.alert .alert-warning}
-**In a released version the system menu takes the right click either way**, so a menu in the template never gets its turn. Fixed on `develop` by [#4488](https://github.com/MahApps/MahApps.Metro/issues/4488).
+**In 2.4.11 the system menu takes the right click either way**, so a menu in the template never gets its turn. That changed in 3.0 with [#4488](https://github.com/MahApps/MahApps.Metro/issues/4488).
 :::
 
 ## Flyouts and dialogs
@@ -180,11 +180,11 @@ Where the template has none, the right click falls back to the system menu, whic
 
 The four overlay-behaviour properties — `LeftWindowCommandsOverlayBehavior`, `RightWindowCommandsOverlayBehavior`, `WindowButtonCommandsOverlayBehavior` and `IconOverlayBehavior` — decide what stays visible above an open flyout. They are documented with their defaults on the [Flyouts](flyouts) page.
 
-`InfoBars` takes an `InfoBarsControl` whose [info bars](infobar) lie over the top of the content, under the title bar and under the flyouts, the overlay and the dialogs. It is new on `develop` and not in 2.4.11.
+`InfoBars` takes an `InfoBarsControl` whose [info bars](infobar) lie over the top of the content, under the title bar and under the flyouts, the overlay and the dialogs. It is new in 3.0 and not in 2.4.11.
 
 ## A WindowsFormsHost over a dialog
 
-**New on `develop`** with [#3849](https://github.com/MahApps/MahApps.Metro/issues/3849).
+**New in 3.0** with [#3849](https://github.com/MahApps/MahApps.Metro/issues/3849).
 
 A `WindowsFormsHost`, a `WebBrowser`, anything built on `HwndHost` is a window of its own sitting on top of yours. It paints over the WPF content around it whatever the z order says, so a dialog or a flyout drawn over it is cut in half. There is nothing to arrange your way out of, and it is a WPF thing rather than a MahApps one.
 
@@ -240,7 +240,7 @@ public MainWindow()
 It has no dependency on the configuration system, and it behaves the same on every target framework. Writing your own implementation is a small interface away if you would rather keep the placement in a database or next to the rest of your own settings.
 
 :::{.alert .alert-info}
-`WindowPlacementFileSettings` is on `develop` and ships with the next release. In a released version, write the interface yourself, it is `Placement`, `Reload`, `Save`, `Upgrade`, `UpgradeSettings` and `Reset`.
+**`WindowPlacementFileSettings` is new in 3.0.** In 2.4.11, write the interface yourself, it is `Placement`, `Reload`, `Save`, `Upgrade`, `UpgradeSettings` and `Reset`.
 :::
 
 `IsWindowDraggable` is what [MetroThumbContentControl](metrothumbcontentcontrol) checks — the title bar is one of those, and dragging it is what moves the window.

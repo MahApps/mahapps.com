@@ -95,10 +95,10 @@ A storyboard that cannot run on the badge container — one targeting a property
 
 The badge is a mark on whatever the control wraps, so it belongs to that thing rather than standing beside it.
 
-:::{.alert .alert-info}
-**In a released version the badge arrives as a stray piece of text next to the content**, with nothing tying the two together. A reader announces the inbox button and, somewhere after it, a lone "3".
+The control hands the badge over as the status of what it wraps, which is what `ItemStatus` is for, and says it is a group holding that content. A reader then has the count and the button in one place. Nothing about the drawing changes.
 
-On `develop` the control hands the badge over as the status of what it wraps, which is what `ItemStatus` is for, and says it is a group holding that content. A reader then has the count and the button in one place. Nothing about the drawing changes.
+:::{.alert .alert-info}
+**In 2.4.11 the badge arrives as a stray piece of text next to the content**, with nothing tying the two together. A reader announces the inbox button and, somewhere after it, a lone "3".
 :::
 
 ## BadgePlacementMode
@@ -108,5 +108,5 @@ Eight values, all shown in the first figure: `TopLeft`, `Top`, `TopRight`, `Righ
 The corner modes put the badge outside the control's corner; the edge modes centre it on that edge. Either way the badge hangs over the edge by half its own size, and a `Badged` asks for no more room than its content needs, so the badge is outside anything the layout knows about. Next to something else it will overlap. A margin on the `Badged` is what keeps the two apart.
 
 :::{.alert .alert-info}
-On `develop` a badge on a tab header is no longer cut in half. A `Badged` takes no layout clip of its own any more, and the host that carries a tab header rounds the way the grid around it does. Between them those were what did it: the header asking for a tenth of a pixel more than the rounding handed out was enough for WPF to clip it, and a clip takes the whole overhanging badge with it. Which header it happened to came down to where the caption landed, which is why [#2994](https://github.com/MahApps/MahApps.Metro/issues/2994) reads as though it picked its victims at random. A container that clips on purpose still clips.
+A badge on a tab header stays whole. A `Badged` takes no layout clip of its own, and the host that carries a tab header rounds the way the grid around it does. In 2.4.11 those two cut the badge in half: the header asking for a tenth of a pixel more than the rounding handed out was enough for WPF to clip it, and a clip takes the whole overhanging badge with it. Which header it happened to came down to where the caption landed, which is why [#2994](https://github.com/MahApps/MahApps.Metro/issues/2994) reads as though it picked its victims at random. A container that clips on purpose still clips.
 :::

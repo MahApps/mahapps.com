@@ -9,7 +9,7 @@ Description: The clock face from the picker drop-down, on its own
 ```
 
 :::{.alert .alert-info}
-**`AnalogClock` is new on `develop`** and is in neither 2.4.11 nor the 3.0 release candidate. Before it, the face was markup in the middle of the shared picker template, so the only way at it was a copy of that template — which is what [#4514](https://github.com/MahApps/MahApps.Metro/issues/4514) was about.
+**New in 3.0.** It is not in 2.4.11. Before it, the face was markup in the middle of the shared picker template, so the only way at it was a copy of that template — which is what [#4514](https://github.com/MahApps/MahApps.Metro/issues/4514) was about.
 :::
 
 ## What it shows

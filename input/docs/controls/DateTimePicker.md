@@ -17,18 +17,18 @@ Description: A date and time picker with a calendar and a clock
 | Property | Type | |
 | --- | --- | --- |
 | `SelectedDateTime` | `DateTime?` | the whole value, date and time together |
-| `SelectedTime` | `TimeSpan?` | the time half of it, without the day (on `develop`) |
+| `SelectedTime` | `TimeSpan?` | the time half of it, without the day (new in 3.0) |
 | `SelectedTimeFormat` | `TimePickerFormat` | `Long` (14:30:00), the default, or `Short` (14:30) |
-| `SelectedDateTimeFormat` | `string` | a format of your own, which overrules the two enums (on `develop`) |
+| `SelectedDateTimeFormat` | `string` | a format of your own, which overrules the two enums (new in 3.0) |
 | `Culture` | `CultureInfo` | formatting and the twelve- or twenty-four-hour clock |
 | `IsReadOnly` | `bool` | |
 
-`SelectedDateTime` is the one to bind. There is no pair of date and time properties, a `DateTimePicker` is one value, which is the point of it. What `develop` adds is `SelectedTime`, that value's time of day on its own: it reads out of the selection and writes back onto the day already in it, which the [TimePicker](timepicker) page covers in full.
+`SelectedDateTime` is the one to bind. There is no pair of date and time properties, a `DateTimePicker` is one value, which is the point of it. Beside it sits `SelectedTime`, that value's time of day on its own: it reads out of the selection and writes back onto the day already in it, which the [TimePicker](timepicker) page covers in full.
 
 With no `Culture` the control follows the thread's culture, and a `Language` set on it or passed down from further up wins over that.
 
 :::{.alert .alert-warning}
-In a released version the thread is never asked. Without a `Culture` the picker goes by `Language`, which starts out at `en-US` however the thread is set, so a picker nobody said anything to shows `3/17/2026 2:35:00 PM` on a German machine while the `DatePicker` beside it shows `17.03.2026`. Set `Culture` and it behaves. Fixed on `develop`, which is [#4064](https://github.com/MahApps/MahApps.Metro/issues/4064).
+In 2.4.11 the thread is never asked. Without a `Culture` the picker goes by `Language`, which starts out at `en-US` however the thread is set, so a picker nobody said anything to shows `3/17/2026 2:35:00 PM` on a German machine while the `DatePicker` beside it shows `17.03.2026`. Set `Culture` and it behaves there too. This is [#4064](https://github.com/MahApps/MahApps.Metro/issues/4064).
 :::
 
 `DateTimePicker` also takes over the `DatePicker` properties for the calendar half: `DisplayDate`, `DisplayDateStart`, `DisplayDateEnd`, `FirstDayOfWeek`, `IsTodayHighlighted` and `SelectedDateFormat`.
@@ -39,7 +39,7 @@ The style sets `IsTodayHighlighted="True"`, so today's date is filled in the acc
 
 ## The format
 
-`SelectedTimeFormat` and `SelectedDateFormat` choose between the culture's short and long patterns, and in a released version that is the whole choice. `SelectedDateTimeFormat` says it outright:
+`SelectedTimeFormat` and `SelectedDateFormat` choose between the culture's short and long patterns, and in 2.4.11 that is the whole choice. `SelectedDateTimeFormat` says it outright:
 
 ```xml
 <mah:DateTimePicker SelectedDateTimeFormat="dd.MM.yyyy HH:mm"
@@ -51,7 +51,7 @@ It is a [custom date and time format string](https://learn.microsoft.com/dotnet/
 What the user types is read back through the same format first, so a value the picker wrote itself always parses. That matters wherever the culture would make something else of the text: with `Culture="en-US"` and the format above, `03.04.2026` is the third of April going in and the third of April coming back, not the fourth of March. Anything else the culture can still make sense of is accepted as before, so a format costs nothing in what may be typed.
 
 :::{.alert .alert-info}
-**`SelectedDateTimeFormat` is new on `develop`**, which is [#4644](https://github.com/MahApps/MahApps.Metro/issues/4644). It is in neither 2.4.11 nor the 3.0 release candidate. There, the way to a format of your own is a `CultureInfo` with its patterns bent into shape:
+**`SelectedDateTimeFormat` is new in 3.0**, which is [#4644](https://github.com/MahApps/MahApps.Metro/issues/4644). In 2.4.11 the way to a format of your own is a `CultureInfo` with its patterns bent into shape:
 
 ```csharp
 var ci = new CultureInfo("de-DE");
@@ -72,9 +72,9 @@ That reaches the drop-down and the twelve- or twenty-four-hour clock as well, so
 | `Orientation` | `Orientation` | `Horizontal` | calendar beside the clock, or above it |
 | `IsNowButtonVisible` | `bool` | `True` | the button that sets the picker to the here and now |
 | `NowButtonContent` | `object` | `Now` | what that button says |
-| `ClockSize` | `double` | `120` | how large the face is drawn (on `develop`) |
-| `ClockStyle` | `Style` | `null` | the look of the clock (on `develop`) |
-| `PopupStyle` | `Style` | the built-in one | the drop-down itself (on `develop`) |
+| `ClockSize` | `double` | `120` | how large the face is drawn (new in 3.0) |
+| `ClockStyle` | `Style` | `null` | the look of the clock (new in 3.0) |
+| `PopupStyle` | `Style` | the built-in one | the drop-down itself (new in 3.0) |
 
 `TimePartVisibility` is a flags enum — `Hour`, `Minute`, `Second`, plus `HourMinute` and `All`. Seconds are off by default in both places:
 
@@ -91,7 +91,7 @@ That reaches the drop-down and the twelve- or twenty-four-hour clock as well, so
 Each has a matching `HoursItemStringFormat`, `MinutesItemStringFormat` and `SecondsItemStringFormat` for how the entries are written.
 
 :::{.alert .alert-info}
-**The clock is a control of its own on `develop`**, [AnalogClock](analogclock), and `ClockSize`, `ClockStyle` and `PopupStyle` are the three properties that reach it and the popup around it without a copy of the template. [#4514](https://github.com/MahApps/MahApps.Metro/issues/4514), written up on [the TimePicker page](timepicker#reaching-into-the-drop-down).
+**The clock is a control of its own**, [AnalogClock](analogclock), and `ClockSize`, `ClockStyle` and `PopupStyle` are the three properties that reach it and the popup around it without a copy of the template. [#4514](https://github.com/MahApps/MahApps.Metro/issues/4514), written up on [the TimePicker page](timepicker#reaching-into-the-drop-down).
 :::
 
 ## The Now button
@@ -109,29 +109,34 @@ Under the calendar and the clock sits a button that puts the picker on the curre
 ```
 
 :::{.alert .alert-info}
-**The button is new on `develop`.** It is in neither 2.4.11 nor the 3.0 release candidate, and it arrives visible, which is [#4153](https://github.com/MahApps/MahApps.Metro/issues/4153). A drop-down that has always shown nothing but a calendar and a clock will have a button beneath them once that ships, so a layout with no room to spare wants `IsNowButtonVisible="False"`.
+**The button is new in 3.0** and arrives visible, which is [#4153](https://github.com/MahApps/MahApps.Metro/issues/4153). A drop-down that showed nothing but a calendar and a clock in 2.4.11 now has a button beneath them, so a layout with no room to spare wants `IsNowButtonVisible="False"`.
 :::
 
 ## Two nicer alternatives
 
-The built-in drop-down puts the accent-banded [Calendar](../styles/calendar) next to the clock. This site ships two drop-in dictionaries that give the picker the same treatment as the [calendar variants](../styles/calendar): a rounded Fluent look and a square Windows 10 one.
+The built-in drop-down puts the accent-banded [Calendar](../styles/calendar) next to the clock. The [Windows 10](../stylevariants/win10) and the [WinUI](../stylevariants/winui) sets give the picker the same treatment as the [calendar variants](../styles/calendar): a square Windows 10 look and a rounded Fluent one, for the field, the time selection and the calendar beside it. Both sets carry both pickers and both calendars, so merging `Styles/Win10/Controls.xaml` or `Styles/WinUI/Controls.xaml` is all there is to do ([#4514](https://github.com/MahApps/MahApps.Metro/issues/4514) and the calendars after it). A single picker takes the look by key:
 
-:::{.alert .alert-info}
-**On `develop` the whole of it comes with the library**, the field, the time selection and the calendar beside it. The Windows 10 and the WinUI sets carry both pickers and both calendars under these same keys, so merging `Styles/Win10/Controls.xaml` or `Styles/WinUI/Controls.xaml` is all there is to do ([#4514](https://github.com/MahApps/MahApps.Metro/issues/4514) and the calendars after it). What follows is for 2.4.11 and the release candidate.
-:::
+| | |
+| --- | --- |
+| `MahApps.Styles.DateTimePicker.Win10` | square, with the square Win10 calendar |
+| `MahApps.Styles.DateTimePicker.WinUI` | rounded, with the rounded WinUI calendar |
+
+`MahApps.Styles.TimePicker.Win10` and `MahApps.Styles.TimePicker.WinUI` are the same for the [TimePicker](timepicker). Each also brings the modern time selection described [below](#a-modern-time-selection).
 
 Two habits came with the pickers of those two sets, both of them what the [TextBox](../styles/textbox) of the same set already did. The clear button is there only while the caret is in the field and something is written in it, the way a UWP box shows its delete button, which is `TextBoxHelper.ClearTextButtonFollowsFocus`. And a picker that is switched off says so with the disabled colours of its set instead of with a veil drawn over it, which is `ControlsHelper.DisabledVisualElementVisibility` set to `Collapsed` along with `ControlsHelper.DisabledBorderBrush`. The Metro picker asks for neither and looks the way it always has.
 
 ![The built-in field, the Win10 one and the WinUI one](images/datetimepicker-variants.png)
 
-| | | |
-| --- | --- | --- |
-| **[`Controls.DateTimePicker.Win10.xaml`](../../assets/xaml/Controls.DateTimePicker.Win10.xaml)** | `MahApps.Styles.DateTimePicker.Win10` | square, with the square Win10 calendar |
-| **[`Controls.DateTimePicker.WinUI.xaml`](../../assets/xaml/Controls.DateTimePicker.WinUI.xaml)** | `MahApps.Styles.DateTimePicker.WinUI` | rounded, with the rounded WinUI calendar |
+The drop-down carries the whole calendar variant with it:
 
-Each also brings the modern time selection described [below](#a-modern-time-selection).
+![The WinUI drop-down](images/datetimepicker-dropdown-winui.png)
 
-Each needs the matching calendar dictionary merged first:
+![The Win10 drop-down](images/datetimepicker-dropdown-win10.png)
+
+The frame of the drop-down takes `ControlsHelper.CornerRadius` from the control, and the grid inside it clips the calendar and the clock along those corners, so the field and its drop-down carry the same ones ([#4582](https://github.com/MahApps/MahApps.Metro/issues/4582)). The `ComboBox` popups behind the hour and minute lists are clipped to their corners the same way. The background and border colour of the drop-down are still `MahApps.Brushes.Control.Background` and `.Border`. Those are keys, not template bindings, so changing them for one picker alone means putting the two keys into a resource dictionary near it.
+
+:::{.alert .alert-info}
+**In 2.4.11 neither set exists.** This site has two drop-in dictionaries for it under the same keys, [`Controls.DateTimePicker.Win10.xaml`](../../assets/xaml/Controls.DateTimePicker.Win10.xaml) and [`Controls.DateTimePicker.WinUI.xaml`](../../assets/xaml/Controls.DateTimePicker.WinUI.xaml). Each needs the matching calendar dictionary merged first:
 
 ```xml
 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
@@ -144,31 +149,7 @@ Each needs the matching calendar dictionary merged first:
 <Style BasedOn="{StaticResource MahApps.Styles.TimePicker.WinUI}" TargetType="{x:Type mah:TimePicker}" />
 ```
 
-The drop-down then carries the whole calendar variant with it:
-
-![The WinUI drop-down](images/datetimepicker-dropdown-winui.png)
-
-![The Win10 drop-down](images/datetimepicker-dropdown-win10.png)
-
-Both are **styles, not replacement templates**. Everything they change is something the built-in template already exposes — `ControlsHelper.CornerRadius` for the field, `CalendarStyle` for the drop-down, `MinHeight` and `Padding` — so they keep working when the library's template changes underneath them. That is also their limit.
-
-:::{.alert .alert-warning}
-**The drop-down frame stays square in a released version, and neither variant can help it.** `PART_PopupBorder` in the picker template is written as
-
-```xml
-<Border x:Name="PART_PopupBorder"
-        Background="{DynamicResource MahApps.Brushes.Control.Background}"
-        BorderBrush="{DynamicResource MahApps.Brushes.Control.Border}"
-        BorderThickness="1">
-```
-
-with no `CornerRadius`, so rounding the field leaves the drop-down below it square. That is what the WinUI figure above shows, and it is the one thing that keeps the variant from being finished.
-
-It is **fixed on `develop`** by [#4582](https://github.com/MahApps/MahApps.Metro/issues/4582): the border takes `ControlsHelper.CornerRadius` from the control and the grid inside it clips the calendar and the clock along those corners, so the field and its drop-down carry the same ones. Until that ships, the only way to round the popup is a replacement template.
-
-Its background and border colour are still `MahApps.Brushes.Control.Background` and `.Border`. Those are keys, not template bindings, so changing them for one picker alone still means putting the two keys into a resource dictionary near it.
-
-The `ComboBox` popup behind the hour and minute lists had the same shape and is **already fixed on `develop`**: its `PopupBorder` carries a `CornerRadius` and clips its content to it. In a released version those little lists are still square.
+Both are plain styles, and the 2.4.11 template gives the drop-down frame and the hour and minute lists no `CornerRadius`, so below a rounded field both stay square.
 :::
 
 ## A modern time selection
@@ -189,7 +170,7 @@ The Win10 variant is the same row — the two only part company inside the open 
 
 The hour, minute, second and AM/PM lists are ordinary `ComboBox`es with **no `Style` of their own**, so the only way to reach them is an implicit `ComboBox` style. Putting one in the application's resources would restyle every other `ComboBox` in the application, which is far too blunt.
 
-The way out is `Style.Resources`. Resource lookup from inside a template walks up to the templated parent's style, so an implicit style declared there is found by the drop-down and by nothing else:
+The way out is `Style.Resources`. Resource lookup from inside a template walks up to the templated parent's style, so an implicit style declared there is found by the drop-down and by nothing else. This is the WinUI style of the 2.4.11 dictionary above; the one in the library is built the same way:
 
 ```xml
 <Style x:Key="MahApps.Styles.DateTimePicker.WinUI"
@@ -210,7 +191,7 @@ The `Label` entry is the `:` between the columns, which has no style of its own 
 That is the whole mechanism, and it is worth knowing for any control whose template contains unstyled children.
 
 :::{.alert .alert-info}
-The selected row is a rounded pill only because the dictionary carries a small `ComboBoxItem` template: in a released version the stock item's `Border` has no `CornerRadius` binding, so a setter alone cannot round it. That was fixed on `develop` by [#4288](https://github.com/MahApps/MahApps.Metro/issues/4288) — `ComboBoxItem` now binds `ControlsHelper.CornerRadius` — so once that ships, the little template can go and one setter will do.
+`ComboBoxItem` binds `ControlsHelper.CornerRadius`, so one setter rounds the selected row into a pill ([#4288](https://github.com/MahApps/MahApps.Metro/issues/4288)). In 2.4.11 the stock item's `Border` has no such binding, which is why the 2.4.11 dictionaries above carry a small `ComboBoxItem` template of their own.
 
 A true WinUI **looping selector** stays out of reach either way: the columns scrolling under a fixed highlight band, with an accept/dismiss row beneath, need code to keep the selection centred. A resource dictionary cannot do it.
 :::
@@ -257,7 +238,7 @@ private void OnDateTimeValidationError(object sender, DateTimeValidationErrorEve
 It is a routed event, so a form can listen once further up the tree instead of on every picker it holds. An emptied field raises nothing: clearing a date is a thing somebody meant to do.
 
 :::{.alert .alert-info}
-**`DateTimeValidationError` is new on `develop`**, which is [#4645](https://github.com/MahApps/MahApps.Metro/issues/4645). It is in neither 2.4.11 nor the 3.0 release candidate, where there is nothing to hook at all: the value goes, the field is overwritten, and a typo and a deliberately emptied field look exactly alike from the outside.
+**`DateTimeValidationError` is new in 3.0**, which is [#4645](https://github.com/MahApps/MahApps.Metro/issues/4645). In 2.4.11 there is nothing to hook at all: the value goes, the field is overwritten, and a typo and a deliberately emptied field look exactly alike from the outside.
 :::
 
 ## Related

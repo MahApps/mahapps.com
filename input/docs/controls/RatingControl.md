@@ -5,7 +5,7 @@ Description: Stars to rate with, in the Metro, the Windows 10 and the WinUI look
 `RatingControl` is the RatingControl of WinUI for WPF: a row of stars the user clicks to give a rating, with an optional caption after it.
 
 :::{.alert .alert-info}
-**`RatingControl` is new on `develop`.** It is not in 2.4.11.
+**New in 3.0.** It is not in 2.4.11.
 :::
 
 ```xml
