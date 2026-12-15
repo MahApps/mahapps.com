@@ -54,7 +54,7 @@ The indicator is a template binding as well, so `Foreground` paints the determin
 **In 2.4.11 `Foreground` does nothing on a `ProgressBar`.** The template fills both the indicator and the stripes from `{DynamicResource MahApps.Brushes.Progress}` rather than from a template binding, so any value you set is dead. Fixed in 3.0 by [#4579](https://github.com/MahApps/MahApps.Metro/issues/4579); see [what changed without telling you](../guides/migration-to-v3.0#what-changed-without-telling-you).
 :::
 
-![Foreground has no effect; replacing the brush resource does](images/progressbar-brushes.png)
+![The default bar, one with Foreground set and one with the brush resource replaced](images/progressbar-brushes.png)
 
 A `MahApps.Brushes.Progress` of your own in the resources of a bar recolours it too, and in 2.4.11 that is the only way:
 

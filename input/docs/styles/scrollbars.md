@@ -70,7 +70,7 @@ Four resources, all `12` by default, and a consistent change needs all four:
 The first two are the thickness of the bar itself; the other two size the arrow buttons. Override only the first pair and the bar gets wider while the arrows stay small in the middle of it.
 
 :::{.alert .alert-info}
-**The default is `12` in 3.0 and was `14` in 2.4.11.** The figure above is 2.4.11, so its default bar is the wider one. Nothing else about the four resources changed.
+**The default was `14` in 2.4.11.** Nothing else about the four resources changed.
 :::
 
 The vertical template also overrides `SystemParameters.VerticalScrollBarButtonHeightKey` to `50` inside the track, which is what `Track` uses as the minimum thumb length — so a vertical thumb never shrinks below 50 units however long the content is. The horizontal template sets no equivalent.

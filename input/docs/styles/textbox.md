@@ -158,7 +158,7 @@ That second one is a nicety worth knowing about: this is enough to get both.
 
 `RichTextBox` gets the same treatment, one implicit style matching the `TextBox` look, `MahApps.Styles.RichTextBox`.
 
-![The two RichTextBox styles](images/textbox-richtextbox.png)
+![A RichTextBox, plain and with the clear button](images/textbox-richtextbox.png)
 
 It has the two Windows looks as well, `MahApps.Styles.RichTextBox.Win10` and `MahApps.Styles.RichTextBox.WinUI`. Each one is the text box of its look with a document in it, keeping the scrollbars a document needs and the room for as many lines as the box is given. UWP draws no button at all on its rich box, so the one there is the clear button of the library: it wears the chrome the text box hands its own button and comes and goes with the caret the way that one does.
 

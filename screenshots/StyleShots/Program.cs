@@ -67,7 +67,6 @@ namespace StyleShots
                         _ = typeof(MahApps.Metro.IconPacks.PackIconMaterial);
                         _ = typeof(MahApps.Metro.IconPacks.PackIconEntypo);
 
-                        LoadExtraStyles();
                         await StyleVariantFiguresAsync();
                         await MetroWindowFiguresAsync();
                         await WindowCommandsFiguresAsync();
@@ -201,8 +200,7 @@ namespace StyleShots
             await CaptureAsync("styles", "textbox-styles",
                 Showcase(
                     ("implicit style", Xaml(@"<TextBox Width=""190"" Text=""metro"" />")),
-                    ("MahApps.Styles.TextBox.Button",
-                        Xaml(@"<TextBox Width=""190"" Style=""{StaticResource MahApps.Styles.TextBox.Button}"" Text=""metro"" />")),
+                    ("ClearTextButton", Xaml(@"<TextBox Width=""190"" mah:TextBoxHelper.ClearTextButton=""True"" Text=""metro"" />")),
                     ("MahApps.Styles.TextBox.Search",
                         Xaml(@"<TextBox Width=""190"" Style=""{StaticResource MahApps.Styles.TextBox.Search}"" Text=""metro"" />"))));
 
@@ -212,8 +210,8 @@ namespace StyleShots
                         Xaml(@"<RichTextBox Width=""210"" Height=""70"">
                                  <FlowDocument><Paragraph>Rich text</Paragraph></FlowDocument>
                                </RichTextBox>")),
-                    ("MahApps.Styles.RichTextBox.Button",
-                        Xaml(@"<RichTextBox Width=""210"" Height=""70"" Style=""{StaticResource MahApps.Styles.RichTextBox.Button}"">
+                    ("ClearTextButton",
+                        Xaml(@"<RichTextBox Width=""210"" Height=""70"" mah:TextBoxHelper.ClearTextButton=""True"">
                                  <FlowDocument><Paragraph>Rich text</Paragraph></FlowDocument>
                                </RichTextBox>"))));
 
@@ -287,35 +285,6 @@ namespace StyleShots
                                 <RadioButton {0} Content=""Small"" />
                                 <RadioButton Margin=""0 8 0 0"" {0} Content=""Medium"" IsChecked=""True"" />
                                 <RadioButton Margin=""0 8 0 0"" {0} Content=""Large"" />";
-
-        // The WinUI calendar dictionary is loaded from the file the docs page
-        // links to, rather than restated here, so the figure cannot show
-        // something the reader would not get by using that file.
-        private static void LoadExtraStyles()
-        {
-            // The dictionaries the documentation ships as drop-in alternatives.
-            // Controls.Calendar.Win10.xaml merges the WinUI one, so loading it
-            // brings both calendar families in; the scrollbar pair is separate.
-            foreach (var file in new[]
-                     {
-                         "Controls.Calendar.Win10.xaml",
-                         "Controls.DateTimePicker.WinUI.xaml",
-                         "Controls.DateTimePicker.Win10.xaml",
-                         "Controls.ScrollBar.WinUI.xaml",
-                         "Controls.ScrollBar.Win10.xaml"
-                     })
-            {
-                var path = Path.GetFullPath(Path.Combine("input", "assets", "xaml", file));
-                if (!File.Exists(path))
-                {
-                    Console.WriteLine($"NOTE: {file} not found, the figures that need it will be skipped. Run from the repository root.");
-                    continue;
-                }
-
-                Application.Current.Resources.MergedDictionaries.Add(
-                    new ResourceDictionary { Source = new Uri(path, UriKind.Absolute) });
-            }
-        }
 
         private static async Task CalendarFiguresAsync()
         {
@@ -407,10 +376,8 @@ namespace StyleShots
                     ("Button.Square.Accent", Xaml(@"<Button Width=""110"" Style=""{StaticResource MahApps.Styles.Button.Square.Accent}"" Content=""Save"" />")),
                     ("Button.Square.Highlight", Xaml(@"<Button Width=""110"" Style=""{StaticResource MahApps.Styles.Button.Square.Highlight}"" Content=""Save"" />"))));
 
-            await CaptureAsync("styles", "buttons-metrosquare",
-                Showcase(
-                    ("Button.MetroSquare", Xaml(@"<Button Width=""130"" Style=""{StaticResource MahApps.Styles.Button.MetroSquare}"" Content=""Save"" />")),
-                    ("Button.MetroSquare.Accent", Xaml(@"<Button Width=""130"" Style=""{StaticResource MahApps.Styles.Button.MetroSquare.Accent}"" Content=""Save"" />"))));
+            // buttons-metrosquare shows a 2.4.11 style that 3.0 removed. The
+            // figure stays as it was rendered from 2.4.11 and is not redrawn.
 
             await CaptureAsync("styles", "buttons-circle-flat",
                 Showcase(
@@ -450,9 +417,8 @@ namespace StyleShots
                                          <TextBlock FontFamily=""Segoe MDL2 Assets"" FontSize=""18"" Text=""&#xE734;"" />
                                        </ToggleButton>")),
                     ("a Path instead of a glyph", Xaml(@"<ToggleButton Width=""48"" Height=""48"" IsChecked=""True"" Style=""{StaticResource MahApps.Styles.ToggleButton.Circle}"">
-                                                           <ContentControl Width=""20"" Height=""20""
-                                                                           Content=""M12,2L15,9L22,9L16,14L18,21L12,17L6,21L8,14L2,9L9,9Z""
-                                                                           Style=""{DynamicResource MahApps.Styles.ContentControl.PathIcon}"" />
+                                                           <mah:PathIcon Width=""20"" Height=""20""
+                                                                         Data=""M12,2L15,9L22,9L16,14L18,21L12,17L6,21L8,14L2,9L9,9Z"" />
                                                          </ToggleButton>"))));
         }
 
@@ -1539,8 +1505,7 @@ namespace StyleShots
                     (@"Dark, the default", await Small(ThemedFlyout("Dark"))),
                     (@"Light", await Small(ThemedFlyout("Light"))),
                     (@"Adapt", await Small(ThemedFlyout("Adapt"))),
-                    (@"Inverse", await Small(ThemedFlyout("Inverse"))),
-                    (@"Accent", await Small(ThemedFlyout("Accent")))));
+                    (@"Inverse", await Small(ThemedFlyout("Inverse")))));
 
             await CaptureAsync("controls", "flyout-modal",
                 Showcase(
@@ -2758,7 +2723,7 @@ namespace StyleShots
 
             await CaptureAsync("styles", "scrollbars-size",
                 Showcase(
-                    ("14, the default", ScrollBox(string.Empty)),
+                    ("12, the default", ScrollBox(string.Empty)),
                     ("all four size resources set to 22",
                         Xaml(@"<ScrollViewer Width=""190"" Height=""110""
                                              HorizontalScrollBarVisibility=""Visible""
@@ -3222,12 +3187,8 @@ namespace StyleShots
                         Range(@"TickFrequency=""10"" TickPlacement=""Both""
                                 IsSelectionRangeEnabled=""True"" SelectionStart=""20"" SelectionEnd=""80"""))));
 
-            await CaptureAsync("controls", "rangeslider-minrangewidth",
-                Showcase(
-                    ("LowerValue = UpperValue = 50, MinRangeWidth at its default of 30",
-                        Range(string.Empty, @"LowerValue=""50"" UpperValue=""50""")),
-                    ("the same, MinRangeWidth = 0",
-                        Range(@"MinRangeWidth=""0""", @"LowerValue=""50"" UpperValue=""50"""))));
+            // rangeslider-minrangewidth shows what MinRangeWidth did in 2.4.11;
+            // in 3.0 it does nothing. The figure stays as rendered from 2.4.11.
 
             await CaptureAsync("controls", "rangeslider-brushes",
                 Showcase(
@@ -3884,10 +3845,8 @@ namespace StyleShots
             await CaptureAsync("styles", "passwordbox-styles",
                 Showcase(
                     ("implicit style", Box(string.Empty, secret)),
-                    ("MahApps.Styles.PasswordBox.Button",
-                        Box(@"Style=""{StaticResource MahApps.Styles.PasswordBox.Button}""", secret)),
-                    ("MahApps.Styles.PasswordBox.Button.Revealed",
-                        Box(@"Style=""{StaticResource MahApps.Styles.PasswordBox.Button.Revealed}""", secret)),
+                    ("MahApps.Styles.PasswordBox.Revealed",
+                        Box(@"Style=""{StaticResource MahApps.Styles.PasswordBox.Revealed}""", secret)),
                     ("MahApps.Styles.PasswordBox.Win8",
                         Box(@"Style=""{StaticResource MahApps.Styles.PasswordBox.Win8}""", secret))));
 
