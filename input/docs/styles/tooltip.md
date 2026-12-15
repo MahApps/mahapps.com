@@ -10,7 +10,7 @@ One style, applied implicitly, that turns WPF's tooltip into a flat bordered car
 <Button Content="Save" ToolTip="Save the current document" />
 ```
 
-`Styles/Controls.xaml` applies `MahApps.Styles.ToolTip` to every `ToolTip`, so the [quick start](../guides/quick-start) is all the setup there is. In 2.4.11 there is no second style. On `develop` the two Windows sets bring one each, see [The Windows looks](#the-windows-looks).
+`Styles/Controls.xaml` applies `MahApps.Styles.ToolTip` to every `ToolTip`, so the [quick start](../guides/quick-start) is all the setup there is. The two Windows sets bring one each, see [The Windows looks](#the-windows-looks).
 
 ## What the style sets
 
@@ -23,7 +23,7 @@ One style, applied implicitly, that turns WPF's tooltip into a flat bordered car
 | `FontSize` | `MahApps.Font.Size.Tooltip`, which is 12 |
 | `Padding` | `6 3` |
 | `SnapsToDevicePixels` | `True` |
-| `ToolTipHelper.CloseOnScroll` | `True` (on `develop`), so the tip closes when the page under it scrolls; see [ToolTipHelper](../helper/tooltiphelper) |
+| `ToolTipHelper.CloseOnScroll` (new in 3.0) | `True`, so the tip closes when the page under it scrolls; see [ToolTipHelper](../helper/tooltiphelper) |
 
 The first seven are ordinary properties on a border the template draws, so all of them can be changed on the control:
 
@@ -40,10 +40,10 @@ The first seven are ordinary properties on a border the template draws, so all o
 </Button>
 ```
 
-Note what is missing: the template's border has no `CornerRadius` binding, so a tooltip is always square-cornered — `ControlsHelper.CornerRadius` does nothing here, unlike on a [Label](text) or a [Button](buttons). There is no drop shadow either.
+The border binds `CornerRadius` to `ControlsHelper.CornerRadius`, so a tooltip rounds the way a [Label](text) or a [Button](buttons) does, and a `HasDropShadow` setter, `True` by default, applies `MahApps.DropShadowEffect.ToolTip`.
 
 :::{.alert .alert-info}
-Both are already fixed in `develop` and will arrive with the next release: the border gets `CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"`, and a `HasDropShadow` setter — `True` by default — applies a new `MahApps.DropShadowEffect.ToolTip`. Until then, rounding a tooltip means replacing the template, and if you do, mind the visual states below.
+**In 2.4.11 a tooltip is always square-cornered and has no shadow.** The template's border has no `CornerRadius` binding there, so rounding one means replacing the template.
 :::
 
 ## The fade
@@ -88,7 +88,7 @@ A tooltip does not size itself, so give a wrapping block a `MaxWidth` or a long 
 ## The Windows looks
 
 :::{.alert .alert-info}
-Both styles are on `develop` and ship with the next release.
+**New in 3.0.** Neither style is in 2.4.11.
 :::
 
 `MahApps.Styles.ToolTip.Win10` and `MahApps.Styles.ToolTip.WinUI` are the tool tips Windows draws, read off the ToolTip style of the UWP `generic.xaml` and off `ToolTip_themeresources.xaml` of WinUI 3. The [Win10](../stylevariants/win10) and the [WinUI](../stylevariants/winui) set apply them by type, so merging a set is all it takes.

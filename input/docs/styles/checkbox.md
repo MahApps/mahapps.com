@@ -28,7 +28,7 @@ To extend rather than replace, base your own style on the keyed one:
 | --- | --- |
 | `MahApps.Styles.CheckBox` | the default: an outlined box with a coloured tick inside it |
 | `MahApps.Styles.CheckBox.Win10` | the Windows 10 look: the box fills with the accent colour and the tick turns white |
-| `MahApps.Styles.CheckBox.WinUI` (on `develop`) | the WinUI look: a rounded box a shade off the page with a hairline round it, the accent with a tick in it once it is ticked |
+| `MahApps.Styles.CheckBox.WinUI` (new in 3.0) | the WinUI look: a rounded box a shade off the page with a hairline round it, the accent with a tick in it once it is ticked |
 
 ```xml
 <CheckBox Style="{StaticResource MahApps.Styles.CheckBox.Win10}" Content="Checked" />

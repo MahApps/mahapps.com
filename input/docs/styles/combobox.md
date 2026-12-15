@@ -28,21 +28,21 @@ To extend rather than replace, base your own style on the keyed one:
 | --- | --- | --- |
 | `MahApps.Styles.ComboBox` | `ComboBox` | the box. What the implicit style applies |
 | `MahApps.Styles.ComboBox.Virtualized` | `ComboBox` | the same with UI virtualization switched on |
-| `MahApps.Styles.ComboBox.Win10` | `ComboBox` | the Windows 10 look (on `develop`) |
-| `MahApps.Styles.ComboBox.WinUI` | `ComboBox` | the WinUI look (on `develop`) |
+| `MahApps.Styles.ComboBox.Win10` | `ComboBox` | the Windows 10 look (new in 3.0) |
+| `MahApps.Styles.ComboBox.WinUI` | `ComboBox` | the WinUI look (new in 3.0) |
 | `MahApps.Styles.ComboBoxItem` | `ComboBoxItem` | one row in the drop-down |
-| `MahApps.Styles.ComboBoxItem.Win10` | `ComboBoxItem` | one row in the Windows 10 list (on `develop`) |
-| `MahApps.Styles.ComboBoxItem.WinUI` | `ComboBoxItem` | one row in the WinUI list (on `develop`) |
+| `MahApps.Styles.ComboBoxItem.Win10` | `ComboBoxItem` | one row in the Windows 10 list (new in 3.0) |
+| `MahApps.Styles.ComboBoxItem.WinUI` | `ComboBoxItem` | one row in the WinUI list (new in 3.0) |
 | `MahApps.Styles.TextBox.ComboBox.Editable` | `TextBox` | the text box an editable combo box types into |
-| `MahApps.Styles.TextBox.ComboBox.Editable.Win10`, `…WinUI` | `TextBox` | the same with the caret and the selection of that set (on `develop`) |
+| `MahApps.Styles.TextBox.ComboBox.Editable.Win10`, `…WinUI` | `TextBox` | the same with the caret and the selection of that set (new in 3.0) |
 | `MahApps.Styles.ToggleButton.ComboBoxDropDown` | `ToggleButton` | the arrow that opens it |
-| `MahApps.Styles.ToggleButton.ComboBoxDropDown.Win10` | `ToggleButton` | the same with the chevron both Windows sets draw (on `develop`) |
+| `MahApps.Styles.ToggleButton.ComboBoxDropDown.Win10` | `ToggleButton` | the same with the chevron both Windows sets draw (new in 3.0) |
 
 The last four are building blocks of the template rather than something to set yourself.
 
 ## The two Windows looks
 
-On `develop` the box has a style in each of the two Windows sets, and either one is the text box of that set with a list behind a chevron instead of the filled triangle the Metro box draws.
+The box has a style in each of the two Windows sets, and either one is the text box of that set with a list behind a chevron instead of the filled triangle the Metro box draws.
 
 `MahApps.Styles.ComboBox.Win10` is `MahApps.Styles.TextBox.Win10` with a list behind the chevron, and it is that box down to the detail: the same fill, the same two units of frame, the same padding, the same delete button and the same watermark standing against the text rather than four units off it. The accent runs round the frame while the caret is in it, and an editable one types into the text box of that set through `MahApps.Styles.TextBox.ComboBox.Editable.Win10`. Its rows are `MahApps.Styles.ComboBoxItem.Win10`: the full width of the list, square, and the one that is picked carries the accent turned right down behind it rather than the accent itself, which is what keeps the text on it readable without a colour of its own.
 

@@ -2,7 +2,7 @@ Title: GroupBox
 Description: The GroupBox styles
 ---
 
-A `GroupBox` gets an accent-filled header band and a bordered body. There are two alternative styles, a Windows 10 and a WinUI one on `develop`, and the header is reachable through attached properties rather than a template.
+A `GroupBox` gets an accent-filled header band and a bordered body. There are two alternative styles, a Windows 10 and a WinUI one, and the header is reachable through attached properties rather than a template.
 
 ![The three GroupBox styles](images/groupbox-styles.png)
 
@@ -21,8 +21,8 @@ A `GroupBox` gets an accent-filled header band and a bordered body. There are tw
 | `MahApps.Styles.GroupBox` | `Controls.xaml` | the implicit one: accent header band, bordered body |
 | `MahApps.Styles.GroupBox.Clean` | `Styles/Clean/Controls.xaml` | no band; the header is plain text, and a hairline runs down either side of the body |
 | `MahApps.Styles.GroupBox.VisualStudio` | `Styles/VS/Controls.xaml` | the Visual Studio tool-window look |
-| `MahApps.Styles.GroupBox.Win10` | `Controls.xaml` | the header as plain text above a frame of one unit (on `develop`) |
-| `MahApps.Styles.GroupBox.WinUI` | `Controls.xaml` | the header above a card (on `develop`) |
+| `MahApps.Styles.GroupBox.Win10` | `Controls.xaml` | the header as plain text above a frame of one unit (new in 3.0) |
+| `MahApps.Styles.GroupBox.WinUI` | `Controls.xaml` | the header above a card (new in 3.0) |
 
 :::{.alert .alert-warning}
 The last two are **not** merged by `Controls.xaml`. Add the dictionary they live in before using them, or the `Style` reference resolves to nothing. The Visual Studio one also needs `Styles/VS/Colors.xaml`, and it is drawn for the dark Visual Studio theme — on a light background its header all but disappears, which is why the figure above puts it on a dark backdrop.
@@ -56,7 +56,7 @@ Merging the dictionary once in `App.xaml` is tidier than per control; it is show
 ## The Windows 10 and the WinUI look
 
 :::{.alert .alert-info}
-**Both are on `develop`.** They are not in 2.4.11.
+**New in 3.0.** Neither is in 2.4.11.
 :::
 
 Neither UWP nor WinUI has a group box, so the two are drawn after a section of the Windows settings: the header as text above, with no band behind it, and what belongs to it in a frame of its own below. The [Win10](../stylevariants/win10) and the [WinUI](../stylevariants/winui) set apply them by type, and both live in `Controls.xaml`, so they can be named on a single group box without merging anything:

@@ -77,7 +77,7 @@ Or wrap the list in a `Border` that clips what it holds, and leave the `ListBox`
 </Border>
 ```
 
-A clip lives in the coordinates of the element carrying it, which is why the geometry is built from the size of the grid rather than from the border around it. `mah:ClipBorder` did the same job in one element and is obsolete on `develop`.
+A clip lives in the coordinates of the element carrying it, which is why the geometry is built from the size of the grid rather than from the border around it. `mah:ClipBorder` did the same job in one element in 2.4.11 and is obsolete in 3.0.
 
 [ListView](listview) and [TreeView](treeview) have the same template shape and the same caveat.
 :::

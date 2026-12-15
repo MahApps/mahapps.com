@@ -28,7 +28,7 @@ To extend rather than replace, base your own style on the keyed one:
 | --- | --- |
 | `MahApps.Styles.RadioButton` | the default: a thin ring with a filled dot when selected |
 | `MahApps.Styles.RadioButton.Win10` | the Windows 10 look: a heavier ring, and the ring turns accent-coloured when selected |
-| `MahApps.Styles.RadioButton.WinUI` (on `develop`) | the WinUI look: a hairline ring on a fill a shade off the page, filled with the accent and a dot in the middle once it is picked |
+| `MahApps.Styles.RadioButton.WinUI` (new in 3.0) | the WinUI look: a hairline ring on a fill a shade off the page, filled with the accent and a dot in the middle once it is picked |
 
 ```xml
 <RadioButton Style="{StaticResource MahApps.Styles.RadioButton.Win10}" Content="Medium" />

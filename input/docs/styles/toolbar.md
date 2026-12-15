@@ -100,7 +100,7 @@ The popup itself is a bordered panel in `MahApps.Brushes.Control.Background` wit
 ## The Windows 10 and the WinUI look
 
 :::{.alert .alert-info}
-**The Windows 10 and the WinUI toolbar are on `develop`.** They are not in 2.4.11.
+**New in 3.0.** Neither the Windows 10 nor the WinUI toolbar is in 2.4.11.
 :::
 
 WPF has no `CommandBar`, and the `ToolBar` is the same thing: a row of commands with the rest behind the dots. `MahApps.Styles.ToolBar.Win10` and `MahApps.Styles.ToolBar.WinUI` give it the look of the CommandBar of UWP and of WinUI 3, and the [Win10](../stylevariants/win10) and the [WinUI](../stylevariants/winui) set apply them by type, together with `MahApps.Styles.ToolBarTray.Win10` and `.WinUI`.

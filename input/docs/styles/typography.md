@@ -3,7 +3,7 @@ Description: The fonts of the three looks and their type ramps as TextBlock styl
 ---
 
 :::{.alert .alert-info}
-**The keys and styles on this page are on `develop` and ship with the next release.** 2.4.11 has only the Metro keys of `Styles/Fonts.xaml`, and its Windows 10 styles write most controls at 12.
+**New in 3.0.** 2.4.11 has only the Metro keys of `Styles/Fonts.xaml`, and its Windows 10 styles write most controls at 12.
 :::
 
 Each of the three looks writes in its own font. Metro has the keys of `Styles/Fonts.xaml` it has always had. The Windows 10 and the WinUI look take Microsoft's values: Segoe UI for Windows 10, as the UWP `generic.xaml` has it, and Segoe UI Variable for WinUI, as `TextBlock_themeresources.xaml` of WinUI has it. Controls of both are written at 14, the `ControlContentThemeFontSize` of both.

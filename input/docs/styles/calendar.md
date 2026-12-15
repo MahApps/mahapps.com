@@ -44,10 +44,10 @@ The built-in calendar is the Metro design the library was named for: a solid acc
 
 ![The built-in calendar and the WinUI variant](images/calendar-styles.png)
 
-The right-hand one is `MahApps.Styles.Calendar.WinUI`, a drop-in dictionary this site ships as a **[downloadable file](../../assets/xaml/Controls.Calendar.WinUI.xaml)**. In a released version it is not part of MahApps.Metro; it is a worked example of how far these four styles can be taken.
+The right-hand one is `MahApps.Styles.Calendar.WinUI`. `Styles/Controls.Calendar.xaml` carries it next to the four styles above, the Windows 10 and the WinUI sets apply it and its square sibling to every `Calendar` in the application, and the pickers of those sets hand them to their drop-down through `CalendarStyle`.
 
 :::{.alert .alert-info}
-**On `develop` both calendars are in the library.** `Styles/Controls.Calendar.xaml` carries them under the keys they have here, the Windows 10 and the WinUI sets apply them to every `Calendar` in the application, and the pickers of those sets hand them to their drop-down through `CalendarStyle`. Nothing to download and nothing to merge on that branch. The files here stay for 2.4.11 and the release candidate.
+**New in 3.0.** It is not in 2.4.11. For 2.4.11 the same styles are a drop-in dictionary to download, **[the WinUI one](../../assets/xaml/Controls.Calendar.WinUI.xaml)** and **[the Windows 10 one](../../assets/xaml/Controls.Calendar.Win10.xaml)**, merged after `Controls.xaml`.
 :::
 
 It is called *WinUI* rather than *Win10* on purpose. Rounded corners and circular day cells are **Fluent 2**, the refresh that arrived with WinUI 2.6 and Windows 11. The Windows 10 era of Fluent was square throughout — which is what the library's existing `MahApps.Styles.CheckBox.Win10` and `RadioButton.Win10` follow, neither of which sets a corner radius. There is a square variant below.
@@ -65,20 +65,7 @@ Every colour comes from the theme brushes, so it follows the accent and works in
 
 ### Using it
 
-Merge the dictionary and set the style by key:
-
-```xml
-<Application.Resources>
-    <ResourceDictionary>
-        <ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
-            <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
-            <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Blue.xaml" />
-            <ResourceDictionary Source="Controls.Calendar.WinUI.xaml" />
-        </ResourceDictionary.MergedDictionaries>
-    </ResourceDictionary>
-</Application.Resources>
-```
+`Controls.xaml` already brings it, so set the style by key:
 
 ```xml
 <Calendar Style="{StaticResource MahApps.Styles.Calendar.WinUI}" />
@@ -120,25 +107,19 @@ A blacked-out date keeps its number and gets a line through it rather than the c
 
 ## The square Windows 10 look
 
-Windows 10's design language was square: no rounded corners anywhere, and a selected day marked by a rectangle rather than a disc. `MahApps.Styles.Calendar.Win10` is that variant, in a **[second file](../../assets/xaml/Controls.Calendar.Win10.xaml)** that sits alongside the first.
+Windows 10's design language was square: no rounded corners anywhere, and a selected day marked by a rectangle rather than a disc. `MahApps.Styles.Calendar.Win10` is that variant.
 
 ![The square Win10 calendar beside the rounded WinUI one](images/calendar-win10.png)
 
 It matches the naming and the flat look of the library's existing `CheckBox.Win10` and `RadioButton.Win10`, so the three can be used together without the calendar looking out of period.
 
 ```xml
-<ResourceDictionary Source="Controls.Calendar.Win10.xaml" />
-```
-
-```xml
 <Calendar Style="{StaticResource MahApps.Styles.Calendar.Win10}" />
 ```
 
-The Win10 file merges the WinUI one, so adding it brings both families in and you can pick per calendar.
-
 ### The difference is one number
 
-Writing the second style turned out to be a five-line job, because the two eras differ in nothing but the corner radius — the selection ring, the today fill, the hover greys and the layout are the same in both. Rather than repeat four templates, the radius reaches them through `ControlsHelper.CornerRadius`, and the Win10 dictionary sets it to zero:
+Writing the second style turned out to be a five-line job, because the two eras differ in nothing but the corner radius — the selection ring, the today fill, the hover greys and the layout are the same in both. Rather than repeat four templates, the radius reaches them through `ControlsHelper.CornerRadius`, and the Win10 styles set it to zero:
 
 ```xml
 <Style x:Key="MahApps.Styles.CalendarDayButton.Win10"
@@ -158,9 +139,9 @@ That works in the other direction too — give any of these styles a radius of y
 
 The header buttons take their radius from the `CalendarItem` rather than carrying their own, so squaring the calendar squares them along with it.
 
-### What is inside the file
+### The keys
 
-The dictionary defines only keyed resources and merges `Controls.Calendar.xaml`, so it can be dropped into an application on its own. It contains:
+The WinUI family is keyed only, and the Win10 styles are based on it:
 
 | Resource | |
 | --- | --- |

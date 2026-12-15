@@ -34,10 +34,10 @@ Two styles are meant to be set on a `TextBox`, the second inheriting from the fi
 | --- | --- |
 | `MahApps.Styles.TextBox` | the base. What the implicit style applies |
 | `MahApps.Styles.TextBox.Search` | the same with a magnifier as the button's icon and the library's search command behind it |
-| `MahApps.Styles.TextBox.Search.Win10`, `MahApps.Styles.TextBox.Search.WinUI` | the search box of the two Windows looks (on `develop`), see below |
+| `MahApps.Styles.TextBox.Search.Win10`, `MahApps.Styles.TextBox.Search.WinUI` | the search box of the two Windows looks (new in 3.0), see below |
 
 :::{.alert .alert-info}
-**In a released version there is a third, `MahApps.Styles.TextBox.Button`.** It added a button bound to `TextBoxHelper.ButtonCommand`, and it is what 2.4.11 has. It is gone on `develop`: the base style carries the button now, so a command of your own needs no style but the base one. Asking for the old name after that ships leaves the box without a template at all.
+**2.4.11 has a third, `MahApps.Styles.TextBox.Button`.** It added a button bound to `TextBoxHelper.ButtonCommand`. The key is gone in 3.0, since the base style carries the button, and asking for it leaves the box without a template at all. See [style keys that are gone](../guides/migration-to-v3.0#style-keys-that-are-gone).
 :::
 
 ```xml
@@ -63,7 +63,7 @@ Clearing goes through that command, which is bound for the control classes rathe
 ## The Windows 10 and WinUI styles
 
 :::{.alert .alert-info}
-**`MahApps.Styles.TextBox.Win10` and `MahApps.Styles.TextBox.WinUI` are on `develop` and ship with the next release.** Neither is in 2.4.11.
+**New in 3.0.** Neither `MahApps.Styles.TextBox.Win10` nor `MahApps.Styles.TextBox.WinUI` is in 2.4.11.
 :::
 
 Two further styles draw the box the way Windows draws one rather than the way Metro does. They share a template and differ in what they paint.
@@ -160,12 +160,12 @@ That second one is a nicety worth knowing about: this is enough to get both.
 
 ![The two RichTextBox styles](images/textbox-richtextbox.png)
 
-On `develop` it has the two Windows looks as well, `MahApps.Styles.RichTextBox.Win10` and `MahApps.Styles.RichTextBox.WinUI`. Each one is the text box of its look with a document in it, keeping the scrollbars a document needs and the room for as many lines as the box is given. UWP draws no button at all on its rich box, so the one there is the clear button of the library: it wears the chrome the text box hands its own button and comes and goes with the caret the way that one does.
+It has the two Windows looks as well, `MahApps.Styles.RichTextBox.Win10` and `MahApps.Styles.RichTextBox.WinUI`. Each one is the text box of its look with a document in it, keeping the scrollbars a document needs and the room for as many lines as the box is given. UWP draws no button at all on its rich box, so the one there is the clear button of the library: it wears the chrome the text box hands its own button and comes and goes with the caret the way that one does.
 
 The frame of all three rich text boxes holds the inner grid from here on and clips it to the corners the frame leaves over, so a box with a `ControlsHelper.CornerRadius` no longer lets the fill of its button run over the corner.
 
 :::{.alert .alert-info}
-**In a released version this one is the odd one out.** 2.4.11 has a second style, `MahApps.Styles.RichTextBox.Button`, whose button is always visible, no flag hiding it, and which never clears anything: it binds straight to `ButtonCommand`. On `develop` that style is gone and the base one behaves the way the text box does, the clear button included, since the clearing is `MahAppsCommands.ClearControlCommand` for both. `ButtonCommandParameter` still defaults to the control itself, so a command of your own receives it without anything being passed.
+**The base style behaves the way the text box does**, the clear button included, since the clearing is `MahAppsCommands.ClearControlCommand` for both. `ButtonCommandParameter` defaults to the control itself, so a command of your own receives it without anything being passed. 2.4.11 has a second style instead, `MahApps.Styles.RichTextBox.Button`, whose button is always visible and binds straight to `ButtonCommand`; it is gone in 3.0.
 :::
 
 ## Validation and busy state
@@ -173,11 +173,5 @@ The frame of all three rich text boxes holds the inner grid from here on and cli
 `Validation.ErrorTemplate` is set to `MahApps.Templates.ValidationError`, so a failing validation rule is drawn the way it is on every other MahApps input control. How that popup behaves — whether it shows on hover, whether a click dismisses it — is [ValidationHelper](../helper/validationhelper).
 
 :::{.alert .alert-info}
-**`TextBoxHelper.IsWaitingForData` is in the released version only.** It ran a pulsing glow around the box for a value being fetched or checked, and 2.4.11 still has it:
-
-```xml
-<TextBox mah:TextBoxHelper.IsWaitingForData="{Binding IsLoading}" />
-```
-
-It was removed on `develop` along with the rest of that generation of the text box styles. For the same job now, put a [ProgressRing](../controls/progressring) or an indeterminate [ProgressBar](progressbar) next to the box.
+**`TextBoxHelper.IsWaitingForData` is gone in 3.0.** In 2.4.11 it ran a pulsing glow around the box for a value being fetched or checked. For the same job now, put a [ProgressRing](../controls/progressring) or an indeterminate [ProgressBar](progressbar) next to the box; see [attached properties that are gone](../guides/migration-to-v3.0#attached-properties-that-are-gone).
 :::

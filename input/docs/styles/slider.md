@@ -123,9 +123,7 @@ Repeat the trigger, as above, or drop the `BasedOn` and start from `{x:Type Slid
 The area either side of the thumb is two `RepeatButton`s, and a UI automation tool pages the slider along by pressing them. It finds them by the id the stock WPF template hands out, `DecreaseLarge` and `IncreaseLarge`.
 
 :::{.alert .alert-warning}
-**In a released version `MahApps.Styles.Slider` and `MahApps.Styles.Slider.Win10` hand out ids of their own.** Their buttons are named after the track they sit on, `HorizontalTrackDecrease` and `HorizontalTrackIncrease`, or the upright pair on a vertical slider, so a tool asking for `IncreaseLarge` finds nothing and reports that the element is missing. `MahApps.Styles.Slider.Flat` was never affected, which is what makes this look like one style misbehaving.
-
-Fixed on `develop` by [#4450](https://github.com/MahApps/MahApps.Metro/issues/4450): every style, upright templates included, now names them the way WPF does. Until that ships, ask for the name the style you are using actually carries, or set `AutomationProperties.AutomationId` on the slider and reach the buttons through it.
+**In 2.4.11 `MahApps.Styles.Slider` and `MahApps.Styles.Slider.Win10` hand out ids of their own.** Their buttons are named after the track they sit on, `HorizontalTrackDecrease` and `HorizontalTrackIncrease`, or the upright pair on a vertical slider, so a tool asking for `IncreaseLarge` finds nothing there. Since [#4450](https://github.com/MahApps/MahApps.Metro/issues/4450) every style, upright templates included, names them the way WPF does.
 :::
 
 ## Related

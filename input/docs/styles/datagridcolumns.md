@@ -45,7 +45,7 @@ Older documentation tells you to set `ElementStyle="{DynamicResource MetroDataGr
 | `mah:DataGridLongUpDownColumn` | the same | `MahApps.Styles.LongUpDown.DataGrid.Editing` |
 
 :::{.alert .alert-info}
-**The last three rows are new on `develop`, and the numeric one changed at rest.** In 2.4.11 a numeric cell that is not being edited is a stripped-down `NumericUpDown` under `MahApps.Styles.NumericUpDown.DataGrid`; on `develop` it is a plain `TextBlock`, which is one control fewer per cell in a grid that can have a great many of them. The spin buttons were never shown at rest either way.
+**The last three rows are new in 3.0, and the numeric one changed at rest.** A numeric cell that is not being edited is a plain `TextBlock`, which is one control fewer per cell in a grid that can have a great many of them. In 2.4.11 it is a stripped-down `NumericUpDown` under `MahApps.Styles.NumericUpDown.DataGrid`, so a style of your own under that key no longer reaches the cell; see [what changed without telling you](../guides/migration-to-v3.0#what-changed-without-telling-you).
 :::
 
 The check box column uses the same style in both, because a check box is already editable where it stands. There is also `MahApps.Styles.CheckBox.DataGrid.Win10` if you want the square Windows 10 box in a grid.
@@ -59,7 +59,7 @@ The editing styles trim the control down so it fits inside a cell without the gr
 `DataGridNumericUpDownColumn` is a MahApps control, not a WPF one: a column whose editing element is a [NumericUpDown](../controls/numericupdown), with the spin buttons and the numeric input rules that come with it.
 
 :::{.alert .alert-info}
-**Three more of them are new on `develop`**, one per typed up-down: `DataGridDecimalUpDownColumn`, `DataGridIntegerUpDownColumn` and `DataGridLongUpDownColumn`. They take the same properties as the one below and differ only in what they parse and hand back, so a column over a `decimal` no longer goes through `double` on the way. [NumericUpDown](../controls/numericupdown) has the four controls behind them.
+**Three more of them are new in 3.0**, one per typed up-down: `DataGridDecimalUpDownColumn`, `DataGridIntegerUpDownColumn` and `DataGridLongUpDownColumn`. They take the same properties as the one below and differ only in what they parse and hand back, so a column over a `decimal` no longer goes through `double` on the way. [NumericUpDown](../controls/numericupdown) has the four controls behind them.
 :::
 
 ```xml

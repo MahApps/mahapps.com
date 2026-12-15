@@ -28,27 +28,26 @@ Leaving out the `BasedOn` throws the template away with it, and with the templat
 
 ## The explicit styles
 
-Four styles are meant to be set on a `PasswordBox`. Each inherits from the one above it, so everything the base style offers keeps working.
+Five styles are meant to be set on a `PasswordBox`. Each inherits from the one above it, so everything the base style offers keeps working.
 
 | Style | |
 | --- | --- |
 | `MahApps.Styles.PasswordBox` | the base. What the implicit style applies |
-| `MahApps.Styles.PasswordBox.Button` | adds a command button, driven by `TextBoxHelper.ButtonCommand`. Gone on `develop` |
-| `MahApps.Styles.PasswordBox.Button.Revealed` | adds a button that shows the password while it is held down. Called `MahApps.Styles.PasswordBox.Revealed` on `develop` |
+| `MahApps.Styles.PasswordBox.Revealed` | adds a button that shows the password while it is held down |
 | `MahApps.Styles.PasswordBox.Win8` | the revealed style with a larger font, no focus visual and `AllowDrop` |
-| `MahApps.Styles.PasswordBox.Win10` | the revealed box in the look UWP drew on Windows 10. On `develop` |
-| `MahApps.Styles.PasswordBox.WinUI` | the same box in the look Windows 11 draws. On `develop` |
+| `MahApps.Styles.PasswordBox.Win10` | the revealed box in the look UWP drew on Windows 10 (new in 3.0) |
+| `MahApps.Styles.PasswordBox.WinUI` | the same box in the look Windows 11 draws (new in 3.0) |
 
 :::{.alert .alert-info}
-Two of those names changed after 2.4.11 and the keys on `develop` are fewer: `MahApps.Styles.PasswordBox.Button.Revealed` is now `MahApps.Styles.PasswordBox.Revealed`, and `MahApps.Styles.PasswordBox.Button` is gone, since the base style runs `ClearControlCommand` itself rather than leaving the button to a style of its own. Three styles instead of four, and on `develop` the code below needs the shorter name.
+**2.4.11 has two other names.** `MahApps.Styles.PasswordBox.Revealed` is `MahApps.Styles.PasswordBox.Button.Revealed` there, and 2.4.11 has `MahApps.Styles.PasswordBox.Button` for a command button, which is gone now that the base style carries the button. See [style keys that are gone](../guides/migration-to-v3.0#style-keys-that-are-gone).
 :::
 
 ```xml
-<PasswordBox Style="{StaticResource MahApps.Styles.PasswordBox.Button.Revealed}" />
+<PasswordBox Style="{StaticResource MahApps.Styles.PasswordBox.Revealed}" />
 ```
 
 :::{.alert .alert-info}
-`MahApps.Styles.PasswordBox.Win8` is a leftover name from the Windows 8 era. It differs from `MahApps.Styles.PasswordBox.Button.Revealed` only in `FontSize="15"`, `FocusVisualStyle="{x:Null}"` and `AllowDrop="True"` — reach for the revealed style unless you specifically want those three.
+`MahApps.Styles.PasswordBox.Win8` is a leftover name from the Windows 8 era. It differs from `MahApps.Styles.PasswordBox.Revealed` only in `FontSize="15"`, `FocusVisualStyle="{x:Null}"` and `AllowDrop="True"` — reach for the revealed style unless you specifically want those three.
 :::
 
 Two more styles live in the same dictionary. They are building blocks of the templates above rather than something to set yourself: `MahApps.Styles.Button.Reveal` styles the reveal button, and `MahApps.Styles.TextBox.PasswordBox.Revealed` styles the borderless `TextBox` the revealed password is drawn into.
@@ -60,14 +59,14 @@ The revealed styles show the password only while the button is pressed — relea
 Its content is an attached property, so the eye icon can be swapped out:
 
 ```xml
-<PasswordBox Style="{StaticResource MahApps.Styles.PasswordBox.Button.Revealed}"
+<PasswordBox Style="{StaticResource MahApps.Styles.PasswordBox.Revealed}"
              mah:PasswordBoxHelper.RevealButtonContent="Show" />
 ```
 
 ## The Windows 10 and WinUI styles
 
 :::{.alert .alert-info}
-**`MahApps.Styles.PasswordBox.Win10` and `MahApps.Styles.PasswordBox.WinUI` are on `develop` and ship with the next release.** Neither is in 2.4.11.
+**New in 3.0.** Neither `MahApps.Styles.PasswordBox.Win10` nor `MahApps.Styles.PasswordBox.WinUI` is in 2.4.11.
 :::
 
 Two further styles draw the box the way Windows draws one rather than the way Metro does. Each is the [text box](textbox) of the same look with the eye of a UWP password box where that one keeps its delete button: `MahApps.Styles.PasswordBox.Win10` is a fill darker than the page with a frame two pixels thick that turns accent-coloured once the caret is in, `MahApps.Styles.PasswordBox.WinUI` a light translucent fill with a line along its bottom edge and rounded corners.
@@ -114,16 +113,7 @@ A plain watermark disappears as soon as the first character is typed. A floating
 
 ## Buttons
 
-The base style and the `.Button` styles put the same button in the same place, but gate it differently — which is the thing to know before wondering why a `ButtonCommand` never fires.
-
-| | Button appears when | What clicking it does |
-| --- | --- | --- |
-| `MahApps.Styles.PasswordBox` | `TextBoxHelper.ClearTextButton` is `True` | clears the box |
-| `MahApps.Styles.PasswordBox.Button` | always — the style sets `TextBoxHelper.TextButton` | runs `ButtonCommand` |
-| `MahApps.Styles.PasswordBox.Button.Revealed` | `TextBoxHelper.ClearTextButton` is `True` | clears the box |
-| `MahApps.Styles.PasswordBox.Win10`, `.WinUI` | `TextBoxHelper.ClearTextButton` is `True` and the caret is in the box | clears the box |
-
-On `develop` the middle row is gone with the style, and the last one is called `MahApps.Styles.PasswordBox.Revealed`.
+There is one button in the template, and two things bring it out: `TextBoxHelper.ClearTextButton="True"` or a `TextBoxHelper.ButtonCommand`. It is collapsed only while both are absent, which is the thing to know before wondering why a `ButtonCommand` never fires. With the clear button switched on the button clears the box, and that wins over a command set as well. The Win10 and the WinUI style show it only while the caret is in the box.
 
 ### Clear button
 
@@ -146,16 +136,15 @@ Clearing calls `PasswordBox.Clear()` and pushes the empty value back through the
 
 ### Command button
 
-`MahApps.Styles.PasswordBox.Button` reuses the same button for a command of your own:
+The same button runs a command of your own on any of the styles:
 
 ```xml
-<PasswordBox Style="{StaticResource MahApps.Styles.PasswordBox.Button}"
-             mah:TextBoxHelper.ButtonCommand="{Binding CheckStrengthCommand}"
+<PasswordBox mah:TextBoxHelper.ButtonCommand="{Binding CheckStrengthCommand}"
              mah:TextBoxHelper.ButtonContent="&#xE1CF;"
              mah:TextBoxHelper.ButtonFontFamily="Segoe MDL2 Assets" />
 ```
 
-Without a `ButtonCommand` the button is still shown — the style sets `TextButton="True"` — but clicking it does nothing. Setting `ClearTextButton="True"` as well makes it run the command *and* clear the box.
+In 2.4.11 that needs `Style="{StaticResource MahApps.Styles.PasswordBox.Button}"`, which sets `TextBoxHelper.TextButton` so the button shows at all.
 
 ## Helper properties
 
@@ -171,9 +160,8 @@ What is worth knowing here is which of them the style already sets, because thos
 | `TextBoxHelper.ButtonFontSize` | the base style | `MahApps.Font.Size.Button.ClearText` |
 | `ControlsHelper.FocusBorderBrush` | the base style | `MahApps.Brushes.TextBox.Border.Focus` |
 | `ControlsHelper.MouseOverBorderBrush` | the base style | `MahApps.Brushes.TextBox.Border.MouseOver` |
-| `TextBoxHelper.TextButton` | `.Button` | `True` |
-| `TextBoxHelper.ButtonTemplate` | `.Button`, `.Button.Revealed` | the chromeless button template |
-| `PasswordBoxHelper.RevealButtonContent` | `.Button.Revealed` | the eye icon |
+| `TextBoxHelper.ButtonTemplate` | the base style | the chromeless button template |
+| `PasswordBoxHelper.RevealButtonContent` | `.Revealed` | the eye icon |
 | `TextBoxHelper.ButtonWidth` | `.Win10`, `.WinUI` | `30`, the width UWP and WinUI give that button |
 | `TextBoxHelper.ButtonTemplate` | `.Win10`, `.WinUI` | the chrome a UWP box draws behind its buttons |
 | `PasswordBoxHelper.RevealButtonContent` | `.Win10`, `.WinUI` | the eye out of the symbol font |
@@ -207,11 +195,5 @@ This hands the password around as a plain `string`, which lives in memory until 
 `Validation.ErrorTemplate` is set to `MahApps.Templates.ValidationError`, so a failing validation rule on the password binding is drawn the same way as on any other MahApps input control.
 
 :::{.alert .alert-info}
-**`TextBoxHelper.IsWaitingForData` is in the released version only.** It ran a pulsing glow around the box, which suited a password being checked against a server, and 2.4.11 still has it:
-
-```xml
-<PasswordBox mah:TextBoxHelper.IsWaitingForData="{Binding IsLoading}" />
-```
-
-It went on `develop` with that generation of the styles. A [ProgressRing](../controls/progressring) beside the box says the same thing now.
+**`TextBoxHelper.IsWaitingForData` is gone in 3.0.** In 2.4.11 it ran a pulsing glow around the box while a password was being checked. A [ProgressRing](../controls/progressring) beside the box says the same thing now; see [attached properties that are gone](../guides/migration-to-v3.0#attached-properties-that-are-gone).
 :::

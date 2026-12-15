@@ -70,7 +70,7 @@ Four resources, all `12` by default, and a consistent change needs all four:
 The first two are the thickness of the bar itself; the other two size the arrow buttons. Override only the first pair and the bar gets wider while the arrows stay small in the middle of it.
 
 :::{.alert .alert-info}
-**The default was `14` up to and including 2.4.11 and is `12` on `develop`.** The figure above is the released version, so its default bar is the wider one. Nothing else about the four resources changed.
+**The default is `12` in 3.0 and was `14` in 2.4.11.** The figure above is 2.4.11, so its default bar is the wider one. Nothing else about the four resources changed.
 :::
 
 The vertical template also overrides `SystemParameters.VerticalScrollBarButtonHeightKey` to `50` inside the track, which is what `Track` uses as the minimum thumb length — so a vertical thumb never shrinks below 50 units however long the content is. The horizontal template sets no equivalent.
@@ -111,7 +111,7 @@ Either style set already does that for you: [Win 10 (UWP)](../stylevariants/win1
 Both are two-state bars, which is the part that matters for layout: while the pointer is elsewhere a bar paints a two-unit line and nothing else, whether its column is the sixteen units of the Windows 10 bar or the twelve of the WinUI one, so it is meant to lie *over* the content rather than beside it.
 
 :::{.alert .alert-info}
-**Both keys are on `develop` and in no release yet.** 2.4.11 has neither, and for that version this site ships the same two looks as drop-in dictionaries, written before they moved into the library and keyed the same way, so nothing has to be renamed afterwards. The Windows 10 file is the older, always-visible desktop bar, which is what the figure above shows as well; the style in the library opens and closes the way this page describes. [`Controls.ScrollBar.Win10.xaml`](../../assets/xaml/Controls.ScrollBar.Win10.xaml) and [`Controls.ScrollBar.WinUI.xaml`](../../assets/xaml/Controls.ScrollBar.WinUI.xaml). Merge one after `Controls.xaml` and apply it the same way:
+**New in 3.0.** 2.4.11 has neither key, and for that version this site ships the same two looks as drop-in dictionaries, keyed the same way. The Windows 10 file is the older, always-visible desktop bar, which is what the figure above shows as well; the style in the library opens and closes the way this page describes. [`Controls.ScrollBar.Win10.xaml`](../../assets/xaml/Controls.ScrollBar.Win10.xaml) and [`Controls.ScrollBar.WinUI.xaml`](../../assets/xaml/Controls.ScrollBar.WinUI.xaml). Merge one after `Controls.xaml` and apply it the same way:
 
 ```xml
 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />

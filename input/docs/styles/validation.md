@@ -41,7 +41,7 @@ It opens on any of three conditions, all of which also require the control to ac
 | `ValidationHelper.AlwaysShowValidationError` is on | the message stays up whatever the focus and the pointer do |
 
 :::{.alert .alert-info}
-`AlwaysShowValidationError` is new in `develop` and not in 2.4.11, and so is `ValidationHelper.ShowValidationErrorOnKeyboardFocus`, which is how the first row is switched off. On `develop` that row wants both the property on the control, `True` unless somebody says otherwise, and `ShowValidationErrorOnKeyboardFocus` on the popup.
+**New in 3.0.** Neither `AlwaysShowValidationError` nor `ValidationHelper.ShowValidationErrorOnKeyboardFocus`, which is how the first row is switched off, is in 2.4.11. That row wants both the property on the control, `True` unless somebody says otherwise, and `ShowValidationErrorOnKeyboardFocus` on the popup.
 :::
 
 ```xml

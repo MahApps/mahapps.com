@@ -20,7 +20,7 @@ The default button is a rounded, bordered button with bold, upper-cased content.
 <Button mah:ControlsHelper.ContentCharacterCasing="Normal" Content="Save" />
 ```
 
-Along with it the style sets `ControlsHelper.CornerRadius` to `3`, which is yours to override. A released version also sets `FocusBorderThickness` to `2`, which made the border thicker while the button had the focus and moved its content along with it. That is gone on `develop`: focus colours the border through `FocusBorderBrush` and leaves its thickness alone. See [ControlsHelper](../helper/controlshelper).
+Along with it the style sets `ControlsHelper.CornerRadius` to `3`, which is yours to override. Focus colours the border through `FocusBorderBrush` and leaves its thickness alone; 2.4.11 set `FocusBorderThickness` to `2` instead, which made the border thicker while the button had the focus and moved its content along with it. See [ControlsHelper](../helper/controlshelper).
 
 ## The square styles
 
@@ -33,13 +33,13 @@ Along with it the style sets `ControlsHelper.CornerRadius` to `3`, which is your
 | `MahApps.Styles.Button.Square` | a flat-cornered button with a 2 pixel border |
 | `MahApps.Styles.Button.Square.Accent` | the same filled with the accent colour |
 | `MahApps.Styles.Button.Square.Highlight` | the same filled with the highlight colour, a darker accent |
-| `MahApps.Styles.Button.Accent` | the button for the one action that matters most, in the look of the set it stands in: the square accent one here, the accent button of the [Win10](../stylevariants/win10) or the [WinUI](../stylevariants/winui) set inside those (on `develop`) |
+| `MahApps.Styles.Button.Accent` | the button for the one action that matters most, in the look of the set it stands in: the square accent one here, the accent button of the [Win10](../stylevariants/win10) or the [WinUI](../stylevariants/winui) set inside those |
 
 :::{.alert .alert-info}
 Look at the captions in the figure above: the default style upper-cases its content, but the square styles set `ContentCharacterCasing` to **`Lower`**, so `Content="Save"` comes out as *save*. It is a deliberate part of the look rather than an accident, but it surprises people who expect the content verbatim. Set the property to `Normal` if you want it as written, or, since both casings come out of resources rather than out of the styles, override `MahApps.CharacterCasing.Button.Square` once and every square button follows. The default style reads `MahApps.CharacterCasing.Button` the same way.
 :::
 
-`MahApps.Styles.Button.MetroSquare` is a third square variant, and it leaves the casing alone:
+2.4.11 has a third square variant, `MahApps.Styles.Button.MetroSquare`, which leaves the casing alone:
 
 ![MetroSquare and its accented variant](images/buttons-metrosquare.png)
 
@@ -48,7 +48,7 @@ Look at the captions in the figure above: the default style upper-cases its cont
 | `MahApps.Styles.Button.MetroSquare` | transparent with a 2 pixel border and wider padding |
 | `MahApps.Styles.Button.MetroSquare.Accent` | the same filled with the accent colour |
 
-**Both of those keys are on their way out.** They were dropped from the library in July 2022 as unused, and no release carries that removal yet, so 2.4.11 still has them and the next version will not. The nearest thing left afterwards is `MahApps.Styles.Button.Square` with `ControlsHelper.ContentCharacterCasing` back at `Normal`.
+**Both of those keys are gone in 3.0.** The nearest thing left is `MahApps.Styles.Button.Square` with `ControlsHelper.ContentCharacterCasing` back at `Normal`. See [style keys that are gone](../guides/migration-to-v3.0#style-keys-that-are-gone).
 
 ## Circle, flat and chromeless
 
@@ -76,7 +76,7 @@ The flat button needs no extra import. Older documentation says to merge `Styles
 
 ## The Windows 10 set
 
-**Three more keys are on `develop` and in no release yet.** Not one of them is in 2.4.11:
+**Three more keys, new in 3.0.** Not one of them is in 2.4.11:
 
 | Style | |
 | --- | --- |
@@ -88,7 +88,7 @@ The last name promises more accent than it shows. `Flat.Accent` is the plain but
 
 ## The WinUI set
 
-**Two more keys, also on `develop` and in no release yet:**
+**Two more keys, also new in 3.0:**
 
 | Style | |
 | --- | --- |

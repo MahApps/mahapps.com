@@ -27,8 +27,8 @@ Two implicit styles, applied by `Styles/Controls.xaml`. A MahApps status bar is 
 | `MahApps.Styles.StatusBarItem` | the implicit item style |
 | `MahApps.Styles.Separator.StatusBar` | the separator between items — **keyed, see below** |
 | `MahApps.Styles.StatusBar.Clean` | the Clean variant, dark text instead of light |
-| `MahApps.Styles.StatusBar.Win10`, `MahApps.Styles.StatusBarItem.Win10`, `MahApps.Styles.Separator.StatusBar.Win10` | the Windows 10 look (on `develop`) |
-| `MahApps.Styles.StatusBar.WinUI`, `MahApps.Styles.StatusBarItem.WinUI`, `MahApps.Styles.Separator.StatusBar.WinUI` | the WinUI look (on `develop`) |
+| `MahApps.Styles.StatusBar.Win10`, `MahApps.Styles.StatusBarItem.Win10`, `MahApps.Styles.Separator.StatusBar.Win10` | the Windows 10 look (new in 3.0) |
+| `MahApps.Styles.StatusBar.WinUI`, `MahApps.Styles.StatusBarItem.WinUI`, `MahApps.Styles.Separator.StatusBar.WinUI` | the WinUI look (new in 3.0) |
 
 ## It borrows the window title colour
 
@@ -54,24 +54,14 @@ Both panels are the same markup. If you need a status bar in a plain `Window`, i
 ```
 :::
 
-## The separator is not applied for you
+## The separator
 
 ![A bare separator and a styled one](images/statusbar-separator.png)
 
-:::{.alert .alert-info}
-**On `develop` the separator is applied for you.** `Styles/Controls.xaml` puts `MahApps.Styles.Separator.StatusBar` under `StatusBar.SeparatorStyleKey`, and the Win10 and the WinUI set put their own separators there, so a plain `<Separator/>` in a bar comes out right. What follows is for 2.4.11.
-:::
-
-A `<Separator/>` inside a `StatusBar` takes its style from `StatusBar.SeparatorStyleKey`, and **MahApps does not define that key**. The bar therefore gets the separator the system theme supplies, which is inset from the top and bottom of the strip and drawn for a grey one rather than for an accent-coloured one. The MahApps separator is `IdealForeground` at 0.75 opacity over the whole height of the bar, which is what belongs there.
-
-`MahApps.Styles.Separator.StatusBar` exists; it just has to be asked for, on every separator:
-
-```xml
-<Separator Style="{StaticResource MahApps.Styles.Separator.StatusBar}" />
-```
+A `<Separator/>` inside a `StatusBar` takes its style from `StatusBar.SeparatorStyleKey`. `Styles/Controls.xaml` puts `MahApps.Styles.Separator.StatusBar` under that key, and the Win10 and the WinUI set put their own separators there, so a plain `<Separator/>` in a bar comes out right: `IdealForeground` at 0.75 opacity over the whole height of the bar. The system theme's separator, on the left of the figure, is inset from the top and bottom of the strip and drawn for a grey bar rather than an accent-coloured one.
 
 :::{.alert .alert-warning}
-**An implicit style will not do it for all of them.** While it prepares the containers, a `StatusBar` hands every separator a resource reference to `SeparatorStyleKey`, and that beats an implicit `TargetType="{x:Type Separator}"` style, so one put in the bar's resources without a key changes nothing. Under the key it does, and then the one line really is all of them:
+**An implicit style will not change it.** While it prepares the containers, a `StatusBar` hands every separator a resource reference to `SeparatorStyleKey`, and that beats an implicit `TargetType="{x:Type Separator}"` style, so one put in the bar's resources without a key changes nothing. Under the key it does, and then the one line really is all of them:
 
 ```xml
 <StatusBar.Resources>
@@ -81,7 +71,15 @@ A `<Separator/>` inside a `StatusBar` takes its style from `StatusBar.SeparatorS
 </StatusBar.Resources>
 ```
 
-The same style under the same key in `App.xaml` covers every status bar in the application. Naming the style on the separator itself keeps working either way, since a style set there is a local value and the bar leaves that alone.
+The same style under the same key in `App.xaml` covers every status bar in the application. Naming a style on the separator itself works either way, since a style set there is a local value and the bar leaves that alone.
+:::
+
+:::{.alert .alert-info}
+**In 2.4.11 MahApps does not define that key**, so the bar gets the separator of the system theme. Put the style under the key yourself as above, or name it on every separator:
+
+```xml
+<Separator Style="{StaticResource MahApps.Styles.Separator.StatusBar}" />
+```
 :::
 
 ## Fonts
@@ -127,7 +125,7 @@ That is WPF's doing rather than the library's: a status bar with no style at all
 ## The Windows 10 and the WinUI look
 
 :::{.alert .alert-info}
-**Both are on `develop`.** They are not in 2.4.11.
+**New in 3.0.** Neither is in 2.4.11.
 :::
 
 Neither UWP nor WinUI has a status bar, so the two looks are drawn after the strip at the bottom of Notepad and the Explorer: a neutral band with a line along its top, text at the size of a caption, and thin dividers between the items. The [Win10](../stylevariants/win10) and the [WinUI](../stylevariants/winui) set apply them by type, the separator included.

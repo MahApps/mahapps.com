@@ -31,14 +31,14 @@ To extend rather than replace, base your own style on the keyed one:
 | `MahApps.Styles.DatePicker` | `DatePicker` | the picker. What the implicit style applies |
 | `MahApps.Styles.DatePickerTextBox` | `DatePickerTextBox` | the text box inside it |
 | `MahApps.Styles.DatePickerTextBox.TimePickerBase` | `DatePickerTextBox` | the same, used by `TimePicker` and `DateTimePicker`; it only forwards the automation properties from the picker to the box |
-| `MahApps.Styles.DatePicker.Win10` (on `develop`) | `DatePicker` | the picker in the Windows 10 look |
-| `MahApps.Styles.DatePicker.WinUI` (on `develop`) | `DatePicker` | and in the WinUI one |
+| `MahApps.Styles.DatePicker.Win10` (new in 3.0) | `DatePicker` | the picker in the Windows 10 look |
+| `MahApps.Styles.DatePicker.WinUI` (new in 3.0) | `DatePicker` | and in the WinUI one |
 
 Besides the look, the picker style also sets three behavioural defaults you may want to change: `SelectedDateFormat` to `Short`, `IsTodayHighlighted` to `True`, and `CalendarStyle` to `MahApps.Styles.Calendar.Base`.
 
 ## The two Windows looks
 
-On `develop` the picker has a style in each of the two Windows sets, and either one is the text box of that set with a calendar behind the button.
+The picker has a style in each of the two Windows sets, and either one is the text box of that set with a calendar behind the button.
 
 `MahApps.Styles.DatePicker.Win10` takes the fill, the two-unit frame and the padding `MahApps.Styles.TextBox.Win10` has, and the accent runs round the frame while the caret is in the field.
 

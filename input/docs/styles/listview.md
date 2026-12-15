@@ -51,7 +51,7 @@ The list's own template wraps everything in `MahApps.Styles.ScrollViewer.GridVie
 Dragging a header shows a line where the column would land. WPF draws that line navy and gives you no say in it, which on a dark theme is a navy line on a dark ground.
 
 :::{.alert .alert-info}
-**New on `develop`.** The template uses `GridViewHeaderRowPresenterEx` rather than WPF's own presenter, which colours the line with `ItemHelper.GridViewHeaderIndicatorBrush`. The list style sets it to the accent, and setting it on the `ListView` is how you pick another colour.
+**New in 3.0.** The template uses `GridViewHeaderRowPresenterEx` rather than WPF's own presenter, which colours the line with `ItemHelper.GridViewHeaderIndicatorBrush`. The list style sets it to the accent, and setting it on the `ListView` is how you pick another colour.
 
 ```xml
 <ListView mah:ItemHelper.GridViewHeaderIndicatorBrush="{DynamicResource MahApps.Brushes.Gray2}" />
@@ -60,16 +60,16 @@ Dragging a header shows a line where the column would land. WPF draws that line 
 In 2.4.11 the line is navy and stays navy.
 :::
 
-## Pixel scrolling by default
+## Virtualisation
 
-:::{.alert .alert-info}
-**In a released version a `ListView` does not virtualise at all.** 2.4.11 sets `ScrollViewer.CanContentScroll` to **`False`** on `MahApps.Styles.ListView`, where [ListBox](listbox) sets it to `True`, so the list scrolls by pixel, which is smooth and right for rows of differing heights, and every row is realised up front. On `develop` that setter is `True` and a list view virtualises the way a list box does.
-
-`MahApps.Styles.ListView.Virtualized` is worth having either way. In the released version it is what turns virtualisation on at all; on `develop` it is what makes the containers recycle, since `VirtualizationMode` stays at `Standard` until something sets it on the list itself:
+`MahApps.Styles.ListView` sets `ScrollViewer.CanContentScroll` to `True`, so a list view virtualises the way a [ListBox](listbox) does. `MahApps.Styles.ListView.Virtualized` is what makes the containers recycle, since `VirtualizationMode` stays at `Standard` until something sets it on the list itself:
 
 ```xml
 <ListView Style="{StaticResource MahApps.Styles.ListView.Virtualized}" ItemsSource="{Binding ManyRows}" />
 ```
+
+:::{.alert .alert-warning}
+**In 2.4.11 a `ListView` does not virtualise at all.** That version sets `CanContentScroll` to **`False`**, so the list scrolls by pixel and every row is realised up front. There the `.Virtualized` style is what turns virtualisation on.
 :::
 
 The rest of the list style is the same as the `ListBox` one: `BorderThickness` `0` with `BorderBrush` on `ThemeForeground`, `ControlsHelper.CornerRadius` on the border, both scrollbars `Auto`.
@@ -78,7 +78,7 @@ A rounded corner is bitten out at the top for the same reason it is on a [ListBo
 
 ## Rows that cannot be selected
 
-`MahApps.Styles.ListViewItem.NonSelectable` is for a grid that only displays. It drops the selection triggers, sets `IsTabStop` to `False` and leaves one hover colour:
+`MahApps.Styles.ListViewItem.NonSelectable` is for a grid that only displays. It is based on `MahApps.Styles.ListViewItem`, drops the selection triggers, sets `IsTabStop` to `False` and leaves one hover colour from the theme brushes:
 
 ![The default rows and non-selectable ones](images/listview-nonselectable.png)
 
@@ -87,15 +87,7 @@ A rounded corner is bitten out at the top for the same reason it is on a [ListBo
 ```
 
 :::{.alert .alert-warning}
-Two things about this style are worth knowing before you reach for it.
-
-Its hover colour is the literal **`#e0eff8`** — a pale blue written into the template rather than a theme brush. Under the dark base theme it stays pale blue.
-
-It also carries `AlternationIndex` triggers meant to shade every other row, and they point at `AlternateRow1BackgroundBrush` and `AlternateRow2BackgroundBrush` — **resource keys that do not exist anywhere in MahApps.Metro v2**. They are v1.x names that survived the rename. The `DynamicResource` finds nothing, so the rows are not striped.
-:::
-
-:::{.alert .alert-info}
-Both are already fixed in `develop` and will arrive with the next release: `MahApps.Styles.ListViewItem.NonSelectable` is now based on `MahApps.Styles.ListViewItem` and uses theme brushes throughout, which removes the hardcoded colour and the two dead keys along with the triggers that used them.
+**In 2.4.11 this style has two flaws.** Its hover colour is the literal **`#e0eff8`**, which stays pale blue under the dark theme, and its `AlternationIndex` triggers point at `AlternateRow1BackgroundBrush` and `AlternateRow2BackgroundBrush`, v1.x keys that no longer exist, so the rows are not striped.
 :::
 
 ## Striping the rows
@@ -104,7 +96,7 @@ Both are already fixed in `develop` and will arrive with the next release: `MahA
 
 ![Plain rows, an AlternationIndex trigger, and the missing keys supplied](images/listview-alternation.png)
 
-The middle panel adds a trigger of its own, which is the one to use — it works today and after the fix above:
+The middle panel adds a trigger of its own, which is the one to use:
 
 ```xml
 <ListView.ItemContainerStyle>
@@ -118,7 +110,7 @@ The middle panel adds a trigger of its own, which is the one to use — it works
 </ListView.ItemContainerStyle>
 ```
 
-The right-hand panel is the non-selectable style with the two missing keys defined, which brings its own triggers to life and is what pins the diagnosis:
+The right-hand panel is the non-selectable style of 2.4.11 with the two missing keys defined, which brings its own triggers to life:
 
 ```xml
 <ListView.Resources>
@@ -127,7 +119,7 @@ The right-hand panel is the non-selectable style with the two missing keys defin
 </ListView.Resources>
 ```
 
-That second route stops working once the fix ships, since the triggers go with it. Prefer the first.
+That route works in 2.4.11 only, since 3.0 dropped those triggers.
 
 :::{.alert .alert-info}
 Pick the grey with care. `MahApps.Brushes.Gray10` is the obvious-looking choice and it is **`#F7F7F7`** under the light theme — eight steps off white, which is invisible on most screens. `Gray8` is `#E0E0E0` and reads as a stripe, and it inverts sensibly in the dark theme, where it is `#454545`.

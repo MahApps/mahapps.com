@@ -20,9 +20,9 @@ Two implicit styles cover a plain WPF `TabControl` — the control and its items
 | `MahApps.Styles.TabItem` | the implicit item style |
 | `MahApps.Styles.TabControl.Animated` | the page fades in when the tab changes |
 | `MahApps.Styles.TabControl.AnimatedSingleRow` | the same, with a strip that scrolls instead of wrapping |
-| `MahApps.Styles.TabControl.Win10`, `MahApps.Styles.TabItem.Win10` | the Pivot of UWP (on `develop`) |
-| `MahApps.Styles.TabControl.WinUI`, `MahApps.Styles.TabItem.WinUI` | the TabView of Windows 11 (on `develop`) |
-| `MahApps.Styles.TabControl.WinUI.SelectorBar` and its item | the other WinUI reading of a strip (on `develop`) |
+| `MahApps.Styles.TabControl.Win10`, `MahApps.Styles.TabItem.Win10` | the Pivot of UWP (new in 3.0) |
+| `MahApps.Styles.TabControl.WinUI`, `MahApps.Styles.TabItem.WinUI` | the TabView of Windows 11 (new in 3.0) |
+| `MahApps.Styles.TabControl.WinUI.SelectorBar` and its item | the other WinUI reading of a strip (new in 3.0) |
 
 :::{.alert .alert-info}
 Tab headers are **large** — the font size comes from `HeaderedControlHelper.HeaderFontSize`, which the theme puts well above body text. That is the Metro look, and it is the first thing people want to change:
@@ -53,7 +53,7 @@ Both are keyed, so they have to be asked for. They are ordinary `TabControl` sty
 ## The Windows 10 look
 
 :::{.alert .alert-info}
-**It is on `develop` and ships with the next release.**
+**New in 3.0.** It is not in 2.4.11.
 :::
 
 UWP drew a row of tabs with the Pivot, so that is what `MahApps.Styles.TabControl.Win10` reads: the headers as large text in SemiLight, 24 by default, with no frame and no fill. The tab showing is in the full text colour with a bar of two units of the accent under it, the others are dimmed and come up a step under the pointer, and a row is at least 48 high.
@@ -69,7 +69,7 @@ It comes in the animated and the single row variant as well, as `MahApps.Styles.
 ## The two WinUI looks
 
 :::{.alert .alert-info}
-**Both are on `develop` and ship with the next release.**
+**New in 3.0.** Neither is in 2.4.11.
 :::
 
 Windows 11 draws a row of tabs with the TabView, so that is what `MahApps.Styles.TabControl.WinUI` reads. The tab that is showing is a card with its upper corners rounded, filled with the same colour as the page under it, and the line along the strip is the edge of that page, which the card reaches a unit over so that the line stops where it begins. The others carry no fill until the pointer reaches them, with a hairline between two of them, and every tab is at least as wide as the TabView makes one.

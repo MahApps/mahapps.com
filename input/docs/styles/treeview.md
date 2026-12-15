@@ -2,7 +2,7 @@ Title: TreeView
 Description: The TreeView and TreeViewItem styles
 ---
 
-Two implicit styles, one for the tree and one for its nodes, applied by `Styles/Controls.xaml`, and on `develop` a Windows 10 and a WinUI look beside them.
+Two implicit styles, one for the tree and one for its nodes, applied by `Styles/Controls.xaml`, and a Windows 10 and a WinUI look beside them.
 
 ![A tree with one branch open and a node selected](images/treeview-default.png)
 
@@ -24,8 +24,8 @@ Two implicit styles, one for the tree and one for its nodes, applied by `Styles/
 | `MahApps.Styles.TreeView` | the implicit one |
 | `MahApps.Styles.TreeViewItem` | the implicit node style |
 | `MahApps.Styles.TreeView.Virtualized` | the same tree with recycling virtualisation |
-| `MahApps.Styles.TreeView.Win10`, `MahApps.Styles.TreeViewItem.Win10` | the TreeView of UWP (on `develop`) |
-| `MahApps.Styles.TreeView.WinUI`, `MahApps.Styles.TreeViewItem.WinUI` | the TreeView of WinUI 3 (on `develop`) |
+| `MahApps.Styles.TreeView.Win10`, `MahApps.Styles.TreeViewItem.Win10` | the TreeView of UWP (new in 3.0) |
+| `MahApps.Styles.TreeView.WinUI`, `MahApps.Styles.TreeViewItem.WinUI` | the TreeView of WinUI 3 (new in 3.0) |
 
 The node states — the two selection colours, hover, disabled — are the same [ItemHelper](../helper/itemhelper) brushes with the same defaults as a [ListBox](listbox), so that page covers them. What follows is what a tree adds.
 
@@ -101,7 +101,7 @@ A node with no children hides the button rather than drawing a disabled one: the
 ## The Windows 10 and the WinUI look
 
 :::{.alert .alert-info}
-**Both trees are on `develop`.** They are not in 2.4.11.
+**New in 3.0.** Neither tree is in 2.4.11.
 :::
 
 `MahApps.Styles.TreeView.Win10` follows the TreeView of UWP and `MahApps.Styles.TreeView.WinUI` the one of WinUI 3. The [Win10](../stylevariants/win10) and the [WinUI](../stylevariants/winui) set apply them by type, and outside a set the style on the tree is enough: each node hands its own style down to the nodes under it, so every level gets the look without an `ItemContainerStyle`.
