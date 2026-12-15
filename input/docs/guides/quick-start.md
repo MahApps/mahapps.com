@@ -262,4 +262,4 @@ Base themes and accents, runtime switching, and building your own.
 </div>
 </div>
 
-Coming from version 1.x? The [migration guide](migration-to-v2.0) lists what changed.
+Coming from 2.4.11? [Migration to v3.0](migration-to-v3.0) lists what changed. From 1.x, start with [Migration to v2.0](migration-to-v2.0).

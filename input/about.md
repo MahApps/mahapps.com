@@ -50,7 +50,7 @@ The project started on **29 January 2011** and has been going ever since. It is 
 
 The [Quick Start](docs/guides/quick-start) gets you to a running `MetroWindow` in a few minutes.
 
-MahApps.Metro 2.4 runs on .NET Framework 4.5.2 and newer as well as .NET Core 3.x, which is the asset current .NET applications resolve to. Version 3.0, available as a release candidate on NuGet, brings the window chrome up to date with Windows 11: the caption buttons are registered as non-client controls, so the maximise button takes part in snap layouts, and the window can use the newer backdrop materials.
+MahApps.Metro 3.0 runs on .NET Framework 4.6.2 and newer as well as .NET 6 and 8 on Windows. It brings the window chrome up to date with Windows 11: the caption buttons are registered as non-client controls, so the maximise button takes part in snap layouts, and the window can use the newer backdrop materials. 2.4.11, the last of the 2.x line, still covers .NET Framework 4.5.2 and .NET Core 3.x, and the [migration guide](docs/guides/migration-to-v3.0) says what changes on the way up.
 
 ## The people behind it
 

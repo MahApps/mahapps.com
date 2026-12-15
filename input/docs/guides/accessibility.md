@@ -11,8 +11,8 @@ The name of a button comes from its content, and the content of a button drawn f
 
 Every button of this kind carries a name of its own: the clear button on a text box, the one that opens a picker, the arrows of a scroll bar, the ones that scroll a tab strip, the button that shuts a flyout, the window buttons, and the overflow button beside the window commands.
 
-:::{.alert .alert-warning}
-**In a released version several of them read out their path data.** The button that opens a picker announces a page and a half of coordinates, and the one that empties a text box announces the letter its cross is cut from. Fixed on `develop`, which is [#4454](https://github.com/MahApps/MahApps.Metro/issues/4454).
+:::{.alert .alert-info}
+**In 2.4.11 several of them read out their path data.** The button that opens a picker announces a page and a half of coordinates, and the one that empties a text box announces the letter its cross is cut from. Fixed in 3.0 by [#4454](https://github.com/MahApps/MahApps.Metro/issues/4454).
 :::
 
 ### They are translated
@@ -37,10 +37,10 @@ The button that opens a picker says *Show Calendar*, which is the wording WPF gi
 
 Everything else takes what its base type gives it. A `MetroTabControl` is a tab control, a `MetroProgressBar` a progress bar, a `SplitButton` a combo box, and each of them reports the class name of that base type rather than its own.
 
-:::{.alert .alert-warning}
-**All of these are new on `develop`.** In a released version a `HotKeyBox` is not in the tree, so the combination it holds hangs off nothing; a `DropDownButton` arrives as a list with no name, because the entries of its menu are its items and the button is nowhere to be seen; a `FlipView` is an empty list; and the seven channels of a `ColorCanvas` are sliders nobody named. This is [#4454](https://github.com/MahApps/MahApps.Metro/issues/4454).
+:::{.alert .alert-info}
+**All of these are new in 3.0.** In 2.4.11 a `HotKeyBox` is not in the tree, so the combination it holds hangs off nothing; a `DropDownButton` arrives as a list with no name, because the entries of its menu are its items and the button is nowhere to be seen; a `FlipView` is an empty list; and the seven channels of a `ColorCanvas` are sliders nobody named. This is [#4454](https://github.com/MahApps/MahApps.Metro/issues/4454).
 
-The odd one out is `RevealImage`. Its `Text` was never bound to anything in the template, so the caption was missing from the screen as much as from a reader. Also fixed on `develop`.
+The odd one out is `RevealImage`. Its `Text` was never bound to anything in the template, so the caption was missing from the screen as much as from a reader. Also fixed in 3.0.
 :::
 
 A flip view is the one that could not be given the usual shape. It builds nothing for the pages it is not showing, so there is no list of pages for a client to walk through. Rather than offer an empty selection it says where in the run the current page is, and the page itself, banner and all, is in the tree the way any content is.
@@ -49,7 +49,7 @@ A flip view is the one that could not be given the usual shape. It builds nothin
 
 An inspection tool asks Windows what sits under the pointer, and that question goes by the box an element occupies rather than by what a click would hit. Anything lying over the whole window answers it, whether or not it draws something.
 
-That is what the flyouts control did from .NET 8 on, which left nothing in a `MetroWindow` reachable for Accessibility Insights, inspect.exe, FlaUInspect or WinAppDriver. It is fixed on `develop`, and the [Flyouts](../controls/flyouts) page has the detail.
+That is what the flyouts control did from .NET 8 on, which left nothing in a `MetroWindow` reachable for Accessibility Insights, inspect.exe, FlaUInspect or WinAppDriver. It is fixed in 3.0, and the [Flyouts](../controls/flyouts) page has the detail.
 
 ## Related
 

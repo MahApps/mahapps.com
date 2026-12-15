@@ -7,12 +7,12 @@ WinUI is what Windows 11 draws: rounded corners, the accent used sparingly, chro
 Where the set fills something with the accent, it takes the shade WinUI takes, a darker one in a light theme and a lighter one in a dark theme, and text in the accent goes one step further out. The shades are listed under [Themes](../themes/usage).
 
 :::{.alert .alert-info}
-**`Styles/WinUI/Controls.xaml` is on `develop` and ships with the next release.** 2.4.11 has no WinUI style at all; there, the drop-in dictionaries further down this page are the whole of it.
+**`Styles/WinUI/Controls.xaml` is new in 3.0.** 2.4.11 has no WinUI style at all; there, the [drop-in dictionaries](#for-2.4.11) at the end of this page are the whole of it.
 :::
 
 ## The set
 
-The set has the button, the text box, the password box, the check box, the radio button, the combo box, the [box that holds several picks](../controls/multiselectioncombobox), the [suggestion box](../controls/autosuggestbox), the [shortcut box](../controls/hotkeybox), the [colour picker](../controls/colorpicker), the four [up-downs](../controls/numericupdown), the [tab strip](../styles/tabcontrol), the [hamburger menu](../controls/hamburgermenu), the [link](../styles/hyperlink), the [HyperlinkButton](../controls/hyperlinkbutton), the [FlipView](../controls/flipview), the [PipsPager](../controls/pipspager), the [DataGrid](../styles/datagrid), the [TreeView](../styles/treeview), the [StatusBar](../styles/statusbar), the [GroupBox](../styles/groupbox), the [Tile](../controls/tile) and the scroll bar of its own, along with the calendar, the date picker and the two MahApps pickers that moved in on `develop`, and hands down the [Win10](win10) one for every control it has nothing for yet. That reads thinner than it is. The two looks belong to the same family, so a Windows 10 control sits next to a WinUI one far better than a Metro one would, and every WinUI style that gets written takes one of those places.
+The set has the button, the text box, the password box, the check box, the radio button, the combo box, the [box that holds several picks](../controls/multiselectioncombobox), the [suggestion box](../controls/autosuggestbox), the [shortcut box](../controls/hotkeybox), the [colour picker](../controls/colorpicker), the four [up-downs](../controls/numericupdown), the [tab strip](../styles/tabcontrol), the [hamburger menu](../controls/hamburgermenu), the [link](../styles/hyperlink), the [HyperlinkButton](../controls/hyperlinkbutton), the [FlipView](../controls/flipview), the [PipsPager](../controls/pipspager), the [DataGrid](../styles/datagrid), the [TreeView](../styles/treeview), the [StatusBar](../styles/statusbar), the [GroupBox](../styles/groupbox), the [Tile](../controls/tile) and the scroll bar of its own, along with the calendar, the date picker and the two MahApps pickers, and hands down the [Win10](win10) one for every control it has nothing for yet. That reads thinner than it is. The two looks belong to the same family, so a Windows 10 control sits next to a WinUI one far better than a Metro one would, and every WinUI style that gets written takes one of those places.
 
 It goes *in place of* `Styles/Controls.xaml`, because it merges `Styles/Win10/Controls.xaml`, which in turn merges `Styles/Controls.xaml`:
 
@@ -26,7 +26,7 @@ It goes *in place of* `Styles/Controls.xaml`, because it merges `Styles/Win10/Co
 
 Merge it into a window or a panel rather than into `App.xaml` and it reaches that part of the tree alone.
 
-On `develop` the set also answers the keys a style is asked for by rather than applied by type, the same ones the [Win10](win10) set answers: `MahApps.Styles.Button.Accent`, the virtualised lists, `MahApps.Styles.TextBox.Search`, `MahApps.Styles.PasswordBox.Revealed` and the rest. Markup written for the default set comes out in the WinUI look without a `.WinUI` key in it.
+The set also answers the keys a style is asked for by rather than applied by type, the same ones the [Win10](win10) set answers: `MahApps.Styles.Button.Accent`, the virtualised lists, `MahApps.Styles.TextBox.Search`, `MahApps.Styles.PasswordBox.Revealed` and the rest. Markup written for the default set comes out in the WinUI look without a `.WinUI` key in it.
 
 The controls of the set write in Segoe UI Variable at 14, and the set brings a window style that does the same for plain text. A window derived from `MetroWindow` has to name that style itself; [Typography](../styles/typography) has the keys, the type ramp of the look and the window.
 
@@ -51,10 +51,6 @@ WinUI has a second density for windows that need to show more, and so does the s
 The values are the ones of WinUI's own `Compact.xaml`, and like there, buttons, menus, check boxes and sliders keep their size. WinUI has no grid, so the `DataGrid` follows the list, and its cells are edited in the compact boxes.
 
 Like the set, the dictionary reaches only the part of the tree it is merged into, so a single panel or a single window can be compact while the rest stays as it is. It answers through keys such as `MahApps.Sizes.TextControl.MinHeight.WinUI` and `MahApps.Thickness.TextControl.Padding.WinUI`, which a dictionary of your own can answer differently too.
-
-:::{.alert .alert-info}
-**`Styles/WinUI/Compact.xaml` is on `develop`** and is in neither 2.4.11 nor the 3.0 release candidate.
-:::
 
 ## What the library has of its own
 
@@ -110,9 +106,9 @@ The three pickers of the set follow the two habits the text box has: the clear b
 
 `MahApps.Styles.ScrollBar.WinUI` is the Fluent bar in both its visualisations: a two-unit line at the edge of the content that grows inwards into a thumb with a chevron at either end once the pointer is on it. The set applies `MahApps.Styles.ScrollViewer.WinUI` with it, which lays the bars over the content rather than beside it, so the sixteen units the expanded bar needs cost no layout while nobody is pointing at it. Leave that much padding at the edge of anything interactive. The [Win10](win10) bar works the same way in square shape, and both take their timings from the platform; [ScrollBars](../styles/scrollbars) covers all of it.
 
-## Drop-in dictionaries from this site
+## For 2.4.11
 
-For the controls the set does not reach yet, this documentation ships **drop-in dictionaries** in the same look. They are written for these pages and are not part of the NuGet package, and their keys already read the way the library's do, so nothing has to be renamed when one of them moves in:
+2.4.11 has no WinUI set, and for three controls this documentation offers **drop-in dictionaries** in the same look. They are written for these pages and are not part of the NuGet package. In 3.0 all three are in the set under the same keys, so after the update the files can go:
 
 | | Covers | Page |
 | --- | --- | --- |
@@ -120,9 +116,7 @@ For the controls the set does not reach yet, this documentation ships **drop-in 
 | [`Controls.DateTimePicker.WinUI.xaml`](../../assets/xaml/Controls.DateTimePicker.WinUI.xaml) | `DateTimePicker`, `TimePicker` | [DateTimePicker](../controls/datetimepicker), [TimePicker](../controls/timepicker) |
 | [`Controls.ScrollBar.WinUI.xaml`](../../assets/xaml/Controls.ScrollBar.WinUI.xaml) | `ScrollBar`, `ScrollViewer` | [ScrollBars](../styles/scrollbars) |
 
-On `develop` all three moved into the set itself, under these same keys, and the set applies them without anything being merged. What follows is for 2.4.11 and the release candidate.
-
-Merge them after whichever of the library's dictionaries you are on:
+Merge them after `Styles/Controls.xaml`:
 
 ```xml
 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
@@ -139,14 +133,7 @@ Each defines keyed styles rather than implicit ones, so nothing changes until yo
 
 The `DateTimePicker` dictionary needs the `Calendar` one merged first, since its picker styles point at the WinUI calendar.
 
-## Styles, not replacement templates
-
-Where it was possible, these dictionaries change only what the library's templates already expose — a corner radius through `ControlsHelper.CornerRadius`, a `CalendarStyle`, an `IsClockVisible`. That keeps them working when the library's templates change underneath.
-
-Where it was not possible, the pages say so plainly rather than pretending. Two examples worth knowing before you start:
-
-- the [DateTimePicker](../controls/datetimepicker)'s drop-down frame stays square whatever you do, because `PART_PopupBorder` has no `CornerRadius` and none of its brushes is a `TemplateBinding` — tracked as [#4582](https://github.com/MahApps/MahApps.Metro/issues/4582)
-- the [ScrollBar](../styles/scrollbars) style *is* a template replacement, because a WinUI scrollbar's expand-on-hover behaviour cannot be reached from the library's template at all
+Where it was possible, these dictionaries change only what the 2.4.11 templates already expose — a corner radius through `ControlsHelper.CornerRadius`, a `CalendarStyle`, an `IsClockVisible`. Two things they cannot do: the drop-down frame of a [DateTimePicker](../controls/datetimepicker) stays square, because in 2.4.11 `PART_PopupBorder` has no `CornerRadius` ([#4582](https://github.com/MahApps/MahApps.Metro/issues/4582), fixed in 3.0), and the [ScrollBar](../styles/scrollbars) style is a whole replacement template, because the expand-on-hover behaviour cannot be reached from the library's own.
 
 ## Related
 

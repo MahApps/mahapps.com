@@ -7,10 +7,6 @@ This guide covers the step from 2.4.11 to 3.0. It is a much smaller step than [t
 
 The part worth reading twice is [what changed without telling you](#what-changed-without-telling-you). Everything above it the compiler or the XAML parser will point at; everything in it compiles and then behaves differently.
 
-:::{.alert .alert-info}
-v3 is not released yet. What is described here is `develop` and the 3.0.0 prereleases, and it can still move before it ships.
-:::
-
 ## Start with the target framework
 
 This is the first thing to settle, because nothing else matters until the package restores.
