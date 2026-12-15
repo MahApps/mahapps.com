@@ -88,7 +88,7 @@ The timer starts when the flyout is open and the property is switched on, and st
 
 ## Themes
 
-![Dark, Light, Adapt, Inverse and Accent](images/flyout-themes.png)
+![Dark, Light, Adapt and Inverse](images/flyout-themes.png)
 
 | Value | |
 | --- | --- |
@@ -96,9 +96,10 @@ The timer starts when the flyout is open and the property is switched on, and st
 | `Light` | |
 | `Adapt` | follows the host window's theme |
 | `Inverse` | follows it, inverted |
-| `Accent` | the accent colour; you have to pick readable foregrounds yourself |
 
 The figure is rendered against a light application theme, which is why `Adapt` matches `Light` and `Inverse` matches `Dark`.
+
+2.4.11 has a fifth value, `Accent`, which fills the flyout with the accent colour and leaves readable foregrounds to you. 3.0 dropped it ([#4253](https://github.com/MahApps/MahApps.Metro/issues/4253)). A flyout in the accent colour takes a `Background` of its own, or a theme made for it with the `ThemeManager`.
 
 :::{.alert .alert-info}
 `BorderThickness` on `MahApps.Styles.Flyout` is **`0`**. A `Light` or `Adapt` flyout over a light window therefore has no visible edge at all — in the figure above you can only tell where those two are by the text inside them. If that matters, give the flyout a `BorderThickness` and `BorderBrush`.

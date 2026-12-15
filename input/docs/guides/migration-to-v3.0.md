@@ -84,6 +84,8 @@ The three `.Button` styles and `TextBoxHelper.TextButton` went together. In 2.4.
 | `TextBoxHelper.IsClearTextButtonBehaviorEnabled` | nothing; the templates set it, and the clearing is `MahAppsCommands.ClearControlCommand` now |
 | `ControlsHelper.FocusBorderThickness` | marked obsolete rather than removed; `ControlsHelper.FocusBorderBrush` colours the border the control already has, without the jump a thicker one causes |
 
+`FlyoutTheme.Accent` is gone. A `Theme="Accent"` on a flyout no longer loads; give the flyout a `Background` of its own instead, or a theme made for it with the `ThemeManager` ([#4253](https://github.com/MahApps/MahApps.Metro/issues/4253)).
+
 Two properties of a control went as well, and one is obsolete. `Tile.KeepDragging` and `Tile.TiltFactor` never did anything; XAML that still sets them no longer loads, and a tile that should tilt takes the `TiltBehavior` described on the [Tile](../controls/tile) page. `RangeSlider.MinRangeWidth` is marked obsolete and does nothing, `MinRange` alone keeps the thumbs apart now, so a project that treats warnings as errors has to drop it. [RangeSlider](../controls/rangeslider) has the detail.
 
 ## Types that changed shape
