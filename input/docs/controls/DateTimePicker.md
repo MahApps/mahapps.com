@@ -241,6 +241,10 @@ It is a routed event, so a form can listen once further up the tree instead of o
 **`DateTimeValidationError` is new in 3.0**, which is [#4645](https://github.com/MahApps/MahApps.Metro/issues/4645). In 2.4.11 there is nothing to hook at all: the value goes, the field is overwritten, and a typo and a deliberately emptied field look exactly alike from the outside.
 :::
 
+:::{.alert .alert-info}
+**From 3.0.1 on a typo keeps the value**, which is [#4720](https://github.com/MahApps/MahApps.Metro/issues/4720). The change is on `develop` and not in 3.0.0. The picker still raises the event, but it keeps its `SelectedDateTime` and writes it back into the field, the way the WPF `DatePicker` does. Only an emptied field clears the value then. The [TimePicker](timepicker) behaves the same.
+:::
+
 ## Related
 
 [TimePicker](timepicker) for the time alone, [DatePicker](../styles/datepicker) for the date alone, and [Calendar](../styles/calendar) for the calendar the drop-down shows — including the two variants these styles reuse.
