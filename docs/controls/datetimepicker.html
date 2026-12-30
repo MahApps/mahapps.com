@@ -610,6 +610,8 @@ picker.Culture = ci;
 <p>It is a routed event, so a form can listen once further up the tree instead of on every picker it holds. An emptied field raises nothing: clearing a date is a thing somebody meant to do.</p>
 <div class="alert alert-info"><p><strong><code>DateTimeValidationError</code> is new in 3.0</strong>, which is <a href="https://github.com/MahApps/MahApps.Metro/issues/4645">#4645</a>. In 2.4.11 there is nothing to hook at all: the value goes, the field is overwritten, and a typo and a deliberately emptied field look exactly alike from the outside.</p>
 </div>
+<div class="alert alert-info"><p><strong>From 3.0.1 on a typo keeps the value</strong>, which is <a href="https://github.com/MahApps/MahApps.Metro/issues/4720">#4720</a>. The change is on <code>develop</code> and not in 3.0.0. The picker still raises the event, but it keeps its <code>SelectedDateTime</code> and writes it back into the field, the way the WPF <code>DatePicker</code> does. Only an emptied field clears the value then. The <a href="timepicker">TimePicker</a> behaves the same.</p>
+</div>
 <h2 id="related">Related</h2>
 <p><a href="timepicker">TimePicker</a> for the time alone, <a href="../styles/datepicker">DatePicker</a> for the date alone, and <a href="../styles/calendar">Calendar</a> for the calendar the drop-down shows — including the two variants these styles reuse.</p>
 
